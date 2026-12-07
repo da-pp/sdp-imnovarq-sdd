@@ -63,7 +63,7 @@ Cada tarea empieza por su test (debe fallar) y después la implementación.
 - [x] T046 [P] `datosFiscales` tipado con DNI o CUIT validados en `registro-cliente`; campo DNI/CUIT en el formulario web; e2e y test de componente — archivos: `backend/src/modules/usuarios/cuenta-cliente.controller.ts`, `web/app/(auth)/registro/` — cubre: RF-2
 - [x] T047 Transferir rol de Arquitecta: `POST /usuarios/transferir-arquitecta`, transaccional, auditado y con emails; botón en `/sistema/usuarios`; e2e — archivos: `backend/src/modules/usuarios/`, `web/app/sistema/usuarios/`, `backend/test/e2e/usuarios-estado.e2e-spec.ts` — cubre: RF-6
 - [x] T048 [P] Enmascarar email y teléfono de CLIENTE y CONTACTO para Sis en `GET /usuarios` y en soporte; test de visibilidad — archivos: `backend/src/modules/usuarios/`, `backend/src/modules/soporte/`, `backend/test/visibilidad/` — cubre: RF-1
-- [ ] T049 [P] `npm run bench:login` con autocannon y Testcontainers; falla si p95 > 1 s; procedimiento en el README — archivos: `backend/test/bench/`, `backend/package.json` — cubre: RNF
+- [x] T049 [P] `npm run bench:login` con autocannon y Testcontainers; falla si p95 > 1 s; procedimiento en el README — archivos: `backend/test/bench/`, `backend/package.json` — cubre: RNF
 
 ## Matriz de trazabilidad
 | Requisito | Tareas | Tests |
