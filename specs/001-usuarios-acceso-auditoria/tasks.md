@@ -53,7 +53,7 @@
 
 ## Fase 6 — Ajustes tras la verificación (aprobada el 2026-12-07)
 Cada tarea empieza por su test (debe fallar) y después la implementación.
-- [ ] T039 [P] Email de cambio de permisos: link a `/sistema/auditoria?accion=PERMISO_CAMBIADO`, nombre de quien hizo el cambio y fecha de `RelojPort`; tests unitarios de `plantilla()` — archivos: `backend/src/modules/notificaciones-basicas/`, `backend/src/modules/permisos/` — cubre: RF-9
+- [x] T039 [P] Email de cambio de permisos: link a `/sistema/auditoria?accion=PERMISO_CAMBIADO`, nombre de quien hizo el cambio y fecha de `RelojPort`; tests unitarios de `plantilla()` — archivos: `backend/src/modules/notificaciones-basicas/`, `backend/src/modules/permisos/` — cubre: RF-9
 - [ ] T040 Conectar `permisoEfectivoDeContacto` en `PermisosGuard` para CONTACTO; e2e: contacto `Solo lectura` → 403 al escribir, `Completo` puede aprobar — archivos: `backend/src/modules/permisos/`, `backend/test/e2e/contactos-acceso.e2e-spec.ts` — cubre: RF-8
 - [ ] T041 Auditar `CLIENTE_ALTA` (registro y Google), `GOOGLE_VINCULADO`, `GOOGLE_DESVINCULADO`, `DOSFA_DESACTIVADO`, `DOSFA_FALLIDO` y `CONTRASENA_RESTABLECIDA`, con sus e2e — archivos: `backend/src/modules/auth/`, `backend/src/modules/usuarios/`, `backend/test/e2e/auditoria.e2e-spec.ts` — cubre: RF-10
 - [ ] T042 [P] `TRUST_PROXY` obligatoria con `NODE_ENV=production`; `NEXT_PUBLIC_GOOGLE_CLIENT_ID` y `ALMACENAMIENTO_DIR` en `.env.example` y validados — archivos: `backend/src/config/`, `backend/.env.example`, `web/.env.example` — cubre: RNF
