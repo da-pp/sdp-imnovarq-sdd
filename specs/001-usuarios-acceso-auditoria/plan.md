@@ -116,6 +116,13 @@ Agregado al empezar la Fase 2: los tests e2e (T009–T020) necesitan el contrato
 
 **Códigos nuevos** además de los de §6: `CUENTA_INHABILITADA`, `CODIGO_INVALIDO`, `TOKEN_INVALIDO`, `CUENTA_EXISTENTE`, `TRANSICION_INVALIDA`, `SOPORTE_SOLO_LECTURA`, `NOTIFICACION_OBLIGATORIA`.
 
+**Ajustes al implementar (Fase 3, 2026-12-07):**
+- Tabla `preferencias_notificacion` (usuario, tipo, email, push; sin fila = todo activo) para `/yo/notificaciones`; migración `preferencias_notificacion`. Tipos: PAGOS, INCIDENCIAS_CRITICAS, TAREAS_ASIGNADAS y CAMBIOS_PERMISOS (obligatorios); MENSAJES, AVANCES_OBRA, APROBACIONES y RECORDATORIOS.
+- Permisos sin caché en memoria: `PermisosGuard` lee la fila por su clave única en cada request, así un cambio aplica de inmediato en todas las instancias (CA-9.3). Las restricciones duras salen siempre del código.
+- La auditoría se escribe desde los servicios, dentro de la misma transacción que el cambio, en vez de un interceptor genérico; el modo soporte audita cada request en la estrategia JWT.
+- Variable nueva `CIFRADO_CLAVE` (32+ caracteres, obligatoria en producción) para el secreto TOTP con AES-256-GCM.
+- El throttling de login es el bloqueo por email en Redis (CA-3.2); el límite general por IP (`@nestjs/throttler`) queda para T037.
+
 **Acciones de auditoría** (`accion`): `LOGIN`, `LOGIN_FALLIDO`, `LOGOUT`, `DOSFA_CONFIGURADO`, `DOSFA_RESETEADO`, `USUARIO_ALTA`, `USUARIO_BLOQUEO`, `USUARIO_DESBLOQUEO`, `USUARIO_BAJA`, `PERMISO_CAMBIADO`, `SOPORTE_ACCESO`. *(Complemento al escribir T019.)*
 
 ## 7. Mapeo requisitos → diseño

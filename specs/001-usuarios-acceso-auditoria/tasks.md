@@ -28,18 +28,18 @@
 - [x] T020 [P] e2e modo soporte: consentimiento, solo lectura, expiración a los 60 min, auditoría por request — archivos: `backend/test/e2e/soporte.e2e-spec.ts` — cubre: RF-11
 
 ## Fase 3 — Implementación núcleo
-- [ ] T021 Módulo `auditoria`: servicio de escritura, interceptor y suscriptor de eventos — archivos: `backend/src/modules/auditoria/` — cubre: RF-10
-- [ ] T022 Módulo `permisos`: `PermisosGuard`, decorador `@Requiere`, resolución de alcance, restricciones duras, caché con invalidación — archivos: `backend/src/modules/permisos/` — cubre: RF-8, RF-9
-- [ ] T023 Módulo `auth` local: login, throttling, JWT de acceso, refresh rotativo con familias, logout — archivos: `backend/src/modules/auth/` — cubre: RF-3
-- [ ] T024 Estrategia Google OAuth para Cliente y Contacto, vinculación por email verificado — archivos: `backend/src/modules/auth/google/` — cubre: RF-3
-- [ ] T025 2FA TOTP y por email, obligatoriedad por perfil, reseteo — archivos: `backend/src/modules/auth/dosfa/` — cubre: RF-4
-- [ ] T026 Recuperación de contraseña y activación de invitaciones — archivos: `backend/src/modules/auth/` — cubre: RF-1, RF-5
-- [ ] T027 Módulo `usuarios`: alta por Sis, bloqueo, baja lógica, `TareasAbiertasPort` con implementación vacía, legajo vacío para contratistas — archivos: `backend/src/modules/usuarios/` — cubre: RF-1, RF-6
-- [ ] T028 Activación de cuenta de cliente a partir de un token de presupuesto (interfaz consumida por spec 003) — archivos: `backend/src/modules/usuarios/cuenta-cliente/` — cubre: RF-2
-- [ ] T029 `/yo`: edición por perfil, historial de datos, firma y matrícula, preferencias con obligatorias bloqueadas — archivos: `backend/src/modules/usuarios/yo/` — cubre: RF-7
-- [ ] T030 Contactos adicionales: alcance y permisos de solo lectura o completo — archivos: `backend/src/modules/permisos/alcance/` — cubre: RF-8
-- [ ] T031 Módulo `soporte` con token temporal de solo lectura — archivos: `backend/src/modules/soporte/` — cubre: RF-11
-- [ ] T032 `NotificadorPort` con adaptador Resend y cola BullMQ (invitaciones, recuperación, 2FA, cambios de permisos) — archivos: `backend/src/modules/notificaciones-basicas/` — cubre: RF-1, RF-4, RF-5, RF-9
+- [x] T021 Módulo `auditoria`: servicio de escritura, interceptor y suscriptor de eventos — archivos: `backend/src/modules/auditoria/` — cubre: RF-10
+- [x] T022 Módulo `permisos`: `PermisosGuard`, decorador `@Requiere`, resolución de alcance, restricciones duras, caché con invalidación — archivos: `backend/src/modules/permisos/` — cubre: RF-8, RF-9
+- [x] T023 Módulo `auth` local: login, throttling, JWT de acceso, refresh rotativo con familias, logout — archivos: `backend/src/modules/auth/` — cubre: RF-3
+- [x] T024 Estrategia Google OAuth para Cliente y Contacto, vinculación por email verificado — archivos: `backend/src/modules/auth/google/` — cubre: RF-3
+- [x] T025 2FA TOTP y por email, obligatoriedad por perfil, reseteo — archivos: `backend/src/modules/auth/dosfa/` — cubre: RF-4
+- [x] T026 Recuperación de contraseña y activación de invitaciones — archivos: `backend/src/modules/auth/` — cubre: RF-1, RF-5
+- [x] T027 Módulo `usuarios`: alta por Sis, bloqueo, baja lógica, `TareasAbiertasPort` con implementación vacía, legajo vacío para contratistas — archivos: `backend/src/modules/usuarios/` — cubre: RF-1, RF-6
+- [x] T028 Activación de cuenta de cliente a partir de un token de presupuesto (interfaz consumida por spec 003) — archivos: `backend/src/modules/usuarios/cuenta-cliente/` — cubre: RF-2
+- [x] T029 `/yo`: edición por perfil, historial de datos, firma y matrícula, preferencias con obligatorias bloqueadas — archivos: `backend/src/modules/usuarios/yo/` — cubre: RF-7
+- [x] T030 Contactos adicionales: alcance y permisos de solo lectura o completo — archivos: `backend/src/modules/permisos/alcance/` — cubre: RF-8
+- [x] T031 Módulo `soporte` con token temporal de solo lectura — archivos: `backend/src/modules/soporte/` — cubre: RF-11
+- [x] T032 `NotificadorPort` con adaptador Resend y cola BullMQ (invitaciones, recuperación, 2FA, cambios de permisos) — archivos: `backend/src/modules/notificaciones-basicas/` — cubre: RF-1, RF-4, RF-5, RF-9
 
 ## Fase 4 — Integración (web)
 - [ ] T033 [P] Pantallas de login (email y Google), activación, recuperación y 2FA, mobile-first — archivos: `web/app/(auth)/` — cubre: RF-2, RF-3, RF-4, RF-5
