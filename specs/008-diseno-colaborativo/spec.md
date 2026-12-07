@@ -1,0 +1,132 @@
+# Spec 008: Diseño colaborativo
+
+- **Estado:** Borrador
+- **Fecha:** 2026-12-07
+- **Rama sugerida:** `008-diseno-colaborativo`
+
+## 1. Resumen
+Que el diseñador publique versiones de renders, planos y modelos, que el cliente comente con marcadores sobre la imagen y apruebe, y que la aprobación cierre formalmente el diseño.
+
+## 2. Contexto y motivación
+- **Fuentes:** MVP §2 (etapa 3), §3.2, §3.3, §4 (reglas 3 y 4), §10.2 (diseño cerrado), §15.3, §21.2 (documento `INNOVARQ_MVP_DEFINICION.md` salvo que diga "maestro").
+
+## 3. Usuarios / actores
+Qué ve y qué hace cada perfil en este módulo (detalle global en `.sdd/base/permisos.md`):
+
+| Perfil | En este módulo |
+|---|---|
+| Diseñador | Publica, responde, compara, marca lista para aprobar; ve fotos aprobadas |
+| Arquitecta | Libera v1, comenta, ve todo, reabre por adicional |
+| Cliente | Ve versiones publicadas, comenta con marcadores, aprueba |
+| Administración, Contratista | — (el contratista solo ve planos adjuntos a su tarea, spec 007) |
+
+## 4. Historias de usuario
+- **HU-1:** Publicar una versión (Diseñador) (→ RF-1)
+- **HU-2:** Liberar la v1 (Arquitecta) (→ RF-2)
+- **HU-3:** Comentar con marcadores (Cliente) (→ RF-3)
+- **HU-4:** Gestionar observaciones (Diseñador) (→ RF-4)
+- **HU-5:** Comparar versiones (→ RF-5)
+- **HU-6:** Lista para aprobar y aprobación (Cliente) (→ RF-6)
+- **HU-7:** Efectos del cierre en el chat (→ RF-7)
+- **HU-8:** Reabrir por adicional (→ RF-8)
+- **HU-9:** Fotos de obra para el diseñador (→ RF-9)
+
+## 5. Requisitos funcionales
+
+**Reglas de negocio del módulo**
+1. La v1 requiere liberación de la arquitecta; las siguientes, no.
+2. La obra con diseño no inicia sin diseño aprobado (regla 3).
+3. El diseño aprobado queda cerrado; cambios posteriores, solo con adicional y nueva versión (regla 4).
+4. El cliente no modifica el diseño una vez aprobado.
+5. El diseñador nunca ve el presupuesto; de encargos ve solo planos y especificaciones.
+
+### RF-1: Publicar una versión (Diseñador)
+
+**Criterios de aceptación**
+- **CA-1.1** Subo archivos de una versión (imágenes de renders, PDF de planos, archivos de modelo) agrupados por ambiente, con título y notas.
+- **CA-1.2** Las versiones se numeran solas (v1, v2, v3…) por obra **(propuesta: numeración por obra, no por ambiente)**.
+- **CA-1.3** La **v1** queda `Por liberar` y se notifica a la arquitecta. De la v2 en adelante se publican directo al cliente.
+- **CA-1.4** AutoCAD y SketchUp solo se descargan; imágenes y PDF se ven en el visor.
+
+### RF-2: Liberar la v1 (Arquitecta)
+
+**Criterios de aceptación**
+- **CA-2.1** Veo la v1, puedo comentarla internamente y liberarla o devolverla al diseñador con comentario.
+- **CA-2.2** No puedo liberar la v1 de un ambiente si falta algún dato del checklist del cliente de ese ambiente (005/RF-4); el sistema lista qué falta.
+- **CA-2.3** Al liberar, se publica al cliente y se le notifica.
+
+### RF-3: Comentar con marcadores (Cliente)
+
+**Criterios de aceptación**
+- **CA-3.1** Sobre una imagen publicada toco un punto y escribo un comentario; queda un marcador numerado (estilo chinche o post-it).
+- **CA-3.2** Puedo adjuntar una foto de referencia al comentario.
+- **CA-3.3** El diseñador es notificado.
+
+### RF-4: Gestionar observaciones (Diseñador)
+
+**Criterios de aceptación**
+- **CA-4.1** Cada marcador es una observación con estado `Pendiente` → `En revisión` → `Corregido` → `Aprobado`.
+- **CA-4.2** Respondo en el hilo del marcador y cambio el estado; al publicar una nueva versión puedo marcar qué observaciones resuelve.
+- **CA-4.3** El cliente marca `Aprobado` cada observación resuelta a su gusto.
+
+### RF-5: Comparar versiones
+
+**Criterios de aceptación**
+- **CA-5.1** Diseñador, arquitecta y cliente pueden comparar dos versiones lado a lado o con deslizador superpuesto.
+
+### RF-6: Lista para aprobar y aprobación (Cliente)
+
+**Criterios de aceptación**
+- **CA-6.1** El diseñador marca una versión como "lista para aprobar" y se notifica al cliente.
+- **CA-6.2** El cliente la aprueba (sello "Aprobado", deslizar para confirmar); se registran fecha, hora, IP y User-Agent.
+- **CA-6.3** El diseño queda **cerrado**: no se publican más versiones salvo por un adicional (RF-8).
+- **CA-6.4** Se notifica a la arquitecta y al diseñador; los planos y renders aprobados se archivan en Documentos.
+- **CA-6.5** Si el cliente no responde una versión en 3 días, se le recuerda y se avisa a la arquitecta.
+
+### RF-7: Efectos del cierre en el chat
+
+**Criterios de aceptación**
+- **CA-7.1** El chat 1 a 1 cliente-diseñador pasa a solo lectura.
+- **CA-7.2** El diseñador sale de todos los grupos donde está el cliente y conserva el historial en solo lectura.
+
+### RF-8: Reabrir por adicional
+
+**Criterios de aceptación**
+- **CA-8.1** Si un adicional aceptado requiere nueva versión de diseño, la arquitecta reabre el diseño del ambiente afectado y vuelve a sumar al diseñador a los chats.
+- **CA-8.2** La nueva versión sigue el mismo circuito; la aprobación anterior queda en el historial.
+
+### RF-9: Fotos de obra para el diseñador
+
+**Criterios de aceptación**
+- **CA-9.1** El diseñador ve las fotos de tareas aprobadas para controlar la ejecución contra el diseño.
+
+## 6. Requisitos no funcionales
+- Los generales de `.sdd/constitution.md` (visibilidad en backend, auditoría, montos exactos).
+
+## 7. Casos límite y errores
+- Ver los criterios de aceptación de error de cada RF y las transiciones no permitidas en `.sdd/base/estados.md` (se rechazan).
+
+## 8. Fuera de alcance
+- Lo listado en la sección 6 del documento MVP.
+
+## 9. Dependencias y supuestos
+- **Depende de:** 005
+- **La usan:** 005 (condición de inicio), 016 (chat), 017
+
+**Entidades clave (conceptuales; el modelo físico va en el plan)**
+
+| Entidad | Campos clave |
+|---|---|
+| VersionDiseno | obra, número, ambiente(s), estado, archivos, notas, publicada en, lista para aprobar |
+| Marcador | versión, archivo, coordenadas (x, y relativas), autor, estado |
+| MensajeMarcador | marcador, autor, texto, adjunto, fecha |
+| AprobacionDiseno | obra, versión, usuario, fecha, IP, User-Agent |
+
+## 10. Preguntas abiertas
+- [NECESITA ACLARACIÓN: ¿El diseño se aprueba completo o por ambiente? (Afecta cuándo se cierra el chat con el diseñador.)]
+- [NECESITA ACLARACIÓN: ¿El cliente puede comentar planos en PDF con marcadores o solo imágenes?]
+
+## Historial de cambios
+| Fecha | Cambio |
+|-------|--------|
+| 2026-12-07 | Creación (a partir de los documentos MVP y maestro) |

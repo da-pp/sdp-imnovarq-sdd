@@ -1,0 +1,89 @@
+# Matriz de permisos y visibilidad
+
+Perfiles: **Arq** Arquitecta · **Dis** Diseñador · **Cli** Cliente · **Adm** Administración · **Cont** Contratista · **Sis** Administrador del sistema.
+
+Leyenda: **E** crea/edita · **A** aprueba/decide · **L** solo lectura · **P** parcial (ver nota) · — no ve.
+
+Alcance: el Diseñador y el Contratista solo ven obras asignadas; el Cliente solo las suyas (y las de sus contactos adicionales según permiso). Todos los filtros se aplican en el backend (Constitución II).
+
+## 1. Recursos
+
+| Recurso | Arq | Dis | Cli | Adm | Cont | Sis | Notas |
+|---|:-:|:-:|:-:|:-:|:-:|:-:|---|
+| Cuentas de usuario | L | — | — | L | — | E | Sis da altas, bajas, bloqueos y reseteo de 2FA. El cliente crea su propia cuenta |
+| Contactos adicionales del cliente | E | — | L | L | — | — | Los agrega solo Arq |
+| Legajos (contratistas, diseñadores) | L | — | — | E | P | — | Cont edita teléfono, nombre de fantasía y CBU (CBU queda pendiente de Adm) |
+| Calificación interna de contratistas | E | — | — | — | — | — | |
+| Credencial QR | L | — | — | E | P | — | Cont ve la suya y las de sus ayudantes |
+| Clientes, citas, relevamiento | E | — | P | L | — | — | Cli ve sus propios datos |
+| Catálogo de trabajos y plantillas | E | — | — | — | — | — | |
+| Presupuesto (con costos y margen) | E | — | — | — | — | — | |
+| Presupuesto (versión cliente) | E | — | A | L | — | P | Cli acepta o pide cambios. Sis ve solo el **total** de obras iniciadas |
+| Presupuesto (sin precios) | L | — | — | — | P | — | Cont: solo los ítems de su rubro o tareas |
+| Plan de cuotas | E | — | L | L | — | — | Editable con obra en curso, notificando |
+| Comprobantes y recibos del cliente | L | — | E | A | — | — | Cli sube; Adm valida o rechaza y emite recibo |
+| Obra y ficha técnica | E | L | P | L | P | — | Cli ve avance y fechas; Cont ve dirección y horarios de su tarea |
+| Checklist de datos del cliente | E | L | E | — | — | — | |
+| Cronograma (Gantt completo) | E | — | — | — | — | — | |
+| Cronograma (etapas e hitos) | E | — | L | P | P | — | Adm ve hitos de cobro; Cont ve agenda de sus tareas |
+| Tareas | E | — | — | L | P | — | Cont: solo las suyas. Cli nunca ve tareas internas |
+| Evidencias (fotos de tareas) | A | P | P | — | P | — | Dis y Cli ven solo aprobadas; Cont las propias; Adm no ve fotos |
+| Diseño (versiones, marcadores) | A | E | A | — | — | — | Arq libera v1; Cli comenta y aprueba |
+| Pedidos de material | A | — | — | L | E | — | Arq aprueba y compra |
+| Entregas | E | — | P | L | P | — | Cli registra sus compras directas |
+| Pagos a contratistas y anticipos | L | — | — | E | P | — | Cont ve los suyos |
+| Caja chica | A | — | — | E | — | — | Sin recibo no se reintegra |
+| Gastos del cliente (cuenta corriente / fondo) | E | — | A | E | — | — | Cli acepta gastos sin ticket y aprueba los que superan el umbral |
+| Catálogo del estudio y ventas | E | — | P | L | — | — | Cli ve precio de venta, nunca costo ni margen |
+| Encargos a terceros | E | P | A | L | P | — | Dis: planos y especificaciones sin montos. Cont: planos del encargo que instala |
+| Adicionales | E | — | A | L | — | — | Cli puede solicitarlos |
+| Incidencias internas | E | — | — | P | P | — | Adm y Cont: las asignadas o abiertas por ellos. Arq puede hacerlas visibles al cliente |
+| Reclamos del cliente | A | — | E | P | P | — | Cli ve los suyos |
+| Acta de entrega y garantía | E | — | A | L | P | — | Cli da conformidad y califica. Cont ve reclamos asignados |
+| Reportes (contador, ingresos/egresos) | L | — | — | E | — | — | |
+| Dashboard global | L | — | — | — | — | — | |
+| Auditoría | L | — | — | — | — | E | Arq ve el detalle de cambios de permisos |
+| Configuración (parámetros, roles, plantillas, marca, integraciones) | L | — | — | — | — | E | Cambios de roles notifican a Arq de inmediato |
+
+## 2. Documentos por carpeta (MVP §11.2, validada 04/12/2026)
+
+| Carpeta | Arq | Dis | Cli | Adm | Cont |
+|---|:-:|:-:|:-:|:-:|:-:|
+| Presupuestos | ✔ | — | versión cliente | ✔ | sin precios, su rubro |
+| Términos y aceptaciones | ✔ | — | ✔ | ✔ | — |
+| Ficha técnica | ✔ | ✔ | — | ✔ | ✔ |
+| Planos | ✔ | todos | aprobados | — | adjuntos a su tarea |
+| Renders / Diseño | ✔ | ✔ | publicadas | — | — |
+| Fotos de obra | todas | aprobadas | aprobadas | — | las propias |
+| Comprobantes y recibos | ✔ | — | los suyos | ✔ | — |
+| Pagos a contratistas | ✔ | — | — | ✔ | los suyos |
+| Permisos | ✔ | — | ✔ | ✔ | — |
+| Gastos del cliente | ✔ | — | ✔ | ✔ | — |
+| Encargos a terceros | ✔ | planos y specs, sin montos | ✔ | ✔ | planos del encargo que instala |
+| Entrega y garantía | ✔ | — | ✔ | ✔ | reclamos asignados |
+| Chat | según el grupo | | | | |
+
+Sis no ve ninguna carpeta (solo modo soporte auditado). Arq puede compartir un archivo puntual con otro perfil, con trazabilidad.
+
+## 3. Chat (MVP §10)
+
+| Desde ↓ / Hacia → | Arq | Dis | Cli | Adm | Cont |
+|---|:-:|:-:|:-:|:-:|:-:|
+| Arq | — | ✔ | ✔ | ✔ | ✔ |
+| Dis | ✔ | — | mientras el diseño esté abierto | — | — |
+| Cli | ✔ | mientras el diseño esté abierto | — | ✔ | **nunca** |
+| Adm | ✔ | — | ✔ | — | ✔ |
+| Cont | ✔ | — | **nunca** | ✔ | de su obra |
+
+- Grupos: solo Arq los crea, por obra. Un grupo con cliente no puede tener contratistas, y viceversa.
+- Al cerrarse el diseño, el diseñador pasa a solo lectura con el cliente y sale de los grupos con cliente.
+- Sis no ve chats.
+
+## 4. Seguridad
+- 2FA obligatorio: Arq, Adm, Sis. Opcional: el resto.
+- Las notificaciones obligatorias (pagos, incidencias críticas, tareas asignadas, cambios de permisos) no se pueden desactivar.
+
+## Dudas abiertas de la matriz
+1. ¿El Diseñador ve la ficha técnica completa o solo fotos del relevamiento y reglamento?
+2. ¿Administración ve el diseño aprobado en Documentos del cierre? (§3.4 dice que no ve el diseño.)
+3. ¿Un contacto adicional con permiso completo puede chatear?
