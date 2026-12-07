@@ -1,6 +1,6 @@
 # Spec 013: Selección de terminaciones y catálogo del estudio
 
-- **Estado:** Borrador
+- **Estado:** En revisión
 - **Fecha:** 2026-12-07
 - **Rama sugerida:** `013-terminaciones-catalogo-estudio`
 
@@ -58,7 +58,7 @@ Qué ve y qué hace cada perfil en este módulo (detalle global en `.sdd/base/pe
 ### RF-4: Ofrecer y vender
 
 **Criterios de aceptación**
-- **CA-4.1** Puedo ofrecer productos del catálogo como opciones de una selección o el cliente puede navegar el catálogo desde su obra **(propuesta)**.
+- **CA-4.1** Ofrezco productos del catálogo como opciones de una selección; el cliente ve solo lo que le ofrezco, no navega el catálogo completo.
 - **CA-4.2** Cuando el cliente elige un producto del catálogo, se genera una venta del estudio: el cliente paga al estudio (circuito de spec 004) y recibe recibo.
 - **CA-4.3** La venta se registra con costo, precio y margen para el reporte del contador.
 
@@ -99,10 +99,13 @@ Qué ve y qué hace cada perfil en este módulo (detalle global en `.sdd/base/pe
 | VisitaCompras | obra, fecha, lugar, lista |
 
 ## 10. Preguntas abiertas
-- [NECESITA ACLARACIÓN: ¿El cliente puede navegar el catálogo libremente o solo ve lo que la arquitecta le ofrece?]
-- [NECESITA ACLARACIÓN: confirmar el comportamiento marcado como (propuesta) en CA-4.1]
+- Ninguna.
+
+### Clarificaciones (2026-12-07)
+- ¿El cliente navega el catálogo? → **No**, solo ve lo que le ofrece la arquitecta (CA-4.1).
 
 ## Historial de cambios
 | Fecha | Cambio |
 |-------|--------|
 | 2026-12-07 | Creación (a partir de los documentos MVP y maestro) |
+| 2026-12-07 | Clarificación ronda 2 (asistente): catálogo solo por ofrecimiento |

@@ -1,6 +1,6 @@
 # Spec 012: Gastos del cliente (cuenta corriente y fondo anticipado)
 
-- **Estado:** Borrador
+- **Estado:** En revisión
 - **Fecha:** 2026-12-07
 - **Rama sugerida:** `012-gastos-del-cliente`
 
@@ -53,7 +53,7 @@ Qué ve y qué hace cada perfil en este módulo (detalle global en `.sdd/base/pe
 ### RF-3: Aprobación previa por monto
 
 **Criterios de aceptación**
-- **CA-3.1** Si el gasto supera el umbral configurable (por ejemplo, $100.000), antes de comprar envío la solicitud; el cliente aprueba o rechaza; recién aprobado lo puedo cargar como comprado.
+- **CA-3.1** Si el gasto supera el umbral (global configurable, por ejemplo $100.000, que la arquitecta puede ajustar en cada obra), antes de comprar envío la solicitud; el cliente aprueba o rechaza; recién aprobado lo puedo cargar como comprado.
 
 ### RF-4: El cliente ve y paga
 
@@ -101,9 +101,13 @@ Qué ve y qué hace cada perfil en este módulo (detalle global en `.sdd/base/pe
 | CompraDirecta | obra, cliente, comercio, detalle, factura, fecha de entrega |
 
 ## 10. Preguntas abiertas
-- [NECESITA ACLARACIÓN: ¿El umbral es global o configurable por obra?]
+- Ninguna.
+
+### Clarificaciones (2026-12-07)
+- ¿Umbral global o por obra? → **Global con ajuste por obra** (CA-3.1).
 
 ## Historial de cambios
 | Fecha | Cambio |
 |-------|--------|
 | 2026-12-07 | Creación (a partir de los documentos MVP y maestro) |
+| 2026-12-07 | Clarificación ronda 2 (asistente): umbral global con ajuste por obra |

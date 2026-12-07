@@ -111,6 +111,7 @@ Como usuario, quiero editar mis datos permitidos y mis preferencias de notificac
 **Criterios de aceptación**
 - **CA-8.1** Un contacto con permiso `Solo lectura` ve lo mismo que el cliente pero no puede aceptar, aprobar, pagar ni pedir cambios.
 - **CA-8.2** Un contacto con permiso `Completo` puede además aprobar y subir comprobantes.
+- **CA-8.4** Los contactos adicionales no usan el chat (spec 016).
 - **CA-8.3** Toda acción de un contacto queda registrada a su nombre, no al del cliente.
 
 ### RF-9: Roles y permisos editables (Administrador del sistema)
@@ -178,3 +179,4 @@ Legajos de contratistas y credencial QR (spec 010). Plantillas de comprobantes y
 |-------|--------|
 | 2026-12-07 | Creación (a partir de los documentos MVP y maestro) |
 | 2026-12-07 | Clarificación ronda 1: login con Google para clientes; modo soporte de 60 minutos |
+| 2026-12-07 | Clarificación ronda 2 (asistente): contactos adicionales sin chat |

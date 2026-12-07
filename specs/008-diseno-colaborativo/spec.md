@@ -1,6 +1,6 @@
 # Spec 008: Diseño colaborativo
 
-- **Estado:** Borrador
+- **Estado:** En revisión
 - **Fecha:** 2026-12-07
 - **Rama sugerida:** `008-diseno-colaborativo`
 
@@ -44,7 +44,7 @@ Qué ve y qué hace cada perfil en este módulo (detalle global en `.sdd/base/pe
 
 **Criterios de aceptación**
 - **CA-1.1** Subo archivos de una versión (imágenes de renders, PDF de planos, archivos de modelo) agrupados por ambiente, con título y notas.
-- **CA-1.2** Las versiones se numeran solas (v1, v2, v3…) por obra **(propuesta: numeración por obra, no por ambiente)**.
+- **CA-1.2** Las versiones se numeran solas por ambiente (Cocina v1, v2…; Baño v1…). La regla de la v1 (liberación de la arquitecta) aplica a la v1 de cada ambiente.
 - **CA-1.3** La **v1** queda `Por liberar` y se notifica a la arquitecta. De la v2 en adelante se publican directo al cliente.
 - **CA-1.4** AutoCAD y SketchUp solo se descargan; imágenes y PDF se ven en el visor.
 
@@ -58,7 +58,7 @@ Qué ve y qué hace cada perfil en este módulo (detalle global en `.sdd/base/pe
 ### RF-3: Comentar con marcadores (Cliente)
 
 **Criterios de aceptación**
-- **CA-3.1** Sobre una imagen publicada toco un punto y escribo un comentario; queda un marcador numerado (estilo chinche o post-it).
+- **CA-3.1** Sobre una imagen o una página de un PDF publicado toco un punto y escribo un comentario; queda un marcador numerado (estilo chinche o post-it).
 - **CA-3.2** Puedo adjuntar una foto de referencia al comentario.
 - **CA-3.3** El diseñador es notificado.
 
@@ -78,15 +78,15 @@ Qué ve y qué hace cada perfil en este módulo (detalle global en `.sdd/base/pe
 
 **Criterios de aceptación**
 - **CA-6.1** El diseñador marca una versión como "lista para aprobar" y se notifica al cliente.
-- **CA-6.2** El cliente la aprueba (sello "Aprobado", deslizar para confirmar); se registran fecha, hora, IP y User-Agent.
-- **CA-6.3** El diseño queda **cerrado**: no se publican más versiones salvo por un adicional (RF-8).
+- **CA-6.2** El cliente aprueba cada ambiente por separado; la aprobación (sello "Aprobado", deslizar para confirmar); se registran fecha, hora, IP y User-Agent.
+- **CA-6.3** El ambiente aprobado queda **cerrado**: no se publican más versiones de ese ambiente salvo por un adicional (RF-8). El diseño de la obra queda cerrado cuando están aprobados todos sus ambientes, y recién ahí se cumple la condición de inicio de la obra.
 - **CA-6.4** Se notifica a la arquitecta y al diseñador; los planos y renders aprobados se archivan en Documentos.
 - **CA-6.5** Si el cliente no responde una versión en 3 días, se le recuerda y se avisa a la arquitecta.
 
 ### RF-7: Efectos del cierre en el chat
 
 **Criterios de aceptación**
-- **CA-7.1** El chat 1 a 1 cliente-diseñador pasa a solo lectura.
+- **CA-7.1** Cuando el diseño de la obra queda cerrado (todos los ambientes aprobados), el chat 1 a 1 cliente-diseñador pasa a solo lectura.
 - **CA-7.2** El diseñador sale de todos los grupos donde está el cliente y conserva el historial en solo lectura.
 
 ### RF-8: Reabrir por adicional
@@ -123,10 +123,15 @@ Qué ve y qué hace cada perfil en este módulo (detalle global en `.sdd/base/pe
 | AprobacionDiseno | obra, versión, usuario, fecha, IP, User-Agent |
 
 ## 10. Preguntas abiertas
-- [NECESITA ACLARACIÓN: ¿El diseño se aprueba completo o por ambiente? (Afecta cuándo se cierra el chat con el diseñador.)]
-- [NECESITA ACLARACIÓN: ¿El cliente puede comentar planos en PDF con marcadores o solo imágenes?]
+- Ninguna.
+
+### Clarificaciones (2026-12-07)
+- ¿Aprobación completa o por ambiente? → **Por ambiente**; el diseño se cierra con todos aprobados (CA-6.2, CA-6.3, CA-7.1). Decisión D-010.
+- ¿Marcadores en PDF? → **Sí** (CA-3.1).
+- ¿Numeración? → Por ambiente (CA-1.2).
 
 ## Historial de cambios
 | Fecha | Cambio |
 |-------|--------|
 | 2026-12-07 | Creación (a partir de los documentos MVP y maestro) |
+| 2026-12-07 | Clarificación ronda 2 (asistente): aprobación y numeración por ambiente, marcadores en PDF |

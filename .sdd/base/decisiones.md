@@ -11,6 +11,11 @@ Decisiones tomadas con Dani cuando las fuentes se contradicen o no alcanzan. Cad
 | D-005 | 07/12/2026 | Stack de backend | **NestJS + PostgreSQL** (TypeScript), API REST con OpenAPI, Prisma como ORM. Backend separado del frontend Next.js | MVP §20.4 (API primero); maestro §16 (backend sin definir) |
 | D-006 | 07/12/2026 | Login con Google | **Entra en el MVP** para clientes y contactos adicionales, además de email y contraseña | Clarificación spec 001 |
 | D-007 | 07/12/2026 | Google Calendar | **Entra en el MVP**: la agenda de la arquitecta publica citas, entregas y visitas en su Google Calendar y lee sus horarios ocupados | Clarificación spec 002 |
+| D-008 | 07/12/2026 | Pagos parciales | **No** se aceptan: cada cuota se valida por su total (puede haber varios comprobantes) | Clarificación spec 004 |
+| D-009 | 07/12/2026 | Sábados | Son días de obra con un único turno de **08:00 a 13:00**; domingos y feriados no | Clarificación spec 006 (amplía MVP §8.2.2) |
+| D-010 | 07/12/2026 | Aprobación del diseño | **Por ambiente**; el diseño de la obra se cierra con todos los ambientes aprobados | Clarificación spec 008 |
+| D-011 | 07/12/2026 | Almacenamiento MVP | **Google Drive** del estudio, detrás de la capa intercambiable | Clarificación spec 017 (MVP §11.1) |
+| D-012 | 07/12/2026 | Alojamiento y email | **VPS propio** con Docker; emails con **Resend** | Plan técnico |
 
 ## Pendientes de decidir
 - (ninguno por ahora)

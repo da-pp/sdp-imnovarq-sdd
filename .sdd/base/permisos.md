@@ -83,7 +83,7 @@ Sis no ve ninguna carpeta (solo modo soporte auditado). Arq puede compartir un a
 - 2FA obligatorio: Arq, Adm, Sis. Opcional: el resto.
 - Las notificaciones obligatorias (pagos, incidencias críticas, tareas asignadas, cambios de permisos) no se pueden desactivar.
 
-## Dudas abiertas de la matriz
-1. ¿El Diseñador ve la ficha técnica completa o solo fotos del relevamiento y reglamento?
-2. ¿Administración ve el diseño aprobado en Documentos del cierre? (§3.4 dice que no ve el diseño.)
-3. ¿Un contacto adicional con permiso completo puede chatear?
+## Dudas resueltas (2026-12-07)
+1. El Diseñador ve la ficha técnica **completa** de sus obras.
+2. Administración **no** ve el diseño, tampoco al cierre.
+3. Los contactos adicionales del cliente **no** usan el chat.

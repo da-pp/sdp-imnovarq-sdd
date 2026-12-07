@@ -36,7 +36,7 @@
 | **Tarea** | Unidad de trabajo asignada a un contratista, generada desde el presupuesto. |
 | **Rendimiento** | Cantidad que se ejecuta por jornada (por ejemplo, 12 m²/jornada). Duración = cantidad / rendimiento. |
 | **Jornada** | 8 horas. |
-| **Turno** | Mañana 08:00–12:00 o tarde 14:00–18:00. Una tarea ocupa un turno o el día completo. |
+| **Turno** | Lunes a viernes: mañana 08:00–12:00 o tarde 14:00–18:00; una tarea ocupa un turno o el día completo. Sábados: un único turno de 08:00 a 13:00. |
 | **Línea base** | Cronograma congelado al iniciar la obra. Se rehace ante adicional o suspensión, con motivo. |
 | **Ruta crítica** | Tareas que, si se atrasan, atrasan la fecha de fin. |
 | **Etapa** | Agrupación de rubros que ve el cliente (Demolición, Instalaciones, Terminaciones…). |

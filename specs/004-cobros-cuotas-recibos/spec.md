@@ -1,6 +1,6 @@
 # Spec 004: Cobros, cuotas y recibos
 
-- **Estado:** Borrador
+- **Estado:** En revisión
 - **Fecha:** 2026-12-07
 - **Rama sugerida:** `004-cobros-cuotas-recibos`
 
@@ -48,8 +48,8 @@ Qué ve y qué hace cada perfil en este módulo (detalle global en `.sdd/base/pe
 Como Cliente, quiero subir el comprobante de una transferencia, para que el estudio registre mi pago.
 
 **Criterios de aceptación**
-- **CA-1.1** Veo mis cuotas habilitadas con monto, moneda y vencimiento, y los datos bancarios del estudio (CBU/alias, titular, CUIT) para transferir.
-- **CA-1.2** Elijo la cuota, cargo monto, fecha y adjunto el comprobante (imagen o PDF, máx. 10 MB). El monto puede ser parcial.
+- **CA-1.1** Veo mis cuotas habilitadas con monto, moneda y vencimiento, y los datos bancarios de la cuenta del estudio en la moneda de esa cuota (CBU/alias, titular, CUIT); el estudio puede tener varias cuentas, en ARS y en USD.
+- **CA-1.2** Elijo la cuota, cargo monto, fecha y adjunto el comprobante (imagen o PDF, máx. 10 MB). No se aceptan pagos parciales: si pagué en más de una transferencia, subo un comprobante por cada una y la cuota se valida cuando la suma cubre el total.
 - **CA-1.3** El comprobante queda `Subido` y se notifica a Administración (app y email).
 - **CA-1.4** Un contacto adicional con permiso `Completo` también puede subirlo; queda a su nombre.
 
@@ -59,13 +59,13 @@ Como Cliente, quiero subir el comprobante de una transferencia, para que el estu
 - **CA-2.1** Veo la lista de comprobantes por validar en mi panel de pendientes, con cliente, obra, cuota, monto declarado y archivo con visor integrado.
 - **CA-2.2** Al **validar**, confirmo el monto efectivamente recibido y la fecha de acreditación; se registra el pago, se emite el recibo y se notifica al cliente y a la arquitecta.
 - **CA-2.3** Al **rechazar**, indico el motivo (obligatorio); se notifica al cliente con el motivo y la cuota vuelve a quedar habilitada.
-- **CA-2.4** Si el monto recibido es menor a la cuota, la cuota queda `Parcialmente pagada` con su saldo **(propuesta)**.
+- **CA-2.4** Si lo recibido no cubre el total de la cuota, Administración no la valida: la deja `En validación` a la espera del resto o rechaza el comprobante indicando el faltante.
 
 ### RF-3: La seña dispara la obra
 
 **Criterios de aceptación**
 - **CA-3.1** Dado un presupuesto `Aceptado` (no adicional), cuando Administración valida el pago de la cuota 1, entonces se crea la obra en `Pendiente de inicio` (spec 005) y se notifica a la arquitecta y al cliente.
-- **CA-3.2** Si la seña se paga en partes, la obra se crea al completarse la cuota 1 **(propuesta)**.
+- **CA-3.2** La obra se crea solo con la seña validada por su total.
 - **CA-3.3** Para un adicional, validar su primera cuota suma sus tareas e ítems a la obra existente.
 - **CA-3.4** Al validarse la seña se calculan las fechas de las cuotas con plazo relativo ("25 días desde el anticipo") y se llevan al cronograma.
 
@@ -83,7 +83,7 @@ Como Administración, quiero registrar pagos en efectivo o transferencias sin co
 - **CA-5.1** Cada pago validado genera un recibo con número correlativo por tipo (formato configurable, por ejemplo `REC-2026-0001`), fecha, cliente, obra, concepto, monto, moneda y medio de pago, con la plantilla elegida (spec 020).
 - **CA-5.2** El recibo indica que es un comprobante interno no fiscal.
 - **CA-5.3** Se archiva en Comprobantes y recibos; el cliente lo ve y descarga desde su portal.
-- **CA-5.4** Un recibo emitido no se edita. Si hubo un error, Administración lo **anula** con motivo y emite uno nuevo; el anulado queda visible como anulado **(propuesta)**.
+- **CA-5.4** Un recibo emitido no se edita. Si hubo un error, Administración lo **anula** con motivo y emite uno nuevo; el anulado queda visible como anulado.
 
 ### RF-6: Cuotas por hito
 
@@ -147,13 +147,15 @@ Pasarela de pago online y Mercado Pago. Facturación fiscal. Cobros de gastos de
 | CambioPlan | obra, versión, detalle antes → después, usuario, fecha |
 
 ## 10. Preguntas abiertas
-- [NECESITA ACLARACIÓN: ¿Se aceptan pagos parciales de una cuota, o solo cuotas completas?]
-- [NECESITA ACLARACIÓN: ¿Qué datos bancarios del estudio se muestran (puede haber más de una cuenta, ARS y USD)?]
-- [NECESITA ACLARACIÓN: confirmar el comportamiento marcado como (propuesta) en CA-2.4]
-- [NECESITA ACLARACIÓN: confirmar el comportamiento marcado como (propuesta) en CA-3.2]
-- [NECESITA ACLARACIÓN: confirmar el comportamiento marcado como (propuesta) en CA-5.4]
+- Ninguna.
+
+### Clarificaciones (2026-12-07)
+- ¿Pagos parciales? → **No**. Se pueden subir varios comprobantes por cuota, pero se valida solo por el total (CA-1.2, CA-2.4, CA-3.2). Decisión D-008.
+- ¿Datos bancarios? → Varias cuentas del estudio por moneda; cada cuota muestra la de su moneda (CA-1.1).
+- ¿Recibo con error? → Se anula con motivo y se reemite (CA-5.4).
 
 ## Historial de cambios
 | Fecha | Cambio |
 |-------|--------|
 | 2026-12-07 | Creación (a partir de los documentos MVP y maestro) |
+| 2026-12-07 | Clarificación ronda 2 (asistente): sin pagos parciales, cuentas por moneda, anulación de recibos |

@@ -1,6 +1,6 @@
 # Spec 017: Documentos
 
-- **Estado:** Borrador
+- **Estado:** En revisión
 - **Fecha:** 2026-12-07
 - **Rama sugerida:** `017-documentos`
 
@@ -59,7 +59,7 @@ Qué ve y qué hace cada perfil en este módulo (detalle global en `.sdd/base/pe
 - **CA-6.1** Los documentos de una obra `Cerrada` quedan en solo lectura.
 
 ## 6. Requisitos no funcionales
-- Capa de almacenamiento abstracta (Constitución IX): Google Drive o VPS en el MVP, NAS después, sin cambiar funcionalidad.
+- Capa de almacenamiento abstracta (Constitución IX): Google Drive del estudio en el MVP, NAS después, sin cambiar funcionalidad.
 - URLs de descarga firmadas y de corta duración; nunca enlaces públicos permanentes.
 - Subida reanudable para archivos grandes.
 
@@ -83,9 +83,13 @@ Qué ve y qué hace cada perfil en este módulo (detalle global en `.sdd/base/pe
 | Compartido | documento, perfil o usuario, por, fecha |
 
 ## 10. Preguntas abiertas
-- [NECESITA ACLARACIÓN: MVP 1: ¿Google Drive o VPS propio? (Afecta costo y la capa de almacenamiento.)]
+- Ninguna.
+
+### Clarificaciones (2026-12-07)
+- ¿Dónde se guardan los archivos en el MVP? → **Google Drive** del estudio, detrás de la capa de almacenamiento. Decisión D-011.
 
 ## Historial de cambios
 | Fecha | Cambio |
 |-------|--------|
 | 2026-12-07 | Creación (a partir de los documentos MVP y maestro) |
+| 2026-12-07 | Clarificación ronda 2 (asistente): Google Drive |

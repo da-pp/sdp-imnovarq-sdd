@@ -1,6 +1,6 @@
 # Spec 007: Tareas y evidencias
 
-- **Estado:** Borrador
+- **Estado:** En revisión
 - **Fecha:** 2026-12-07
 - **Rama sugerida:** `007-tareas-evidencias`
 
@@ -74,6 +74,7 @@ Qué ve y qué hace cada perfil en este módulo (detalle global en `.sdd/base/pe
 **Criterios de aceptación**
 - **CA-5.1** Subo una o más fotos (obligatorio al menos una) y un comentario; las fotos se comprimen y la subida es reanudable.
 - **CA-5.2** La tarea pasa a `En revisión` y se notifica a la arquitecta.
+- **CA-5.3** Cada foto guarda fecha, hora y, si el dispositivo lo permite, ubicación, como datos de la foto (sin dibujarlos encima).
 
 ### RF-6: Revisar (Arquitecta)
 
@@ -82,7 +83,7 @@ Qué ve y qué hace cada perfil en este módulo (detalle global en `.sdd/base/pe
 - **CA-6.2** **Aprobar** (con sello animado y deslizar para confirmar): la tarea pasa a `Aprobada`, las fotos aprobadas se publican en la galería del cliente, se notifica al cliente, a Administración ("a pagar") y al contratista.
 - **CA-6.3** Al aprobar califico al contratista en calidad, puntualidad y limpieza (1 a 5); la calificación es solo visible para mí.
 - **CA-6.4** **Rechazar con comentario**: la tarea pasa a `Con correcciones`, vuelve al contratista; el cliente no ve nada de esto.
-- **CA-6.5** Puedo elegir qué fotos se publican al cliente (curaduría) **(propuesta)**.
+- **CA-6.5** Al aprobar elijo qué fotos se publican al cliente (todas vienen tildadas).
 
 ### RF-7: Corregir (Contratista)
 
@@ -130,11 +131,14 @@ Qué ve y qué hace cada perfil en este módulo (detalle global en `.sdd/base/pe
 | Calificacion | tarea, contratista, calidad, puntualidad, limpieza |
 
 ## 10. Preguntas abiertas
-- [NECESITA ACLARACIÓN: ¿La arquitecta elige qué fotos ve el cliente, o se publican todas las de una tarea aprobada?]
-- [NECESITA ACLARACIÓN: ¿Las fotos llevan fecha, hora y ubicación estampadas ya en la web, o solo en la app futura?]
-- [NECESITA ACLARACIÓN: confirmar el comportamiento marcado como (propuesta) en CA-6.5]
+- Ninguna.
+
+### Clarificaciones (2026-12-07)
+- ¿Qué fotos ve el cliente? → **Las que elige la arquitecta** al aprobar (CA-6.5).
+- ¿Fecha, hora y ubicación? → Se guardan como datos de la foto, sin estampar (CA-5.3).
 
 ## Historial de cambios
 | Fecha | Cambio |
 |-------|--------|
 | 2026-12-07 | Creación (a partir de los documentos MVP y maestro) |
+| 2026-12-07 | Clarificación ronda 2 (asistente): curaduría de fotos, metadatos sin estampar |

@@ -1,6 +1,6 @@
 # Spec 018: Notificaciones y panel de pendientes
 
-- **Estado:** Borrador
+- **Estado:** En revisión
 - **Fecha:** 2026-12-07
 - **Rama sugerida:** `018-notificaciones-pendientes`
 

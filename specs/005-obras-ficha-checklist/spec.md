@@ -1,6 +1,6 @@
 # Spec 005: Obras, ficha técnica y checklist del cliente
 
-- **Estado:** Borrador
+- **Estado:** En revisión
 - **Fecha:** 2026-12-07
 - **Rama sugerida:** `005-obras-ficha-checklist`
 
@@ -88,7 +88,7 @@ Qué ve y qué hace cada perfil en este módulo (detalle global en `.sdd/base/pe
 
 **Criterios de aceptación**
 - **CA-7.1** Puedo cancelar una obra en cualquier estado previo a `Finalizada`, con motivo obligatorio y confirmación reforzada (deslizar para confirmar).
-- **CA-7.2** Las tareas abiertas se cierran como canceladas, se notifica a todos y los pagos registrados quedan como estaban; el saldo a devolver o cobrar se resuelve fuera del sistema y se registra como movimiento **(propuesta)**.
+- **CA-7.2** Las tareas abiertas se cierran como canceladas, se notifica a todos y el sistema calcula el saldo con el cliente, por moneda: lo cobrado contra lo ejecutado (tareas aprobadas valuadas a precio de presupuesto), las compras y encargos ya comprometidos y los gastos del cliente. Administración revisa el saldo propuesto, lo confirma y registra la devolución o el cobro final, con recibo.
 
 ### RF-8: Carpeta de obra y lista de obras
 
@@ -121,11 +121,14 @@ Cronograma (006), tareas (007), diseño (008), cierre y garantía (019).
 | CambioEstadoObra | obra, de, a, motivo, visible para el cliente, usuario, fecha |
 
 ## 10. Preguntas abiertas
-- [NECESITA ACLARACIÓN: ¿Las obras sin diseñador existen (por ejemplo, una reforma chica sin renders)?]
-- [NECESITA ACLARACIÓN: Al cancelar, ¿el sistema debe calcular el saldo a favor o en contra del cliente?]
-- [NECESITA ACLARACIÓN: confirmar el comportamiento marcado como (propuesta) en CA-7.2]
+- Ninguna.
+
+### Clarificaciones (2026-12-07)
+- ¿Obras sin diseñador? → **Sí**; la arquitecta marca la obra "sin diseño" y no se exige diseño aprobado para iniciar (CA-3.1).
+- ¿Saldo al cancelar? → **Lo calcula el sistema** y lo confirma Administración (CA-7.2).
 
 ## Historial de cambios
 | Fecha | Cambio |
 |-------|--------|
 | 2026-12-07 | Creación (a partir de los documentos MVP y maestro) |
+| 2026-12-07 | Clarificación ronda 2 (asistente): obras sin diseñador, saldo al cancelar |

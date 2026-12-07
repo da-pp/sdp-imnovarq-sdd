@@ -1,6 +1,6 @@
 # Spec 019: Cierre y garantía
 
-- **Estado:** Borrador
+- **Estado:** En revisión
 - **Fecha:** 2026-12-07
 - **Rama sugerida:** `019-cierre-garantia`
 
@@ -27,7 +27,7 @@ Qué ve y qué hace cada perfil en este módulo (detalle global en `.sdd/base/pe
 ### RF-1: Condiciones de cierre
 
 **Criterios de aceptación**
-- **CA-1.1** La arquitecta puede generar el acta solo si: todas las tareas están `Aprobada` o `Pagada`, el saldo del plan de cuotas está pagado, la cuenta corriente del cliente está liquidada y no hay incidencias abiertas **(propuesta)**.
+- **CA-1.1** La arquitecta puede generar el acta solo si: todas las tareas están `Aprobada` o `Pagada`, el saldo del plan de cuotas está pagado, la cuenta corriente del cliente está liquidada y no hay incidencias abiertas.
 - **CA-1.2** El sistema lista lo que falta.
 
 ### RF-2: Imprevistos no usados
@@ -48,6 +48,7 @@ Qué ve y qué hace cada perfil en este módulo (detalle global en `.sdd/base/pe
 - **CA-4.1** El cliente da conformidad (deslizar para confirmar o firma con el dedo; fecha, hora, IP y User-Agent) y califica al estudio (1 a 5 y comentario).
 - **CA-4.2** La obra pasa a `Finalizada` y luego a `En garantía`; empieza a contar la garantía.
 - **CA-4.3** Acta y resumen se archivan en Entrega y garantía.
+- **CA-4.4** El cliente puede dar conformidad con observaciones menores: cada observación queda como reclamo de garantía abierto y vinculado al acta.
 
 ### RF-5: Reclamo de garantía (Cliente)
 
@@ -59,7 +60,7 @@ Qué ve y qué hace cada perfil en este módulo (detalle global en `.sdd/base/pe
 
 **Criterios de aceptación**
 - **CA-6.1** Al vencer la garantía, la obra pasa a `Cerrada`: chats y documentos quedan en solo lectura.
-- **CA-6.2** Si hay reclamos abiertos al vencer, la obra no se cierra hasta resolverlos **(propuesta)**.
+- **CA-6.2** Si hay reclamos abiertos al vencer, la obra no se cierra hasta resolverlos.
 
 ## 6. Requisitos no funcionales
 - Los generales de `.sdd/constitution.md` (visibilidad en backend, auditoría, montos exactos).
@@ -83,11 +84,15 @@ Qué ve y qué hace cada perfil en este módulo (detalle global en `.sdd/base/pe
 | CalificacionEstudio | obra, cliente, puntaje, comentario |
 
 ## 10. Preguntas abiertas
-- [NECESITA ACLARACIÓN: ¿Puede haber entrega con observaciones menores pendientes (conformidad parcial)?]
-- [NECESITA ACLARACIÓN: confirmar el comportamiento marcado como (propuesta) en CA-1.1]
-- [NECESITA ACLARACIÓN: confirmar el comportamiento marcado como (propuesta) en CA-6.2]
+- Ninguna.
+
+### Clarificaciones (2026-12-07)
+- ¿Condiciones del acta? → **Todo cerrado** (CA-1.1).
+- ¿Conformidad con observaciones? → **Sí**, quedan como reclamos de garantía (CA-4.4).
+- ¿Reclamos abiertos al vencer? → **La obra no se cierra** (CA-6.2).
 
 ## Historial de cambios
 | Fecha | Cambio |
 |-------|--------|
 | 2026-12-07 | Creación (a partir de los documentos MVP y maestro) |
+| 2026-12-07 | Clarificación ronda 2 (asistente): condiciones del acta, conformidad con observaciones |

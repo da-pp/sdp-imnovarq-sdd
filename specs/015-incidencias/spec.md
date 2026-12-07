@@ -1,6 +1,6 @@
 # Spec 015: Incidencias
 
-- **Estado:** Borrador
+- **Estado:** En revisión
 - **Fecha:** 2026-12-07
 - **Rama sugerida:** `015-incidencias`
 
@@ -35,8 +35,9 @@ Qué ve y qué hace cada perfil en este módulo (detalle global en `.sdd/base/pe
 **Criterios de aceptación**
 - **CA-1.1** Pueden abrir: la arquitecta (cualquier tipo), el contratista (sobre su tarea) y el cliente (reclamo, durante la obra o en garantía).
 - **CA-1.2** Campos: tipo (`Bloqueo de tarea`, `Problema técnico`, `Reclamo del cliente`, `Seguridad / vecinos`), criticidad (`Baja`, `Media`, `Alta`, `Crítica`), descripción, foto (obligatoria, una o más), tarea vinculada (obligatoria para bloqueo), contactos externos vinculados.
-- **CA-1.3** El cliente solo puede abrir `Reclamo del cliente`; el contratista, `Bloqueo de tarea`, `Problema técnico` o `Seguridad` sobre su tarea **(propuesta)**.
+- **CA-1.3** El cliente solo puede abrir `Reclamo del cliente`; el contratista, `Bloqueo de tarea`, `Problema técnico` o `Seguridad` sobre su tarea; la arquitecta, todos.
 - **CA-1.4** Nace `Abierta`.
+- **CA-1.5** El cliente no elige criticidad: su reclamo entra como `Media` y la arquitecta la ajusta.
 
 ### RF-2: Avisos por criticidad
 
@@ -92,10 +93,14 @@ Qué ve y qué hace cada perfil en este módulo (detalle global en `.sdd/base/pe
 | EventoIncidencia | incidencia, estado, comentario, fotos, usuario, fecha |
 
 ## 10. Preguntas abiertas
-- [NECESITA ACLARACIÓN: ¿El cliente elige la criticidad de su reclamo o la define la arquitecta?]
-- [NECESITA ACLARACIÓN: confirmar el comportamiento marcado como (propuesta) en CA-1.3]
+- Ninguna.
+
+### Clarificaciones (2026-12-07)
+- ¿Quién abre qué tipo? → **Restringido** por perfil (CA-1.3).
+- ¿Criticidad del reclamo? → **La define la arquitecta** (CA-1.5).
 
 ## Historial de cambios
 | Fecha | Cambio |
 |-------|--------|
 | 2026-12-07 | Creación (a partir de los documentos MVP y maestro) |
+| 2026-12-07 | Clarificación ronda 2 (asistente): tipos por perfil, criticidad del reclamo |

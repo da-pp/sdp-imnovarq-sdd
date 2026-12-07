@@ -1,6 +1,6 @@
 # Spec 016: Chat
 
-- **Estado:** Borrador
+- **Estado:** En revisión
 - **Fecha:** 2026-12-07
 - **Rama sugerida:** `016-chat`
 
@@ -30,6 +30,8 @@ Qué ve y qué hace cada perfil en este módulo (detalle global en `.sdd/base/pe
 **Criterios de aceptación**
 - **CA-1.1** Puedo escribir 1 a 1 solo a quienes permite la matriz de chat de `.sdd/base/permisos.md` §3; el resto no aparece como opción.
 - **CA-1.2** El cliente nunca puede escribir a un contratista ni viceversa; la API lo rechaza.
+- **CA-1.3** Los mensajes directos son por obra: si dos personas comparten dos obras, tienen una conversación en cada una.
+- **CA-1.4** Los contactos adicionales del cliente no usan el chat.
 
 ### RF-2: Grupos (Arquitecta)
 
@@ -91,9 +93,14 @@ Qué ve y qué hace cada perfil en este módulo (detalle global en `.sdd/base/pe
 | Lectura | mensaje, usuario, fecha |
 
 ## 10. Preguntas abiertas
-- [NECESITA ACLARACIÓN: ¿Los mensajes directos son por obra o globales entre dos personas?]
+- Ninguna.
+
+### Clarificaciones (2026-12-07)
+- ¿Directos por obra o generales? → **Por obra** (CA-1.3).
+- ¿Contactos adicionales en el chat? → **No** (CA-1.4).
 
 ## Historial de cambios
 | Fecha | Cambio |
 |-------|--------|
 | 2026-12-07 | Creación (a partir de los documentos MVP y maestro) |
+| 2026-12-07 | Clarificación ronda 2 (asistente): directos por obra, sin contactos adicionales |

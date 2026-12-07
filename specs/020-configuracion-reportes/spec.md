@@ -1,6 +1,6 @@
 # Spec 020: Configuración, plantillas de comprobantes y reportes
 
-- **Estado:** Borrador
+- **Estado:** En revisión
 - **Fecha:** 2026-12-07
 - **Rama sugerida:** `020-configuracion-reportes`
 
@@ -40,7 +40,7 @@ Qué ve y qué hace cada perfil en este módulo (detalle global en `.sdd/base/pe
 
 **Criterios de aceptación**
 - **CA-2.1** Vigencia por defecto de presupuestos, umbral de aprobación de gastos del cliente, horario de atención, feriados, recordatorios (plazos), umbral de alerta ejecutado vs pagado, meses de garantía por defecto, mínimo de reposición del fondo, discriminar IVA (apagado, D-004).
-- **CA-2.2** Los turnos (08–12 y 14–18) se muestran fijos y no editables (MVP §8.2.4).
+- **CA-2.2** Los turnos (lunes a viernes 08–12 y 14–18; sábados 08–13) se muestran fijos y no editables (MVP §8.2.4, D-009).
 - **CA-2.3** Cada cambio aplica de inmediato, queda en la auditoría y se notifica a la arquitecta en su panel de pendientes.
 
 ### RF-3: Plantillas de documentos
@@ -97,3 +97,4 @@ Qué ve y qué hace cada perfil en este módulo (detalle global en `.sdd/base/pe
 | Fecha | Cambio |
 |-------|--------|
 | 2026-12-07 | Creación (a partir de los documentos MVP y maestro) |
+| 2026-12-07 | Clarificación ronda 2 (asistente): turnos de sábado |

@@ -1,6 +1,6 @@
 # Spec 011: Caja chica
 
-- **Estado:** Borrador
+- **Estado:** En revisión
 - **Fecha:** 2026-12-07
 - **Rama sugerida:** `011-caja-chica`
 
@@ -80,9 +80,13 @@ Qué ve y qué hace cada perfil en este módulo (detalle global en `.sdd/base/pe
 | GastoCajaChica | fondo, concepto, monto, fecha, proveedor, recibo, estado, aprobado por, reintegrado en |
 
 ## 10. Preguntas abiertas
-- [NECESITA ACLARACIÓN: ¿Quién usa la caja chica en obra además de la arquitecta (¿un contratista de confianza?)?]
+- Ninguna.
+
+### Clarificaciones (2026-12-07)
+- ¿Quién maneja la caja chica? → **Solo personas internas** del estudio (CA-1.1).
 
 ## Historial de cambios
 | Fecha | Cambio |
 |-------|--------|
 | 2026-12-07 | Creación (a partir de los documentos MVP y maestro) |
+| 2026-12-07 | Clarificación ronda 2 (asistente): solo internos |

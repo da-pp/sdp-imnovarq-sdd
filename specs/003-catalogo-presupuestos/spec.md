@@ -1,6 +1,6 @@
 # Spec 003: Catálogo y presupuestos
 
-- **Estado:** Borrador
+- **Estado:** En revisión
 - **Fecha:** 2026-12-07
 - **Rama sugerida:** `003-catalogo-presupuestos`
 
@@ -80,7 +80,7 @@ Como Arquitecta, quiero aplicar un aumento porcentual a uno o varios rubros, par
 - **CA-2.1** Elijo rubros, porcentaje y a qué aplica (costo y/o precio, mano de obra y/o materiales).
 - **CA-2.2** Antes de confirmar veo una vista previa con la cantidad de ítems afectados y ejemplos antes → después.
 - **CA-2.3** Al confirmar se actualizan los ítems y queda un registro del aumento (fecha, rubros, %).
-- **CA-2.4** El aumento **no** modifica presupuestos enviados ni aceptados; solo afecta borradores nuevos y presupuestos regenerados (MVP §14.4). En borradores existentes, se me ofrece actualizar sus precios **(propuesta)**.
+- **CA-2.4** El aumento **no** modifica presupuestos enviados ni aceptados; solo afecta borradores nuevos y presupuestos regenerados (MVP §14.4). Al aplicarlo, se me muestran los borradores afectados y elijo cuáles actualizar a los precios nuevos.
 
 ### RF-3: Plantillas por tipo
 
@@ -107,6 +107,7 @@ Como Arquitecta, quiero crear un presupuesto, para un cliente.
 - **CA-5.1** Elijo cliente (o lo creo, spec 002), tipo (`Obra` o `Encargo`), objeto ("Reforma integral baño y cocina"), dirección de la obra y punto de partida: en blanco, plantilla, duplicar un presupuesto anterior o desde un relevamiento.
 - **CA-5.2** Si es un **adicional**, lo creo desde la obra (o desde una incidencia de tipo problema técnico, spec 015, o un pedido de adicional del cliente) y queda vinculado.
 - **CA-5.3** El presupuesto nace en `Borrador`, versión 1, con la vigencia por defecto (parámetro, 7 días).
+- **CA-5.4** Cada presupuesto recibe un número correlativo por año con la versión al final (por ejemplo, `PRE-2026-0001 v2`); las nuevas versiones conservan el número y suben la versión. Formato configurable (spec 020).
 
 ### RF-6: Ítems del presupuesto de obra
 
@@ -145,7 +146,7 @@ Como Arquitecta, quiero crear un presupuesto, para un cliente.
 - **CA-10.1** Defino cuotas con monto (o % del total) y disparador: fecha fija, hito del cronograma, hito de evento ("fin de fabricación", "contra entrega") o plazo relativo ("25 días desde el anticipo").
 - **CA-10.2** La cuota 1 es siempre la **seña**, con disparador "al aceptar".
 - **CA-10.3** La suma de las cuotas debe ser igual al total; si no, no puedo enviar el presupuesto.
-- **CA-10.4** Si el cliente acepta solo algunas partidas, el plan se recalcula proporcionalmente y me lo muestra para ajustar antes de habilitar el cobro **(propuesta)**.
+- **CA-10.4** Si el cliente acepta solo algunas partidas, el plan se recalcula proporcionalmente y me lo muestra para confirmar o ajustar; el cobro de la seña se habilita recién cuando lo confirmo.
 
 ### RF-11: Duplicar y comparar versiones
 
@@ -249,13 +250,15 @@ Simulador o cotizador público (eliminado). Pago de la seña y validación (spec
 | SolicitudCambios | presupuesto, versión, comentario, fecha |
 
 ## 10. Preguntas abiertas
-- [NECESITA ACLARACIÓN: ¿Numeración de presupuestos: correlativa global (`PRE-2026-0001`) con sufijo de versión (`v2`)?]
-- [NECESITA ACLARACIÓN: ¿Al aceptar parcialmente, el plan de cuotas se recalcula solo o la arquitecta lo ajusta antes de habilitar el cobro?]
-- [NECESITA ACLARACIÓN: ¿Al aplicar un aumento masivo, actualizamos los borradores abiertos o los dejamos como están?]
-- [NECESITA ACLARACIÓN: confirmar el comportamiento marcado como (propuesta) en CA-2.4]
-- [NECESITA ACLARACIÓN: confirmar el comportamiento marcado como (propuesta) en CA-10.4]
+- Ninguna.
+
+### Clarificaciones (2026-12-07)
+- ¿Numeración? → `PRE-2026-0001 v2` (CA-5.4).
+- ¿Plan de cuotas con aceptación parcial? → Se recalcula en proporción y la arquitecta lo confirma antes de habilitar el cobro (CA-10.4).
+- ¿Aumento masivo y borradores? → Se ofrecen para actualizar, con la lista de afectados (CA-2.4).
 
 ## Historial de cambios
 | Fecha | Cambio |
 |-------|--------|
 | 2026-12-07 | Creación (a partir de los documentos MVP y maestro) |
+| 2026-12-07 | Clarificación ronda 2 (asistente): numeración, plan con aceptación parcial, aumentos y borradores |

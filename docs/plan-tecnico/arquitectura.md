@@ -51,14 +51,14 @@
 - Detalle en `modelo-datos.md`.
 
 ## 7. Archivos
-- Interfaz `AlmacenamientoPort` (`subir`, `descargarUrlFirmada`, `borrar`, `mover`) con adaptadores Drive y S3-compatible/VPS; NAS después.
+- Interfaz `AlmacenamientoPort` (`subir`, `descargarUrlFirmada`, `borrar`, `mover`). Adaptador del MVP: **Google Drive** del estudio (cuenta de servicio, D-011); la API hace de proxy de descargas para no exponer enlaces de Drive. NAS después.
 - Subidas reanudables (protocolo tus) y compresión de imágenes en el cliente antes de subir.
 - Miniaturas generadas por worker.
 
 ## 8. Tiempo real y notificaciones
 - WebSocket (Socket.IO o ws nativo de Nest) para chat, campanita y panel de pendientes.
 - Web push con VAPID en el MVP; servicio de push común preparado para Expo/FCM/APNs.
-- Email transaccional por proveedor SMTP/API configurable; respeta horario de atención.
+- Email transaccional con **Resend** (D-012), detrás de una interfaz propia; respeta horario de atención.
 
 ## 9. PDF
 - Plantillas HTML (spec 020) renderizadas con Chromium headless en un worker. Numeración correlativa con secuencias por tipo en Postgres.
@@ -71,12 +71,10 @@
 - Tests unitarios de services y máquinas de estado; tests e2e de API con base real (Testcontainers); tests de visibilidad por perfil.
 - Lint y formato compartidos; CI en GitHub Actions con tests y verificación del contrato OpenAPI.
 
-## 12. Despliegue (propuesta para el MVP)
-- Contenedores Docker: API, worker, Postgres gestionado, Redis gestionado.
-- Frontend en Vercel o el mismo VPS.
+## 12. Despliegue (D-012)
+- **VPS propio** con Docker Compose: API, worker, PostgreSQL, Redis, frontend Next.js y proxy inverso con HTTPS.
 - Backups diarios de Postgres con restauración probada (spec 020).
 - Entornos: desarrollo, staging, producción.
 
 ## Preguntas abiertas
-1. ¿Dónde se aloja: VPS propio (coincide con almacenamiento en VPS) o servicios gestionados (Railway, Render, Vercel)?
-2. ¿Proveedor de email transaccional (Resend, SES, SMTP propio)?
+- Ninguna.

@@ -1,6 +1,6 @@
 # Spec 006: Cronograma (Gantt)
 
-- **Estado:** Borrador
+- **Estado:** En revisión
 - **Fecha:** 2026-12-07
 - **Rama sugerida:** `006-cronograma-gantt`
 
@@ -51,12 +51,14 @@ Qué ve y qué hace cada perfil en este módulo (detalle global en `.sdd/base/pe
 - **CA-1.2** Duración en horas = Σ(cantidad / rendimiento) × 8. Si un ítem no tiene rendimiento, la tarea queda marcada "sin duración" y debo cargarla a mano.
 - **CA-1.3** Puedo ajustar cada duración y elegir por tarea si ocupa un **turno** (4 h/día) o el **día completo** (8 h/día). Ejemplo: 32 h en turno mañana = 8 días; en día completo = 4 días.
 - **CA-1.4** Se propone un orden por etapa por defecto del rubro (Demolición → Instalaciones → Terminaciones…) que puedo cambiar.
+- **CA-1.5** Cada tarea tiene una sola modalidad (turno mañana, turno tarde o día completo). Para combinar modalidades se divide en dos tareas.
 
 ### RF-2: Calendario y horarios
 
 **Criterios de aceptación**
-- **CA-2.1** Solo días hábiles: se saltean fines de semana y feriados nacionales (lista configurable por el Sis, spec 020).
-- **CA-2.2** Turnos fijos: mañana 08:00–12:00 y tarde 14:00–18:00; el margen de 2 h no es configurable.
+- **CA-2.1** Días de obra: lunes a viernes y sábados por la mañana; se saltean domingos y feriados nacionales (lista configurable por el Sis, spec 020).
+- **CA-2.2** Turnos fijos de lunes a viernes: mañana 08:00–12:00 y tarde 14:00–18:00; el margen de 2 h no es configurable.
+- **CA-2.4** Los sábados hay un único turno de 08:00 a 13:00 (5 h). Ese día un contratista puede estar en una sola obra, y el reglamento del edificio puede excluir el sábado.
 - **CA-2.3** Los horarios permitidos y el reglamento de la ficha técnica recortan los turnos disponibles (por ejemplo, si no se permite ruido a la mañana, una demolición solo puede ir a la tarde).
 
 ### RF-3: Dependencias
@@ -145,10 +147,14 @@ Ejecución de tareas (007). Partes diarios (fase 2).
 | Feriado | fecha, descripción |
 
 ## 10. Preguntas abiertas
-- [NECESITA ACLARACIÓN: ¿Una tarea larga puede partirse (por ejemplo, unos días a la mañana y otros día completo)?]
-- [NECESITA ACLARACIÓN: ¿Los sábados por la mañana cuentan como hábiles para obras (el estudio atiende sábados de 9 a 12)?]
+- Ninguna.
+
+### Clarificaciones (2026-12-07)
+- ¿Tarea partida en distintos turnos? → **No en el MVP**; se divide en dos tareas (CA-1.5).
+- ¿Sábados? → **Sí, solo de 08:00 a 13:00** (CA-2.1, CA-2.4). Lectura de la respuesta "solo se trabaja de 8:00 a 13:00": el sábado es día de obra con un único turno de 5 h. Decisión D-009.
 
 ## Historial de cambios
 | Fecha | Cambio |
 |-------|--------|
 | 2026-12-07 | Creación (a partir de los documentos MVP y maestro) |
+| 2026-12-07 | Clarificación ronda 2 (asistente): sin tareas partidas, sábados 08 a 13 |

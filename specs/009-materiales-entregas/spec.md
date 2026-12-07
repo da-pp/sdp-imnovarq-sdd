@@ -1,6 +1,6 @@
 # Spec 009: Materiales y entregas
 
-- **Estado:** Borrador
+- **Estado:** En revisión
 - **Fecha:** 2026-12-07
 - **Rama sugerida:** `009-materiales-entregas`
 
@@ -101,9 +101,13 @@ Qué ve y qué hace cada perfil en este módulo (detalle global en `.sdd/base/pe
 | Entrega | compra o compra directa, fecha, franja, quién recibe, estado, foto, faltantes |
 
 ## 10. Preguntas abiertas
-- [NECESITA ACLARACIÓN: ¿La arquitecta necesita un catálogo de materiales con proveedores habituales en el MVP, o alcanza con texto libre?]
+- Ninguna.
+
+### Clarificaciones (2026-12-07)
+- ¿Catálogo de materiales o texto libre? → **Texto libre con sugerencias** de los materiales de la tarea (CA-1.1).
 
 ## Historial de cambios
 | Fecha | Cambio |
 |-------|--------|
 | 2026-12-07 | Creación (a partir de los documentos MVP y maestro) |
+| 2026-12-07 | Clarificación ronda 2 (asistente): texto libre con sugerencias |

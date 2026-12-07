@@ -1,6 +1,6 @@
 # Spec 014: Encargos a terceros
 
-- **Estado:** Borrador
+- **Estado:** En revisión
 - **Fecha:** 2026-12-07
 - **Rama sugerida:** `014-encargos-a-terceros`
 
@@ -26,7 +26,7 @@ Qué ve y qué hace cada perfil en este módulo (detalle global en `.sdd/base/pe
 - **HU-2:** Aceptación y cobro (→ RF-2)
 - **HU-3:** Hitos de fabricación y entrega (→ RF-3)
 - **HU-4:** Planos del encargo (→ RF-4)
-- **HU-5:** Pagos al proveedor (propuesta) (→ RF-5)
+- **HU-5:** Pagos al proveedor (→ RF-5)
 
 ## 5. Requisitos funcionales
 
@@ -60,7 +60,7 @@ Qué ve y qué hace cada perfil en este módulo (detalle global en `.sdd/base/pe
 - **CA-4.1** Los planos y especificaciones del encargo se archivan en Encargos a terceros.
 - **CA-4.2** El diseñador ve planos y especificaciones sin montos; el contratista que instala ve solo los planos de ese encargo.
 
-### RF-5: Pagos al proveedor (propuesta)
+### RF-5: Pagos al proveedor
 
 **Criterios de aceptación**
 - **CA-5.1** Administración registra los pagos al proveedor del encargo con comprobante, para ver el margen real.
@@ -87,9 +87,13 @@ Qué ve y qué hace cada perfil en este módulo (detalle global en `.sdd/base/pe
 | PagoProveedor | encargo, monto, moneda, fecha, comprobante |
 
 ## 10. Preguntas abiertas
-- [NECESITA ACLARACIÓN: ¿Registrar pagos al proveedor del encargo entra en el MVP?]
+- Ninguna.
+
+### Clarificaciones (2026-12-07)
+- ¿Pagos a proveedores en el MVP? → **Sí** (RF-5).
 
 ## Historial de cambios
 | Fecha | Cambio |
 |-------|--------|
 | 2026-12-07 | Creación (a partir de los documentos MVP y maestro) |
+| 2026-12-07 | Clarificación ronda 2 (asistente): pagos a proveedores en el MVP |

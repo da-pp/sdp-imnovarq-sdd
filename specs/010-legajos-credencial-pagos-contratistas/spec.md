@@ -1,6 +1,6 @@
 # Spec 010: Legajos, credencial QR y pagos a contratistas
 
-- **Estado:** Borrador
+- **Estado:** En revisión
 - **Fecha:** 2026-12-07
 - **Rama sugerida:** `010-legajos-credencial-pagos-contratistas`
 
@@ -86,7 +86,7 @@ Qué ve y qué hace cada perfil en este módulo (detalle global en `.sdd/base/pe
 ### RF-7: Verificar una credencial
 
 **Criterios de aceptación**
-- **CA-7.1** Al escanear el QR con cualquier celular se abre una página pública que muestra foto, nombre, gremio y si está **habilitado hoy en esa obra** (sí/no), sin exponer DNI completo ni datos sensibles **(propuesta)**.
+- **CA-7.1** Al escanear el QR con cualquier celular se abre una página pública que muestra foto, nombre, gremio y si está **habilitado hoy en esa obra** (sí/no), y nada más (sin DNI ni dirección de la obra).
 - **CA-7.2** El QR contiene un token firmado, no datos personales; se puede revocar.
 
 <!-- Grupo C: Pagos a contratistas -->
@@ -135,10 +135,13 @@ Qué ve y qué hace cada perfil en este módulo (detalle global en `.sdd/base/pe
 | Anticipo | contratista, obra o tarea, monto, saldo, comprobante |
 
 ## 10. Preguntas abiertas
-- [NECESITA ACLARACIÓN: ¿Qué muestra exactamente la página pública del QR (¿DNI parcial? ¿obra?)]
-- [NECESITA ACLARACIÓN: confirmar el comportamiento marcado como (propuesta) en CA-7.1]
+- Ninguna.
+
+### Clarificaciones (2026-12-07)
+- ¿Qué muestra el QR? → **Mínimo**: foto, nombre, gremio y habilitado hoy sí/no (CA-7.1).
 
 ## Historial de cambios
 | Fecha | Cambio |
 |-------|--------|
 | 2026-12-07 | Creación (a partir de los documentos MVP y maestro) |
+| 2026-12-07 | Clarificación ronda 2 (asistente): página pública mínima del QR |
