@@ -42,10 +42,10 @@
 - [x] T032 `NotificadorPort` con adaptador Resend y cola BullMQ (invitaciones, recuperación, 2FA, cambios de permisos) — archivos: `backend/src/modules/notificaciones-basicas/` — cubre: RF-1, RF-4, RF-5, RF-9
 
 ## Fase 4 — Integración (web)
-- [ ] T033 [P] Pantallas de login (email y Google), activación, recuperación y 2FA, mobile-first — archivos: `web/app/(auth)/` — cubre: RF-2, RF-3, RF-4, RF-5
-- [ ] T034 [P] Mi perfil: datos, firma, Google vinculado, 2FA y notificaciones — archivos: `web/app/perfil/` — cubre: RF-7
-- [ ] T035 [P] Administración del sistema: usuarios, permisos (con restricciones bloqueadas), auditoría, solicitudes de soporte — archivos: `web/app/sistema/` — cubre: RF-1, RF-6, RF-9, RF-10, RF-11
-- [ ] T036 e2e Playwright del flujo de login con 2FA y del alta por Sis — archivos: `web/tests/auth.spec.ts` — cubre: RF-1, RF-3, RF-4
+- [x] T033 [P] Pantallas de login (email y Google), activación, recuperación y 2FA, mobile-first — archivos: `web/app/(auth)/` — cubre: RF-2, RF-3, RF-4, RF-5
+- [x] T034 [P] Mi perfil: datos, firma, Google vinculado, 2FA y notificaciones — archivos: `web/app/perfil/` — cubre: RF-7
+- [x] T035 [P] Administración del sistema: usuarios, permisos (con restricciones bloqueadas), auditoría, solicitudes de soporte — archivos: `web/app/sistema/` — cubre: RF-1, RF-6, RF-9, RF-10, RF-11
+- [x] T036 e2e Playwright del flujo de login con 2FA y del alta por Sis — archivos: `web/tests/auth.spec.ts` — cubre: RF-1, RF-3, RF-4
 
 ## Fase 5 — Pulido
 - [ ] T037 [P] Rate limiting y cabeceras de seguridad; revisión de logs sin datos personales — archivos: `backend/src/main.ts` — cubre: RNF

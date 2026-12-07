@@ -121,6 +121,7 @@ Agregado al empezar la Fase 2: los tests e2e (T009–T020) necesitan el contrato
 - Permisos sin caché en memoria: `PermisosGuard` lee la fila por su clave única en cada request, así un cambio aplica de inmediato en todas las instancias (CA-9.3). Las restricciones duras salen siempre del código.
 - La auditoría se escribe desde los servicios, dentro de la misma transacción que el cambio, en vez de un interceptor genérico; el modo soporte audita cada request en la estrategia JWT.
 - Variable nueva `CIFRADO_CLAVE` (32+ caracteres, obligatoria en producción) para el secreto TOTP con AES-256-GCM.
+- Lectura de soporte (aprobado el 2026-12-07, al empezar T035): `GET /soporte/solicitudes` (Sis ve todas; el usuario, las suyas; paginación por cursor; cada una con `usuario {id, nombre, apellido, email}`) y `GET /soporte/solicitudes/:id` (Sis o el destinatario; ajena → `404 NO_ENCONTRADO`). Las aceptadas vencidas se muestran como `EXPIRADA`.
 - El throttling de login es el bloqueo por email en Redis (CA-3.2); el límite general por IP (`@nestjs/throttler`) queda para T037.
 
 **Acciones de auditoría** (`accion`): `LOGIN`, `LOGIN_FALLIDO`, `LOGOUT`, `DOSFA_CONFIGURADO`, `DOSFA_RESETEADO`, `USUARIO_ALTA`, `USUARIO_BLOQUEO`, `USUARIO_DESBLOQUEO`, `USUARIO_BAJA`, `PERMISO_CAMBIADO`, `SOPORTE_ACCESO`. *(Complemento al escribir T019.)*
