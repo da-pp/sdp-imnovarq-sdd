@@ -67,7 +67,7 @@ Cada tarea empieza por su test (debe fallar) y después la implementación.
 
 ## Fase 7 — Ajustes de la segunda verificación (aprobada el 2026-12-07)
 Cada tarea empieza por su test (debe fallar) y después la implementación.
-- [ ] T050 [P] `LOGIN_FALLIDO` sin email en claro: guardar un hash del email (para correlacionar) y, para Sis, nada que identifique a un cliente; e2e — archivos: `backend/src/modules/auth/auth.service.ts`, `backend/test/e2e/auditoria.e2e-spec.ts` — cubre: RF-10, Constitución II
+- [x] T050 [P] `LOGIN_FALLIDO` sin email en claro: guardar un hash del email (para correlacionar) y, para Sis, nada que identifique a un cliente; e2e — archivos: `backend/src/modules/auth/auth.service.ts`, `backend/test/e2e/auditoria.e2e-spec.ts` — cubre: RF-10, Constitución II
 - [ ] T051 [P] Token de soporte solo para el Sis que hizo la solicitud; con el token, rechazar si el usuario observado o el Sis ya no están activos; e2e — archivos: `backend/src/modules/soporte/`, `backend/src/modules/auth/jwt.strategy.ts`, `backend/test/e2e/soporte.e2e-spec.ts` — cubre: RF-11
 - [ ] T052 [P] Alta del cliente (registro y Google) con usuario y `CLIENTE_ALTA` en una transacción; email repetido en el alta con Google → `409 CUENTA_EXISTENTE`; e2e — archivos: `backend/src/modules/usuarios/cuenta-cliente.controller.ts`, `backend/src/modules/auth/auth.service.ts` — cubre: RF-2, RF-3
 - [ ] T053 Transferencia de Arquitecta: actualizar con condición de estado dentro de la transacción, `estadoAnterior` en el detalle, e2e con una cuenta de Administración que ya tiene 2FA — archivos: `backend/src/modules/usuarios/usuarios.service.ts`, `backend/test/e2e/transferir-arquitecta.e2e-spec.ts` — cubre: RF-6
