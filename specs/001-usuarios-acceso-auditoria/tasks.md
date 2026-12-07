@@ -80,20 +80,23 @@ Cada tarea empieza por su test (debe fallar) y después la implementación.
 - [x] T057 [P] Cierre anticipado del modo soporte: `Aceptada → Expirada` cuando el usuario observado o el Sis dejan de estar activos, con `fin` actualizado y `SOPORTE_EXPIRADA` en la auditoría; e2e — archivos: `backend/src/modules/auth/jwt.strategy.ts`, `backend/test/e2e/soporte.e2e-spec.ts` — cubre: RF-11, Constitución IV
 - [x] T058 [P] Email repetido en el alta con Google: unit de `crearCliente` con P2002, e2e más estricto y link a "iniciar sesión" en la web; `FotosGoogle` cancela el cuerpo que descarta — archivos: `backend/src/modules/auth/`, `backend/test/e2e/cuenta-cliente.e2e-spec.ts`, `backend/src/infraestructura/fotos-externas.ts`, `web/app/(auth)/registro/formulario-registro.tsx` — cubre: RF-2, RF-3
 
+## Fase 9 — Ajustes de la cuarta verificación (aprobada el 2026-12-07)
+- [ ] T059 Cerrar las solicitudes de soporte `ACEPTADA` en la misma transacción que bloquea, da de baja o transfiere a la Arquitecta, cuando la cuenta afectada es la observada o la solicitante (`fin` = ahora, `SOPORTE_EXPIRADA` una sola vez); la comprobación de `jwt.strategy.ts` queda como red de seguridad; e2e por las rutas reales, sin volver a usar el token, y con requests repetidos — archivos: `backend/src/modules/soporte/expiracion.ts`, `backend/src/modules/usuarios/usuarios.service.ts`, `backend/src/modules/auth/jwt.strategy.ts`, `backend/test/e2e/soporte.e2e-spec.ts` — cubre: RF-6, RF-11, Constitución IV
+
 ## Matriz de trazabilidad
 | Requisito | Tareas | Tests |
 |-----------|--------|-------|
 | RF-1 | T026, T027, T032, T035, T036, T048 | T009, T048 |
 | RF-2 | T028, T033, T046, T052, T058 | T010, T046, T052, T058 |
-| RF-3 | T023, T024, T033, T036, T045, T052, T054, T055 | T011, T012, T045, T052, T054, T055 |
+| RF-3 | T023, T024, T033, T036, T045, T052, T054, T055, T058 | T011, T012, T045, T052, T054, T055, T058 |
 | RF-4 | T025, T032, T033, T043 | T013, T043 |
 | RF-5 | T026, T032, T033 | T014 |
-| RF-6 | T007, T027, T035, T047, T053 | T015, T047, T053 |
+| RF-6 | T007, T027, T035, T047, T053, T059 | T015, T047, T053, T059 |
 | RF-7 | T029, T034 | T016 |
 | RF-8 | T022, T030, T040 | T017, T040 |
 | RF-9 | T008, T022, T032, T035, T039 | T018, T039 |
 | RF-10 | T007, T021, T035, T041, T050, T056 | T019, T041, T050, T056 |
-| RF-11 | T031, T035, T051, T057 | T020, T051, T057 |
+| RF-11 | T031, T035, T051, T057, T059 | T020, T051, T057, T059 |
 
 ## Dependencias
 - T002–T006 dependen de T001. T007 depende de T002. T009–T020 dependen de T007.

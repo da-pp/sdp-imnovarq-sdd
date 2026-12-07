@@ -127,5 +127,5 @@ stateDiagram-v2
 **Guardas:**
 - Solo se pide sobre un usuario `Activa`. Solo el destinatario acepta o rechaza, y solo desde `Pendiente`.
 - Con `Aceptada` y dentro del plazo, Sis obtiene un token de solo lectura; para seguir después de `Expirada` hace falta una solicitud nueva (CA-11.2).
-- La expiración anticipada fija `fin` en ese momento y queda en la auditoría (`SOPORTE_EXPIRADA` con el motivo).
+- La expiración anticipada ocurre en la misma operación que bloquea o da de baja la cuenta (también al transferir el rol de Arquitecta), fija `fin` en ese momento y queda una vez en la auditoría (`SOPORTE_EXPIRADA` con el motivo).
 - `Rechazada` y `Expirada` son finales.
