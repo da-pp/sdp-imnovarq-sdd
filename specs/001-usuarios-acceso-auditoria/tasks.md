@@ -65,20 +65,29 @@ Cada tarea empieza por su test (debe fallar) y después la implementación.
 - [x] T048 [P] Enmascarar email y teléfono de CLIENTE y CONTACTO para Sis en `GET /usuarios` y en soporte; test de visibilidad — archivos: `backend/src/modules/usuarios/`, `backend/src/modules/soporte/`, `backend/test/visibilidad/` — cubre: RF-1
 - [x] T049 [P] `npm run bench:login` con autocannon y Testcontainers; falla si p95 > 1 s; procedimiento en el README — archivos: `backend/test/bench/`, `backend/package.json` — cubre: RNF
 
+## Fase 7 — Ajustes de la segunda verificación (aprobada el 2026-12-07)
+Cada tarea empieza por su test (debe fallar) y después la implementación.
+- [ ] T050 [P] `LOGIN_FALLIDO` sin email en claro: guardar un hash del email (para correlacionar) y, para Sis, nada que identifique a un cliente; e2e — archivos: `backend/src/modules/auth/auth.service.ts`, `backend/test/e2e/auditoria.e2e-spec.ts` — cubre: RF-10, Constitución II
+- [ ] T051 [P] Token de soporte solo para el Sis que hizo la solicitud; con el token, rechazar si el usuario observado o el Sis ya no están activos; e2e — archivos: `backend/src/modules/soporte/`, `backend/src/modules/auth/jwt.strategy.ts`, `backend/test/e2e/soporte.e2e-spec.ts` — cubre: RF-11
+- [ ] T052 [P] Alta del cliente (registro y Google) con usuario y `CLIENTE_ALTA` en una transacción; email repetido en el alta con Google → `409 CUENTA_EXISTENTE`; e2e — archivos: `backend/src/modules/usuarios/cuenta-cliente.controller.ts`, `backend/src/modules/auth/auth.service.ts` — cubre: RF-2, RF-3
+- [ ] T053 Transferencia de Arquitecta: actualizar con condición de estado dentro de la transacción, `estadoAnterior` en el detalle, e2e con una cuenta de Administración que ya tiene 2FA — archivos: `backend/src/modules/usuarios/usuarios.service.ts`, `backend/test/e2e/transferir-arquitecta.e2e-spec.ts` — cubre: RF-6
+- [ ] T054 [P] `PATCH /yo`: clientes y contactos no pueden dejar el teléfono vacío; e2e — archivos: `backend/src/modules/usuarios/yo.service.ts`, `backend/test/e2e/mi-perfil.e2e-spec.ts` — cubre: RF-3, RF-7
+- [ ] T055 [P] `FotosGoogle`: leer en streaming con corte a los 2 MB y comprobar los bytes iniciales (JPEG, PNG o WebP); unit — archivos: `backend/src/infraestructura/fotos-externas.ts` — cubre: RF-3
+
 ## Matriz de trazabilidad
 | Requisito | Tareas | Tests |
 |-----------|--------|-------|
 | RF-1 | T026, T027, T032, T035, T036, T048 | T009, T048 |
-| RF-2 | T028, T033, T046 | T010, T046 |
-| RF-3 | T023, T024, T033, T036, T045 | T011, T012, T045 |
+| RF-2 | T028, T033, T046, T052 | T010, T046, T052 |
+| RF-3 | T023, T024, T033, T036, T045, T052, T054, T055 | T011, T012, T045, T052, T054, T055 |
 | RF-4 | T025, T032, T033, T043 | T013, T043 |
 | RF-5 | T026, T032, T033 | T014 |
-| RF-6 | T007, T027, T035, T047 | T015, T047 |
+| RF-6 | T007, T027, T035, T047, T053 | T015, T047, T053 |
 | RF-7 | T029, T034 | T016 |
 | RF-8 | T022, T030, T040 | T017, T040 |
 | RF-9 | T008, T022, T032, T035, T039 | T018, T039 |
-| RF-10 | T007, T021, T035, T041 | T019, T041 |
-| RF-11 | T031, T035 | T020 |
+| RF-10 | T007, T021, T035, T041, T050 | T019, T041, T050 |
+| RF-11 | T031, T035, T051 | T020, T051 |
 
 ## Dependencias
 - T002–T006 dependen de T001. T007 depende de T002. T009–T020 dependen de T007.

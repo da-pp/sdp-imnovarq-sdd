@@ -96,7 +96,7 @@ Como Arquitecta, Administración o Administrador del sistema, debo usar 2FA, par
 - **CA-6.2** La baja es lógica: el usuario no entra más, pero su historial (tareas, mensajes, aprobaciones) se conserva con su nombre.
 - **CA-6.3** No se puede dar de baja a un contratista con tareas en `Asignada`, `Aceptada`, `En curso`, `Bloqueada`, `En revisión` o `Con correcciones`: el sistema lista las tareas a reasignar.
 - **CA-6.4** No se puede bloquear ni dar de baja a la única Arquitecta activa.
-- **CA-6.5** Para reemplazar a la Arquitecta, el Administrador del sistema usa "Transferir rol de Arquitecta": elige a un usuario interno activo, que pasa a ser la Arquitecta, y la anterior queda bloqueada o de baja, todo en una sola operación. Las sesiones de las dos se cierran, la nueva debe configurar 2FA al entrar, ambas reciben un email y queda en la auditoría.
+- **CA-6.5** Para reemplazar a la Arquitecta, el Administrador del sistema usa "Transferir rol de Arquitecta": elige a un usuario interno activo, que pasa a ser la Arquitecta, y la anterior queda bloqueada o de baja, todo en una sola operación. Las sesiones de las dos se cierran; la nueva debe tener 2FA activo y, si no lo tiene, lo configura al entrar. Ambas reciben un email y queda en la auditoría.
 
 ### RF-7: Mi perfil
 
@@ -191,4 +191,5 @@ Legajos de contratistas y credencial QR (spec 010). Plantillas de comprobantes y
 | 2026-12-07 | Clarificación ronda 1: login con Google para clientes; modo soporte de 60 minutos |
 | 2026-12-07 | Clarificación ronda 2 (asistente): contactos adicionales sin chat |
 | 2026-12-07 | Aprobada por Dani |
+| 2026-12-07 | Segunda verificación: CA-6.5 precisa que la nueva Arquitecta conserva su 2FA si ya lo tenía (N3) |
 | 2026-12-07 | Tras la verificación: CA-1.5 y CA-6.5 nuevos; CA-2.1, 2.3, 3.1, 3.5 y 7.1 precisados; RNF de login medible (D-016 a D-021) |
