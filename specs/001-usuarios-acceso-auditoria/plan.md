@@ -124,6 +124,13 @@ Agregado al empezar la Fase 2: los tests e2e (T009–T020) necesitan el contrato
 - Lectura de soporte (aprobado el 2026-12-07, al empezar T035): `GET /soporte/solicitudes` (Sis ve todas; el usuario, las suyas; paginación por cursor; cada una con `usuario {id, nombre, apellido, email}`) y `GET /soporte/solicitudes/:id` (Sis o el destinatario; ajena → `404 NO_ENCONTRADO`). Las aceptadas vencidas se muestran como `EXPIRADA`.
 - El throttling de login es el bloqueo por email en Redis (CA-3.2); el límite general por IP (`@nestjs/throttler`) queda para T037.
 
+**Ajustes al implementar (Fase 5, 2026-12-07):**
+- Límite por IP con `@nestjs/throttler` y contador en Redis (compartido entre instancias), por minuto: `general` para toda la API (`THROTTLE_LIMITE_GENERAL`, 300 por defecto) y `acceso` para login, Google, 2FA, activación, recuperación y registro juntos (`THROTTLE_LIMITE_AUTH`, 20; al superarlo bloquea 5 minutos). Responde `429 DEMASIADOS_INTENTOS` con `Retry-After`. `/salud` no tiene límite. Convive con el bloqueo por email de CA-3.2.
+- IP real detrás del proxy inverso con `TRUST_PROXY` (cantidad de saltos o IPs); la usan el límite y la auditoría.
+- Cabeceras con `helmet`: la API (solo JSON) con CSP `default-src 'none'; frame-ancestors 'none'`; `/api/docs` con la CSP por defecto de helmet. Sin `X-Powered-By`.
+- Logs sin datos personales: los errores de Prisma se registran solo con código, modelo y campos; sin `RESEND_API_KEY`, el contenido de los emails (con sus links) solo se escribe en desarrollo.
+- OpenAPI (T038): cada ruta documenta su respuesta con un esquema con nombre en `components.schemas` (escrito en Zod, estricto) y sus errores agrupados por status con la lista de códigos (`x-codigos-error`); las rutas con sesión llevan `security: bearer` y las de la matriz, el permiso que piden. La web toma sus tipos de `schema.d.ts` generado.
+
 **Acciones de auditoría** (`accion`): `LOGIN`, `LOGIN_FALLIDO`, `LOGOUT`, `DOSFA_CONFIGURADO`, `DOSFA_RESETEADO`, `USUARIO_ALTA`, `USUARIO_BLOQUEO`, `USUARIO_DESBLOQUEO`, `USUARIO_BAJA`, `PERMISO_CAMBIADO`, `SOPORTE_ACCESO`. *(Complemento al escribir T019.)*
 
 ## 7. Mapeo requisitos → diseño

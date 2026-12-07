@@ -48,8 +48,8 @@
 - [x] T036 e2e Playwright del flujo de login con 2FA y del alta por Sis — archivos: `web/tests/auth.spec.ts` — cubre: RF-1, RF-3, RF-4
 
 ## Fase 5 — Pulido
-- [ ] T037 [P] Rate limiting y cabeceras de seguridad; revisión de logs sin datos personales — archivos: `backend/src/main.ts` — cubre: RNF
-- [ ] T038 [P] Documentar endpoints y códigos de error en OpenAPI — archivos: `backend/src/modules/**` — cubre: —
+- [x] T037 [P] Rate limiting y cabeceras de seguridad; revisión de logs sin datos personales — archivos: `backend/src/main.ts` — cubre: RNF
+- [x] T038 [P] Documentar endpoints y códigos de error en OpenAPI — archivos: `backend/src/modules/**` — cubre: —
 
 ## Matriz de trazabilidad
 | Requisito | Tareas | Tests |
