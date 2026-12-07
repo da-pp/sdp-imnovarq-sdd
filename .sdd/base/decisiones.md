@@ -19,6 +19,12 @@ Decisiones tomadas con Dani cuando las fuentes se contradicen o no alcanzan. Cad
 | D-013 | 07/12/2026 | Repo de la app web | La app web del MVP se construye desde cero en **`sdp-imnovarq-web`** (rutas `web/…`). El proyecto Next.js existente `devzapotech/innovarq-frontend` (sitio público/SEO) queda **fuera del alcance** del SDD | Decisión de Dani al arrancar la implementación |
 | D-014 | 07/12/2026 | Tokens visuales de la web | La app (T006) toma sus tokens del sitio `innovarq-frontend` para verse igual: tinta `#111110`, salvia `#82866F` (hover `#A0A48C`), marfil `#F1EDE4`, blanco; opacidades de tinta y marfil (0.1–0.7); Cormorant Garamond para títulos e Inter para texto, pesos 300/400; tracking amplio en etiquetas (0.2–0.35em); bordes de 1px sin radio; selección salvia al 30%. Coincide con la Constitución. Solo se copian los valores, no el código; las fuentes se cargan con `next/font` (el sitio no las carga) | Decisión de Dani en T006 |
 | D-015 | 07/12/2026 | Tests y lint del backend | El backend usa lo que trae **Nest 12**: proyecto ESM, **Vitest** (unit y e2e, con Supertest y Testcontainers) y **oxlint**, en lugar de Jest y ESLint. Se corrigieron los planes 001–005 y T001. Prisma en su última versión estable (7.x, no la RC de la 8) | Decisión de Dani en T001 |
+| D-016 | 07/12/2026 | Datos del Contratista en Mi perfil | En `/yo` el Contratista edita solo el teléfono; nombre de fantasía y CBU/alias pasan al legajo (spec 010) | Verificación 001 (CA-7.1) |
+| D-017 | 07/12/2026 | Alta con Google | Se guarda la foto de Google en el almacenamiento propio y se exige completar los datos obligatorios que falten antes de seguir | Verificación 001 (CA-3.5) |
+| D-018 | 07/12/2026 | Registro del cliente | El formulario pide DNI o CUIT ya en la 001. El destino tras registro y login y el guardado fiscal se cierran en las specs 002, 004 y 018 | Verificación 001 (CA-2.1, 2.3, 3.1) |
+| D-019 | 07/12/2026 | Reemplazo de la Arquitecta | Acción atómica y auditada "Transferir rol de Arquitecta" (Sis), que resuelve el choque entre el índice de una sola activa y CA-6.4 | Verificación 001 (R5) |
+| D-020 | 07/12/2026 | Datos de contacto para Sis | Sis ve email y teléfono de CLIENTE y CONTACTO enmascarados; completos solo en modo soporte | Verificación 001; MVP §19.2 |
+| D-021 | 07/12/2026 | Medición del login p95 | Script `bench:login` con autocannon y Testcontainers en el backend; se corre a mano o en CI nocturno, no en cada PR | Verificación 001 (RNF) |
 
 ## Pendientes de decidir
 - (ninguno por ahora)

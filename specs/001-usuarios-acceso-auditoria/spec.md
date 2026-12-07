@@ -51,26 +51,27 @@ Como Administrador del sistema, quiero dar de alta cuentas de Arquitecta, Admini
 - **CA-1.2** Dado un email ya registrado, cuando intento crear otra cuenta con él, entonces el sistema lo rechaza indicando que ya existe.
 - **CA-1.3** Dado que creo una cuenta de Contratista, entonces se crea también su legajo vacío para que lo complete Administración (spec 010).
 - **CA-1.4** El alta queda en la auditoría.
+- **CA-1.5** En la lista de usuarios, el Administrador del sistema ve el email y el teléfono de clientes y contactos adicionales enmascarados (por ejemplo, `j***@gmail.com`, `***4521`). Para verlos completos necesita el modo soporte (RF-11).
 
 ### RF-2: Cuenta del cliente desde el presupuesto
 
 Como Cliente, quiero crear mi cuenta al aceptar el presupuesto, para subir el comprobante de la seña y seguir mi obra.
 
 **Criterios de aceptación**
-- **CA-2.1** Dado que acepté un presupuesto desde el link, cuando completo nombre, apellido, email, teléfono y contraseña, entonces se crea mi cuenta vinculada a ese presupuesto y entro directo a subir el comprobante.
+- **CA-2.1** Dado que acepté un presupuesto desde el link, cuando completo nombre, apellido, email, teléfono y contraseña, entonces se crea mi cuenta vinculada a ese presupuesto y entro directo a subir el comprobante. *(La pantalla de subir el comprobante es de la spec 004; hasta entonces se entra a Mi perfil.)*
 - **CA-2.2** Dado que ya tengo cuenta (por ejemplo, de una obra anterior), cuando acepto, entonces se me pide iniciar sesión y el presupuesto queda vinculado a mi cuenta existente.
-- **CA-2.3** Los datos fiscales (DNI o CUIT, condición frente al IVA, razón social) se piden en este paso y pueden completarse después.
+- **CA-2.3** Los datos fiscales (DNI o CUIT, condición frente al IVA, razón social) se piden en este paso y pueden completarse después. El formulario incluye el DNI (o CUIT) con validación de formato. *(Su guardado en la ficha del cliente es de la spec 002.)*
 
 ### RF-3: Iniciar sesión
 
 Como usuario, quiero iniciar sesión con email y contraseña, para acceder a lo mío.
 
 **Criterios de aceptación**
-- **CA-3.1** Con credenciales válidas entro a mi panel de pendientes (spec 018).
+- **CA-3.1** Con credenciales válidas entro a mi panel de pendientes (spec 018). *(Hasta la spec 018 se entra a Mi perfil.)*
 - **CA-3.2** Con credenciales inválidas veo un mensaje genérico ("email o contraseña incorrectos"); tras 5 intentos fallidos en 15 minutos la cuenta se bloquea 15 minutos.
 - **CA-3.3** Una cuenta `Bloqueada` o `Baja` no puede entrar y ve un mensaje que indica contactar al estudio.
 - **CA-3.4** La sesión se mantiene con un token renovable válido para web y app (Constitución V).
-- **CA-3.5** Dado que soy Cliente o contacto adicional, cuando elijo "Continuar con Google", entonces entro con mi cuenta de Google si su email coincide con el de mi cuenta; si no tengo cuenta y vengo del link de un presupuesto aceptado, se crea con los datos de Google (nombre, apellido, email, foto) y completo el resto.
+- **CA-3.5** Dado que soy Cliente o contacto adicional, cuando elijo "Continuar con Google", entonces entro con mi cuenta de Google si su email coincide con el de mi cuenta; si no tengo cuenta y vengo del link de un presupuesto aceptado, se crea con los datos de Google (nombre, apellido, email, foto) y, antes de seguir, completo en una pantalla "Completar datos" los obligatorios que falten (teléfono). La foto se guarda en el almacenamiento propio; si no se puede descargar, la cuenta se crea igual sin foto.
 - **CA-3.6** Una cuenta puede tener contraseña, Google o ambos; puedo vincular o desvincular Google desde Mi perfil siempre que me quede al menos un método de ingreso.
 
 ### RF-4: Doble factor
@@ -95,13 +96,14 @@ Como Arquitecta, Administración o Administrador del sistema, debo usar 2FA, par
 - **CA-6.2** La baja es lógica: el usuario no entra más, pero su historial (tareas, mensajes, aprobaciones) se conserva con su nombre.
 - **CA-6.3** No se puede dar de baja a un contratista con tareas en `Asignada`, `Aceptada`, `En curso`, `Bloqueada`, `En revisión` o `Con correcciones`: el sistema lista las tareas a reasignar.
 - **CA-6.4** No se puede bloquear ni dar de baja a la única Arquitecta activa.
+- **CA-6.5** Para reemplazar a la Arquitecta, el Administrador del sistema usa "Transferir rol de Arquitecta": elige a un usuario interno activo, que pasa a ser la Arquitecta, y la anterior queda bloqueada o de baja, todo en una sola operación. Las sesiones de las dos se cierran, la nueva debe configurar 2FA al entrar, ambas reciben un email y queda en la auditoría.
 
 ### RF-7: Mi perfil
 
 Como usuario, quiero editar mis datos permitidos y mis preferencias de notificación.
 
 **Criterios de aceptación**
-- **CA-7.1** Cada perfil edita solo sus campos (MVP §13): el Contratista solo teléfono, nombre de fantasía y CBU/alias; el cambio de CBU queda `Pendiente de confirmación` de Administración (spec 010).
+- **CA-7.1** Cada perfil edita solo sus campos (MVP §13): en Mi perfil el Contratista edita solo su teléfono. El nombre de fantasía y el CBU/alias se editan en su legajo (spec 010), donde el cambio de CBU queda `Pendiente de confirmación` de Administración.
 - **CA-7.2** Cada cambio de datos guarda quién, qué (antes → después) y cuándo.
 - **CA-7.3** La Arquitecta carga su matrícula y su firma digitalizada (imagen), que se usan en presupuestos y actas.
 - **CA-7.4** Las notificaciones obligatorias aparecen tildadas y deshabilitadas.
@@ -144,7 +146,7 @@ Como Administrador del sistema, quiero ver los datos de un usuario, para resolve
 ## 6. Requisitos no funcionales
 - Contraseñas con hash moderno (Argon2id o bcrypt); mínimo 10 caracteres.
 - Rate limiting en login, recuperación y 2FA.
-- Tiempos: login menor a 1 s en p95.
+- Tiempos: login menor a 1 s en p95, medido con un script de carga reproducible en el repo del backend.
 
 ## 7. Casos límite y errores
 - Ver los criterios de aceptación de error de cada RF y las transiciones no permitidas en `.sdd/base/estados.md` (se rechazan).
@@ -174,6 +176,14 @@ Legajos de contratistas y credencial QR (spec 010). Plantillas de comprobantes y
 - ¿Login con Google? → **Sí**, para el cliente y sus contactos adicionales (CA-3.5, CA-3.6). Decisión D-006.
 - ¿Duración del modo soporte? → **60 minutos**, renovables con nuevo consentimiento (CA-11.2).
 
+### Clarificaciones tras la verificación (2026-12-07)
+- ¿Nombre de fantasía y CBU/alias del Contratista en Mi perfil? → **No**, van al legajo de la spec 010 (CA-7.1). D-016.
+- ¿Foto de Google y paso de completar datos? → **Sí, ahora** (CA-3.5). D-017.
+- ¿DNI en el registro del cliente? → **Sí, ahora**. El destino tras el registro y el login, y el guardado de los datos fiscales, se cierran en las specs 002, 004 y 018 (CA-2.1, CA-2.3, CA-3.1). D-018.
+- ¿Cómo se reemplaza a la Arquitecta? → Acción atómica **"Transferir rol de Arquitecta"** (CA-6.5). D-019.
+- ¿Sis ve teléfono y email de clientes y contactos? → **Enmascarados** (CA-1.5). D-020.
+- ¿Cómo se verifica el login p95? → Script de carga con **autocannon** en el backend. D-021.
+
 ## Historial de cambios
 | Fecha | Cambio |
 |-------|--------|
@@ -181,3 +191,4 @@ Legajos de contratistas y credencial QR (spec 010). Plantillas de comprobantes y
 | 2026-12-07 | Clarificación ronda 1: login con Google para clientes; modo soporte de 60 minutos |
 | 2026-12-07 | Clarificación ronda 2 (asistente): contactos adicionales sin chat |
 | 2026-12-07 | Aprobada por Dani |
+| 2026-12-07 | Tras la verificación: CA-1.5 y CA-6.5 nuevos; CA-2.1, 2.3, 3.1, 3.5 y 7.1 precisados; RNF de login medible (D-016 a D-021) |

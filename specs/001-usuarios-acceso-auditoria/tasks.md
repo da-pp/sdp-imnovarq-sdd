@@ -51,22 +51,37 @@
 - [x] T037 [P] Rate limiting y cabeceras de seguridad; revisión de logs sin datos personales — archivos: `backend/src/main.ts` — cubre: RNF
 - [x] T038 [P] Documentar endpoints y códigos de error en OpenAPI — archivos: `backend/src/modules/**` — cubre: —
 
+## Fase 6 — Ajustes tras la verificación (aprobada el 2026-12-07)
+Cada tarea empieza por su test (debe fallar) y después la implementación.
+- [ ] T039 [P] Email de cambio de permisos: link a `/sistema/auditoria?accion=PERMISO_CAMBIADO`, nombre de quien hizo el cambio y fecha de `RelojPort`; tests unitarios de `plantilla()` — archivos: `backend/src/modules/notificaciones-basicas/`, `backend/src/modules/permisos/` — cubre: RF-9
+- [ ] T040 Conectar `permisoEfectivoDeContacto` en `PermisosGuard` para CONTACTO; e2e: contacto `Solo lectura` → 403 al escribir, `Completo` puede aprobar — archivos: `backend/src/modules/permisos/`, `backend/test/e2e/contactos-acceso.e2e-spec.ts` — cubre: RF-8
+- [ ] T041 Auditar `CLIENTE_ALTA` (registro y Google), `GOOGLE_VINCULADO`, `GOOGLE_DESVINCULADO`, `DOSFA_DESACTIVADO`, `DOSFA_FALLIDO` y `CONTRASENA_RESTABLECIDA`, con sus e2e — archivos: `backend/src/modules/auth/`, `backend/src/modules/usuarios/`, `backend/test/e2e/auditoria.e2e-spec.ts` — cubre: RF-10
+- [ ] T042 [P] `TRUST_PROXY` obligatoria con `NODE_ENV=production`; `NEXT_PUBLIC_GOOGLE_CLIENT_ID` y `ALMACENAMIENTO_DIR` en `.env.example` y validados — archivos: `backend/src/config/`, `backend/.env.example`, `web/.env.example` — cubre: RNF
+- [ ] T043 [P] Tope de 5 códigos 2FA fallidos por desafío (el desafío se invalida) y bloqueo por usuario como en CA-3.2; e2e — archivos: `backend/src/modules/auth/`, `backend/test/e2e/dosfa.e2e-spec.ts` — cubre: RF-4, RNF
+- [ ] T044 [P] Máquinas de estado de Usuario y SolicitudSoporte en `.sdd/base/estados.md` — archivos: `.sdd/base/estados.md` — cubre: Constitución IV
+- [ ] T045 Alta con Google: foto a `AlmacenamientoPort` (hosts permitidos, tope y timeout), `datosPendientes` en la sesión; web `/completar-datos` con redirección; e2e y Playwright — archivos: `backend/src/modules/auth/`, `web/app/(auth)/completar-datos/`, `backend/test/e2e/login-google.e2e-spec.ts` — cubre: RF-3
+- [ ] T046 [P] `datosFiscales` tipado con DNI o CUIT validados en `registro-cliente`; campo DNI/CUIT en el formulario web; e2e y test de componente — archivos: `backend/src/modules/usuarios/cuenta-cliente.controller.ts`, `web/app/(auth)/registro/` — cubre: RF-2
+- [ ] T047 Transferir rol de Arquitecta: `POST /usuarios/transferir-arquitecta`, transaccional, auditado y con emails; botón en `/sistema/usuarios`; e2e — archivos: `backend/src/modules/usuarios/`, `web/app/sistema/usuarios/`, `backend/test/e2e/usuarios-estado.e2e-spec.ts` — cubre: RF-6
+- [ ] T048 [P] Enmascarar email y teléfono de CLIENTE y CONTACTO para Sis en `GET /usuarios` y en soporte; test de visibilidad — archivos: `backend/src/modules/usuarios/`, `backend/src/modules/soporte/`, `backend/test/visibilidad/` — cubre: RF-1
+- [ ] T049 [P] `npm run bench:login` con autocannon y Testcontainers; falla si p95 > 1 s; procedimiento en el README — archivos: `backend/test/bench/`, `backend/package.json` — cubre: RNF
+
 ## Matriz de trazabilidad
 | Requisito | Tareas | Tests |
 |-----------|--------|-------|
-| RF-1 | T026, T027, T032, T035, T036 | T009 |
-| RF-2 | T028, T033 | T010 |
-| RF-3 | T023, T024, T033, T036 | T011, T012 |
-| RF-4 | T025, T032, T033 | T013 |
+| RF-1 | T026, T027, T032, T035, T036, T048 | T009, T048 |
+| RF-2 | T028, T033, T046 | T010, T046 |
+| RF-3 | T023, T024, T033, T036, T045 | T011, T012, T045 |
+| RF-4 | T025, T032, T033, T043 | T013, T043 |
 | RF-5 | T026, T032, T033 | T014 |
-| RF-6 | T007, T027, T035 | T015 |
+| RF-6 | T007, T027, T035, T047 | T015, T047 |
 | RF-7 | T029, T034 | T016 |
-| RF-8 | T022, T030 | T017 |
-| RF-9 | T008, T022, T032, T035 | T018 |
-| RF-10 | T007, T021, T035 | T019 |
+| RF-8 | T022, T030, T040 | T017, T040 |
+| RF-9 | T008, T022, T032, T035, T039 | T018, T039 |
+| RF-10 | T007, T021, T035, T041 | T019, T041 |
 | RF-11 | T031, T035 | T020 |
 
 ## Dependencias
 - T002–T006 dependen de T001. T007 depende de T002. T009–T020 dependen de T007.
 - T021 y T022 antes que el resto de la Fase 3. Cada tarea de Fase 3 depende de su test de Fase 2.
 - Fase 4 depende de T006 y de los endpoints de Fase 3.
+- Fase 6: T041 antes que T045 y T047 (comparten acciones de auditoría). T045 depende de `AlmacenamientoPort` (ya existe).
