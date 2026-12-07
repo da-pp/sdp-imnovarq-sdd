@@ -88,6 +88,14 @@ Cada tarea empieza por su test (debe fallar) y después la implementación.
 - [x] T060 Corregir la expiración anticipada (T059): solo cierra solicitudes con `fin` futuro (las ya vencidas pasan a `EXPIRADA` sin tocar `fin` ni auditar); la transferencia cierra también las solicitudes que observan a la nueva Arquitecta (`motivo: PERFIL_CAMBIADO`); e2e de solicitud vencida, de token sobre la nueva Arquitecta y de requests en paralelo por la red de seguridad — archivos: `backend/src/modules/soporte/expiracion.ts`, `backend/src/modules/usuarios/usuarios.service.ts`, `backend/test/e2e/soporte.e2e-spec.ts`, `backend/test/e2e/transferir-arquitecta.e2e-spec.ts` — cubre: RF-6, RF-11, Constitución II y IV
 - [x] T061 Rechazar las solicitudes `PENDIENTE` de una cuenta (observada o solicitante) en la misma transacción que la bloquea, la da de baja o la saca como Arquitecta; `SOPORTE_RECHAZADA` automática con motivo; e2e — archivos: `backend/src/modules/soporte/expiracion.ts`, `backend/src/modules/usuarios/usuarios.service.ts`, `backend/test/e2e/soporte.e2e-spec.ts` — cubre: RF-6, RF-11, Constitución IV
 
+## Fase 11 — Ajustes de la sexta verificación (aprobada el 2026-12-07)
+Cada tarea empieza por su test (debe fallar) y después la implementación.
+- [ ] T062 Hacer atómico el cambio de estado de una cuenta (N20): `updateMany` condicionado por `estado` y `perfil` leídos, dentro de la transacción y con la guarda de última Arquitecta adentro; si no actualiza una fila → `409 TRANSICION_INVALIDA`; e2e de doble bloqueo simultáneo (un solo `USUARIO_BLOQUEO`) y de baja + desbloqueo simultáneos (nunca `ACTIVA` con baja auditada) — archivos: `backend/src/modules/usuarios/usuarios.service.ts`, `backend/test/e2e/usuarios-estado.e2e-spec.ts` — cubre: RF-6, Constitución IV
+- [ ] T063 Hacer atómicas las respuestas y los pedidos de soporte (N21): `responder` con `updateMany` condicionado a `PENDIENTE` (si no → `409 TRANSICION_INVALIDA`); `solicitar` crea la solicitud en una transacción que vuelve a leer la cuenta con bloqueo de fila; e2e — archivos: `backend/src/modules/soporte/soporte.service.ts`, `backend/test/e2e/soporte.e2e-spec.ts` — cubre: RF-11, Constitución IV
+- [ ] T064 Auditar todo el ciclo de la solicitud de soporte (N22): `SOPORTE_SOLICITADA` (Sis), `SOPORTE_ACEPTADA` y `SOPORTE_RECHAZADA` con `automatica: false` (usuario), en la misma transacción que el cambio; el test de transferencia comprueba `fin` = ahora con `PERFIL_CAMBIADO` — archivos: `backend/src/modules/soporte/soporte.service.ts`, `backend/src/modules/auditoria/auditoria.service.ts`, `backend/test/e2e/soporte.e2e-spec.ts`, `backend/test/e2e/transferir-arquitecta.e2e-spec.ts` — cubre: RF-10, RF-11, Constitución IV
+- [ ] T065 [P] Acotar Prettier (N23): `.prettierignore` (carpetas de agentes, `dist`, `src/generated`, `openapi.json`, `package-lock.json`) y formatear los archivos de la raíz; `npx prettier --check .` pasa — archivos: `backend/.prettierignore`, archivos de la raíz — cubre: Constitución XI
+- [ ] T066 [P] Quitar el cuerpo de la respuesta de Resend del error (R2): solo el status; unit — archivos: `backend/src/modules/notificaciones-basicas/notificador.ts`, `backend/src/modules/notificaciones-basicas/notificador.spec.ts` — cubre: RNF privacidad de logs
+
 ## Matriz de trazabilidad
 | Requisito | Tareas | Tests |
 |-----------|--------|-------|
@@ -96,12 +104,12 @@ Cada tarea empieza por su test (debe fallar) y después la implementación.
 | RF-3 | T023, T024, T033, T036, T045, T052, T054, T055, T058 | T011, T012, T045, T052, T054, T055, T058 |
 | RF-4 | T025, T032, T033, T043 | T013, T043 |
 | RF-5 | T026, T032, T033 | T014 |
-| RF-6 | T007, T027, T035, T047, T053, T059, T060, T061 | T015, T047, T053, T059, T060, T061 |
+| RF-6 | T007, T027, T035, T047, T053, T059, T060, T061, T062 | T015, T047, T053, T059, T060, T061, T062 |
 | RF-7 | T029, T034 | T016 |
 | RF-8 | T022, T030, T040 | T017, T040 |
 | RF-9 | T008, T022, T032, T035, T039 | T018, T039 |
-| RF-10 | T007, T021, T035, T041, T050, T056 | T019, T041, T050, T056 |
-| RF-11 | T031, T035, T051, T057, T059, T060, T061 | T020, T051, T057, T059, T060, T061 |
+| RF-10 | T007, T021, T035, T041, T050, T056, T064 | T019, T041, T050, T056, T064 |
+| RF-11 | T031, T035, T051, T057, T059, T060, T061, T063, T064 | T020, T051, T057, T059, T060, T061, T063, T064 |
 
 ## Dependencias
 - T002–T006 dependen de T001. T007 depende de T002. T009–T020 dependen de T007.

@@ -129,5 +129,6 @@ stateDiagram-v2
 - Solo se pide sobre un usuario `Activa`. Solo el destinatario acepta o rechaza, y solo desde `Pendiente`.
 - Con `Aceptada` y dentro del plazo, Sis obtiene un token de solo lectura; para seguir después de `Expirada` hace falta una solicitud nueva (CA-11.2).
 - La expiración anticipada ocurre en la misma operación que bloquea o da de baja la cuenta, o que transfiere el rol de Arquitecta (a la saliente y a la nueva, porque su consentimiento se dio con otro perfil). Fija `fin` en ese momento y queda una vez en la auditoría (`SOPORTE_EXPIRADA` con el motivo). Una solicitud cuyo plazo ya pasó solo se marca `Expirada`, sin cambiar `fin` ni auditar.
-- El rechazo automático de las `Pendiente` ocurre en la misma operación que bloquea o da de baja la cuenta y queda en la auditoría (`SOPORTE_RECHAZADA` con el motivo).
+- El rechazo automático de las `Pendiente` ocurre en la misma operación que bloquea o da de baja la cuenta y queda en la auditoría (`SOPORTE_RECHAZADA` con el motivo). Las `Pendiente` sobre la nueva Arquitecta siguen pendientes tras la transferencia: el consentimiento se daría ya con el perfil nuevo.
+- Cada transición queda en la auditoría: `SOPORTE_SOLICITADA`, `SOPORTE_ACEPTADA`, `SOPORTE_RECHAZADA` (manual o automática), `SOPORTE_EXPIRADA` (solo la anticipada).
 - `Rechazada` y `Expirada` son finales.
