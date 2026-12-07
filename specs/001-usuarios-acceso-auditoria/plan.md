@@ -141,7 +141,7 @@ Agregado al empezar la Fase 2: los tests e2e (T009–T020) necesitan el contrato
 - *Enmascarado para Sis (T048):* en `GET /usuarios` y en las solicitudes de soporte, para usuarios CLIENTE y CONTACTO: email `primera letra + *** + @dominio`, teléfono `*** + últimos 4`. Se aplica en el serializador según el perfil de quien pide, con test de visibilidad.
 - *Benchmark (T049):* `npm run bench:login` levanta Postgres y Redis con Testcontainers y la app, hace logins concurrentes con autocannon (sin 2FA, sin límite por IP) y falla si el p95 supera 1 s.
 - *Contactos en el guard (T040):* para el perfil CONTACTO, `PermisosGuard` toma la matriz (columna CONTACTO, igual a la del cliente) y la recorta con `permisoEfectivoDeContacto`. Si el contacto tiene varios clientes, en el guard rige el permiso más amplio; cada módulo de negocio (spec 002 en adelante) recorta por cliente con `PermisosService.permisoDeContactoPara(usuarioId, clienteId)`. Sin cliente vinculado no accede a nada.
-- *Acciones de auditoría nuevas (T041, T047):* `CLIENTE_ALTA`, `GOOGLE_VINCULADO`, `GOOGLE_DESVINCULADO`, `DOSFA_DESACTIVADO`, `DOSFA_FALLIDO`, `CONTRASENA_RESTABLECIDA`, `ARQUITECTA_TRANSFERIDA`.
+- *Acciones de auditoría nuevas (T041, T047):* `CLIENTE_ALTA`, `GOOGLE_VINCULADO`, `GOOGLE_DESVINCULADO`, `DOSFA_DESACTIVADO`, `DOSFA_FALLIDO`, `CONTRASENA_RESTABLECIDA`, `ARQUITECTA_TRANSFERIDA`. `GOOGLE_VINCULADO` lleva `detalle.origen` (`LOGIN` si se vincula al entrar con Google por email verificado, `PERFIL` si es desde Mi perfil); `CLIENTE_ALTA`, `detalle.metodo` (`PASSWORD` o `GOOGLE`); `DOSFA_FALLIDO`, `detalle.etapa` (`INGRESO` o `PERFIL`), nunca el código.
 
 ## 7. Mapeo requisitos → diseño
 | Requisito | Componente(s) | Estrategia de test |
