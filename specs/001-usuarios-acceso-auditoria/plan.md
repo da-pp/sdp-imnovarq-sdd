@@ -66,6 +66,58 @@ flowchart LR
 - Errores con códigos estables: `CREDENCIALES_INVALIDAS`, `CUENTA_BLOQUEADA`, `DOSFA_REQUERIDO`, `EMAIL_DUPLICADO`, `ULTIMA_ARQUITECTA`, `CONTRATISTA_CON_TAREAS`, `PERMISO_NO_EDITABLE`, `METODO_INGRESO_UNICO`.
 - Evento de dominio `PermisoCambiado { por, perfil, recurso, antes, despues }`.
 
+### 6.1 Detalle de contratos y puntos de prueba (aprobado el 2026-12-07)
+Agregado al empezar la Fase 2: los tests e2e (T009–T020) necesitan el contrato exacto. Rutas relativas a `/api/v1`; errores RFC 9457 con `codigo`.
+
+**Tokens (CA-3.4, Constitución V)**
+- Respuesta de sesión: `200 { accessToken, expiraEn, usuario: { id, nombre, apellido, perfil, dosfaConfigurado } }`.
+- Web: el refresh va en cookie `refresh` httpOnly, Secure, SameSite=Lax, Path `/api/v1/auth`. App: con cabecera `X-Cliente: app` el refresh viaja en el cuerpo (`refreshToken`) y no hay cookie.
+- `POST /auth/refresh` rota el token. Si se presenta uno ya rotado, se revoca toda la familia y responde `401 NO_AUTENTICADO`.
+- `POST /auth/logout` → `204`, revoca la sesión.
+
+**Login y 2FA (RF-3, RF-4)**
+- `POST /auth/login { email, password, tokenPresupuesto? }`.
+- Credenciales malas o email inexistente → `401 CREDENCIALES_INVALIDAS`, con el mismo tiempo de respuesta en los dos casos.
+- 5 fallos en 15 min por email → `423 CUENTA_BLOQUEADA { bloqueadaHasta }` durante 15 min, exista o no la cuenta (no revela si existe).
+- Cuenta `BLOQUEADA` o `BAJA` con contraseña correcta → `403 CUENTA_INHABILITADA` ("contactá al estudio").
+- Si el perfil requiere 2FA o lo tiene activo → `401 DOSFA_REQUERIDO { desafio, metodo | configurar: true }`. El desafío dura 5 min.
+- `POST /auth/2fa/configurar { desafio, metodo }`: TOTP → `{ secreto, otpauthUrl }`; EMAIL → envía el código.
+- `POST /auth/2fa/verificar { desafio, codigo }` → sesión. Código malo → `401 CODIGO_INVALIDO`.
+- Con sesión: `POST /yo/2fa` (activar, opcional para el resto) y `DELETE /yo/2fa` (solo perfiles sin 2FA obligatorio).
+
+**Altas, activación, recuperación (RF-1, RF-2, RF-5)**
+- `POST /usuarios { nombre, apellido, email, perfil }` (Sis; perfiles ARQUITECTA, ADMINISTRACION, DISENADOR, CONTRATISTA) → `201` usuario `INVITADA`; email existente → `409 EMAIL_DUPLICADO`.
+- `POST /auth/activar { token, password }` → `204`. Token vencido (72 h), usado o inexistente → `400 TOKEN_INVALIDO`. Contraseña de menos de 10 → `400 VALIDACION`.
+- `POST /auth/registro-cliente { tokenPresupuesto, nombre, apellido, email, telefono, password, datosFiscales? }` → `201` + sesión. Email ya registrado → `409 CUENTA_EXISTENTE` (la web pide iniciar sesión; el login con `tokenPresupuesto` vincula).
+- `POST /auth/recuperar { email }` → siempre `202`. `POST /auth/restablecer { token, password }` → `204` y cierra las demás sesiones; token vencido (1 h) o usado → `400 TOKEN_INVALIDO`.
+
+**Google (CA-3.5, CA-3.6)**
+- `POST /auth/google { idToken, tokenPresupuesto? }` → sesión. Perfil que no es CLIENTE ni CONTACTO → `403 SIN_PERMISO`. Sin cuenta y sin `tokenPresupuesto` → `401 CREDENCIALES_INVALIDAS`. Email no verificado por Google → `401 CREDENCIALES_INVALIDAS`.
+- `DELETE /yo/vincular-google` sin contraseña propia → `409 METODO_INGRESO_UNICO`.
+
+**Cuentas (RF-6, RF-7)**
+- `POST /usuarios/{id}/bloquear|desbloquear|baja|resetear-2fa` → `200` usuario. Única Arquitecta activa → `409 ULTIMA_ARQUITECTA`. Contratista con tareas abiertas → `409 CONTRATISTA_CON_TAREAS { tareas }`. Transición no permitida → `409 TRANSICION_INVALIDA`.
+- `PATCH /yo` con un campo que el perfil no edita → `400 VALIDACION` (con el campo). Cada cambio guarda historial.
+- `PUT /yo/firma` (solo Arquitecta; imagen PNG o JPG, multipart, campo `archivo`) → `200`; otro perfil → `403 SIN_PERMISO`; otro tipo de archivo → `400 VALIDACION`. *(Complemento al escribir T016.)*
+- `GET /yo/notificaciones` → `[{ tipo, email, push, obligatoria }]`; `PUT /yo/notificaciones` con los mismos campos. Desactivar una obligatoria (pagos, incidencias críticas, tareas asignadas, cambios de permisos) → `409 NOTIFICACION_OBLIGATORIA`. *(Complemento al escribir T016.)*
+
+**Permisos, auditoría, soporte (RF-8 a RF-11)**
+- `PUT /permisos [{ perfil, recurso, accion, permitido }]` → `200`; fila no editable → `409 PERMISO_NO_EDITABLE` y no aplica nada del lote.
+- `GET /auditoria?desde&hasta&usuarioId&accion&obraId&cursor&limit` → página por cursor.
+- `POST /soporte/solicitudes { usuarioId, motivo }` → `201`. El usuario acepta o rechaza. Con la solicitud aceptada, `POST /soporte/solicitudes/{id}/token` → token de soporte de solo lectura que vence a los 60 min desde la aceptación; cualquier escritura con ese token → `403 SOPORTE_SOLO_LECTURA`.
+
+**Puertos para dependencias de specs posteriores** (implementación nula o mínima hasta su spec; los tests usan dobles)
+- `NotificadorPort` (emails: invitación, recuperación, código 2FA, reseteo de 2FA, cambio de permisos). Doble en memoria que guarda los mensajes con su link o código.
+- `RelojPort` (hora actual). Doble controlable para probar vencimientos.
+- `VerificadorGooglePort` (valida el id_token). Doble que acepta tokens de prueba.
+- `PresupuestoAceptadoPort` (spec 003: token de presupuesto → presupuesto y cliente), `ClientesPort` (spec 002: crear o vincular el cliente con sus datos fiscales), `LegajosPort` (spec 010: legajo vacío del contratista), `TareasAbiertasPort` (spec 007).
+- `AlmacenamientoPort` (spec 002, módulo común `almacenamiento`): `guardar(archivo) → { key }`. Doble en memoria. *(Complemento al escribir T016.)*
+- Contratos de los dobles: `backend/test/e2e/apoyo/dobles.ts`. El token de inyección de cada puerto es su nombre (por ejemplo, `'NotificadorPort'`).
+
+**Códigos nuevos** además de los de §6: `CUENTA_INHABILITADA`, `CODIGO_INVALIDO`, `TOKEN_INVALIDO`, `CUENTA_EXISTENTE`, `TRANSICION_INVALIDA`, `SOPORTE_SOLO_LECTURA`, `NOTIFICACION_OBLIGATORIA`.
+
+**Acciones de auditoría** (`accion`): `LOGIN`, `LOGIN_FALLIDO`, `LOGOUT`, `DOSFA_CONFIGURADO`, `DOSFA_RESETEADO`, `USUARIO_ALTA`, `USUARIO_BLOQUEO`, `USUARIO_DESBLOQUEO`, `USUARIO_BAJA`, `PERMISO_CAMBIADO`, `SOPORTE_ACCESO`. *(Complemento al escribir T019.)*
+
 ## 7. Mapeo requisitos → diseño
 | Requisito | Componente(s) | Estrategia de test |
 |-----------|---------------|--------------------|

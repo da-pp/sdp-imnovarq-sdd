@@ -14,18 +14,18 @@
 - [x] T008 Seed de la matriz de permisos desde `.sdd/base/permisos.md` y de la cuenta inicial de Sis — archivos: `backend/prisma/seed.ts` — cubre: RF-9
 
 ## Fase 2 — Tests (primero deben fallar)
-- [ ] T009 [P] e2e alta de cuenta por Sis, email duplicado y email de activación encolado — archivos: `backend/test/e2e/usuarios-alta.e2e-spec.ts` — cubre: RF-1
-- [ ] T010 [P] e2e activación desde presupuesto: cuenta nueva y cuenta existente — archivos: `backend/test/e2e/cuenta-cliente.e2e-spec.ts` — cubre: RF-2
-- [ ] T011 [P] e2e login local: ok, mensaje genérico, bloqueo temporal, cuentas bloqueadas o de baja, refresh rotativo y reuso detectado — archivos: `backend/test/e2e/login.e2e-spec.ts` — cubre: RF-3
-- [ ] T012 [P] e2e login con Google para clientes (id_token simulado), rechazo para perfiles internos, vincular y desvincular sin quedar sin método — archivos: `backend/test/e2e/login-google.e2e-spec.ts` — cubre: RF-3
-- [ ] T013 [P] e2e 2FA obligatorio para Arq, Adm y Sis; opcional para el resto; reseteo por Sis con email — archivos: `backend/test/e2e/dosfa.e2e-spec.ts` — cubre: RF-4
-- [ ] T014 [P] e2e recuperación de contraseña: respuesta genérica, expiración, uso único, cierre de sesiones — archivos: `backend/test/e2e/recuperar.e2e-spec.ts` — cubre: RF-5
-- [ ] T015 [P] e2e bloqueo, desbloqueo, baja lógica, regla de última Arquitecta y contratista con tareas (puerto simulado) — archivos: `backend/test/e2e/usuarios-estado.e2e-spec.ts` — cubre: RF-6
-- [ ] T016 [P] e2e Mi perfil: campos editables por perfil, historial de cambios, firma y matrícula, notificaciones obligatorias no desactivables — archivos: `backend/test/e2e/mi-perfil.e2e-spec.ts` — cubre: RF-7
-- [ ] T017 [P] Tests de visibilidad de contactos adicionales (solo lectura vs completo) y de que no acceden al chat — archivos: `backend/test/visibilidad/contactos.spec.ts` — cubre: RF-8
-- [ ] T018 [P] e2e edición de permisos, restricciones duras no editables y notificación inmediata a la Arquitecta — archivos: `backend/test/e2e/permisos.e2e-spec.ts` — cubre: RF-9
-- [ ] T019 [P] e2e auditoría: registro de cada acción crítica, filtros, imposibilidad de editar o borrar — archivos: `backend/test/e2e/auditoria.e2e-spec.ts` — cubre: RF-10
-- [ ] T020 [P] e2e modo soporte: consentimiento, solo lectura, expiración a los 60 min, auditoría por request — archivos: `backend/test/e2e/soporte.e2e-spec.ts` — cubre: RF-11
+- [x] T009 [P] e2e alta de cuenta por Sis, email duplicado y email de activación encolado — archivos: `backend/test/e2e/usuarios-alta.e2e-spec.ts` — cubre: RF-1
+- [x] T010 [P] e2e activación desde presupuesto: cuenta nueva y cuenta existente — archivos: `backend/test/e2e/cuenta-cliente.e2e-spec.ts` — cubre: RF-2
+- [x] T011 [P] e2e login local: ok, mensaje genérico, bloqueo temporal, cuentas bloqueadas o de baja, refresh rotativo y reuso detectado — archivos: `backend/test/e2e/login.e2e-spec.ts` — cubre: RF-3
+- [x] T012 [P] e2e login con Google para clientes (id_token simulado), rechazo para perfiles internos, vincular y desvincular sin quedar sin método — archivos: `backend/test/e2e/login-google.e2e-spec.ts` — cubre: RF-3
+- [x] T013 [P] e2e 2FA obligatorio para Arq, Adm y Sis; opcional para el resto; reseteo por Sis con email — archivos: `backend/test/e2e/dosfa.e2e-spec.ts` — cubre: RF-4
+- [x] T014 [P] e2e recuperación de contraseña: respuesta genérica, expiración, uso único, cierre de sesiones — archivos: `backend/test/e2e/recuperar.e2e-spec.ts` — cubre: RF-5
+- [x] T015 [P] e2e bloqueo, desbloqueo, baja lógica, regla de última Arquitecta y contratista con tareas (puerto simulado) — archivos: `backend/test/e2e/usuarios-estado.e2e-spec.ts` — cubre: RF-6
+- [x] T016 [P] e2e Mi perfil: campos editables por perfil, historial de cambios, firma y matrícula, notificaciones obligatorias no desactivables — archivos: `backend/test/e2e/mi-perfil.e2e-spec.ts` — cubre: RF-7
+- [x] T017 [P] Tests de visibilidad de contactos adicionales (solo lectura vs completo) y de que no acceden al chat — archivos: `backend/test/visibilidad/contactos.spec.ts` — cubre: RF-8
+- [x] T018 [P] e2e edición de permisos, restricciones duras no editables y notificación inmediata a la Arquitecta — archivos: `backend/test/e2e/permisos.e2e-spec.ts` — cubre: RF-9
+- [x] T019 [P] e2e auditoría: registro de cada acción crítica, filtros, imposibilidad de editar o borrar — archivos: `backend/test/e2e/auditoria.e2e-spec.ts` — cubre: RF-10
+- [x] T020 [P] e2e modo soporte: consentimiento, solo lectura, expiración a los 60 min, auditoría por request — archivos: `backend/test/e2e/soporte.e2e-spec.ts` — cubre: RF-11
 
 ## Fase 3 — Implementación núcleo
 - [ ] T021 Módulo `auditoria`: servicio de escritura, interceptor y suscriptor de eventos — archivos: `backend/src/modules/auditoria/` — cubre: RF-10
