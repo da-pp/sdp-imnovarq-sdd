@@ -94,3 +94,36 @@ stateDiagram-v2
 
 ## Cambio de CBU (MVP §13.4)
 `Pendiente de confirmación` → `Confirmado` / `Rechazado` (Administración). Hasta confirmarse, los pagos usan el CBU anterior.
+
+## Usuario (spec 001, RF-1, RF-6)
+```mermaid
+stateDiagram-v2
+  [*] --> Invitada: Sis da el alta (interno)
+  [*] --> Activa: el cliente crea su cuenta (registro o Google)
+  Invitada --> Activa: el usuario elige su contraseña con el link (72 h)
+  Invitada --> Bloqueada: Sis
+  Activa --> Bloqueada: Sis
+  Bloqueada --> Activa: Sis desbloquea
+  Invitada --> Baja: Sis
+  Activa --> Baja: Sis
+  Bloqueada --> Baja: Sis
+```
+**Guardas:**
+- `Activa → Bloqueada` y `Activa → Baja`: no se aplican a la única Arquitecta activa (CA-6.4); para reemplazarla se usa "Transferir rol de Arquitecta" (CA-6.5), que en una sola operación pasa a la anterior a `Bloqueada` o `Baja` y da el perfil a otro usuario interno `Activa`.
+- `→ Baja` de un Contratista: sin tareas abiertas (CA-6.3).
+- `→ Bloqueada` y `→ Baja` cierran todas las sesiones (CA-6.1). `Baja` es final y lógica: el historial se conserva (CA-6.2).
+- El bloqueo temporal por intentos fallidos (CA-3.2) no es un estado: dura 15 minutos y no cambia `estado`.
+- Cada transición queda en la auditoría con antes → después.
+
+## Solicitud de soporte (spec 001, RF-11)
+```mermaid
+stateDiagram-v2
+  [*] --> Pendiente: Sis pide acceso (motivo)
+  Pendiente --> Aceptada: el usuario acepta
+  Pendiente --> Rechazada: el usuario rechaza
+  Aceptada --> Expirada: automático, a los 60 min de aceptada
+```
+**Guardas:**
+- Solo se pide sobre un usuario `Activa`. Solo el destinatario acepta o rechaza, y solo desde `Pendiente`.
+- Con `Aceptada` y dentro del plazo, Sis obtiene un token de solo lectura; para seguir después de `Expirada` hace falta una solicitud nueva (CA-11.2).
+- `Rechazada` y `Expirada` son finales.
