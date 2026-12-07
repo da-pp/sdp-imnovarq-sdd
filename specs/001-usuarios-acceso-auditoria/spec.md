@@ -1,6 +1,6 @@
 # Spec 001: Usuarios, acceso y auditoría
 
-- **Estado:** En revisión
+- **Estado:** Aprobado
 - **Fecha:** 2026-12-07
 - **Rama sugerida:** `001-usuarios-acceso-auditoria`
 
@@ -180,3 +180,4 @@ Legajos de contratistas y credencial QR (spec 010). Plantillas de comprobantes y
 | 2026-12-07 | Creación (a partir de los documentos MVP y maestro) |
 | 2026-12-07 | Clarificación ronda 1: login con Google para clientes; modo soporte de 60 minutos |
 | 2026-12-07 | Clarificación ronda 2 (asistente): contactos adicionales sin chat |
+| 2026-12-07 | Aprobada por Dani |

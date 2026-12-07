@@ -1,6 +1,6 @@
 # Spec 003: Catálogo y presupuestos
 
-- **Estado:** En revisión
+- **Estado:** Aprobado
 - **Fecha:** 2026-12-07
 - **Rama sugerida:** `003-catalogo-presupuestos`
 
@@ -262,3 +262,4 @@ Simulador o cotizador público (eliminado). Pago de la seña y validación (spec
 |-------|--------|
 | 2026-12-07 | Creación (a partir de los documentos MVP y maestro) |
 | 2026-12-07 | Clarificación ronda 2 (asistente): numeración, plan con aceptación parcial, aumentos y borradores |
+| 2026-12-07 | Aprobada por Dani |

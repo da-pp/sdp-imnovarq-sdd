@@ -6,7 +6,7 @@
 ```
 ┌───────────────────────┐   ┌──────────────────────────┐
 │ Web Next.js + PWA     │   │ App React Native + Expo  │  (fase 2)
-│ (sdp-imnovarq-frontend)│   │                          │
+│ (sdp-imnovarq-web)    │   │                          │
 └──────────┬────────────┘   └────────────┬─────────────┘
            │ HTTPS REST (OpenAPI) + WebSocket (chat, campanita)
 ┌──────────▼─────────────────────────────▼─────────────┐
@@ -22,7 +22,7 @@
 ```
 
 ## 2. Repositorios
-- `sdp-imnovarq-frontend` (existente): Next.js, consume solo la API. Sin lógica de negocio ni acceso directo a la base.
+- `sdp-imnovarq-web` (nuevo): Next.js, consume solo la API. Sin lógica de negocio ni acceso directo a la base. (El repo `sdp-imnovarq-frontend` existente contiene el plugin `sdd-assistant`, no la app.)
 - `sdp-imnovarq-backend` (nuevo): NestJS. Publica `openapi.json`; el frontend genera su cliente tipado desde ahí.
 - Sin monorepo por ahora (MVP §20.4.4); se puede adoptar al iniciar la app.
 

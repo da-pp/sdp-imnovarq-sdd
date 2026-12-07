@@ -1,6 +1,6 @@
 # Spec 004: Cobros, cuotas y recibos
 
-- **Estado:** En revisión
+- **Estado:** Aprobado
 - **Fecha:** 2026-12-07
 - **Rama sugerida:** `004-cobros-cuotas-recibos`
 
@@ -159,3 +159,4 @@ Pasarela de pago online y Mercado Pago. Facturación fiscal. Cobros de gastos de
 |-------|--------|
 | 2026-12-07 | Creación (a partir de los documentos MVP y maestro) |
 | 2026-12-07 | Clarificación ronda 2 (asistente): sin pagos parciales, cuentas por moneda, anulación de recibos |
+| 2026-12-07 | Aprobada por Dani |

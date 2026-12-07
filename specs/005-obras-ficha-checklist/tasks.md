@@ -1,0 +1,58 @@
+# Tareas 005: Obras, ficha técnica y checklist del cliente
+
+- **Spec:** [spec.md](./spec.md) · **Plan:** [plan.md](./plan.md)
+- **Leyenda:** `[P]` paralelizable · `cubre:` requisitos trazados · rutas: `backend/`, `web/`
+
+## Fase 1 — Preparación
+- [ ] T001 Modelo Prisma de obras, fichas técnicas, historial, checklist, cambios de estado y liquidaciones de cancelación — archivos: `backend/prisma/schema.prisma` — cubre: RF-1, RF-2, RF-4, RF-6, RF-7
+- [ ] T002 [P] Puertos con implementación segura por defecto: `DocumentosPort`, `GeneradorTareasPort`, `CronogramaArmadoPort`, `TareasAsignadasPort`, `DisenoCerradoPort`, `ComprometidoPort` — archivos: `backend/src/modules/obras/puertos/` — cubre: RF-1, RF-5, RF-7
+
+## Fase 2 — Tests (primero deben fallar)
+- [ ] T003 [P] Tests de la máquina de estados de la obra, incluidas todas las transiciones prohibidas — archivos: `backend/test/unit/obra-estados.spec.ts` — cubre: RF-5, RF-6, RF-7
+- [ ] T004 [P] e2e creación por `SenaValidada`: obra, ficha prellenada, carpetas, checklist; idempotencia — archivos: `backend/test/e2e/obra-creacion.e2e-spec.ts` — cubre: RF-1, RF-2
+- [ ] T005 [P] e2e ficha técnica: edición e historial — archivos: `backend/test/e2e/ficha-tecnica.e2e-spec.ts` — cubre: RF-2
+- [ ] T006 [P] e2e equipo: diseñador opcional y obra sin diseño — archivos: `backend/test/e2e/obra-equipo.e2e-spec.ts` — cubre: RF-3
+- [ ] T007 [P] e2e checklist: carga, completado por el cliente, recordatorios — archivos: `backend/test/e2e/checklist.e2e-spec.ts` — cubre: RF-4
+- [ ] T008 [P] Tests de condiciones de inicio con puertos simulados; e2e inicio bloqueado y exitoso con evento `ObraIniciada` — archivos: `backend/test/e2e/obra-inicio.e2e-spec.ts` — cubre: RF-5
+- [ ] T009 [P] e2e suspender y reanudar con motivo visible u oculto para el cliente — archivos: `backend/test/e2e/obra-suspension.e2e-spec.ts` — cubre: RF-6
+- [ ] T010 [P] Tests del cálculo de saldo de cancelación por moneda; e2e propuesta y confirmación por Administración — archivos: `backend/test/e2e/obra-cancelacion.e2e-spec.ts` — cubre: RF-7
+- [ ] T011 [P] Tests de visibilidad de la carpeta de obra por perfil y del dashboard — archivos: `backend/test/visibilidad/obras.spec.ts` — cubre: RF-8
+
+## Fase 3 — Implementación núcleo
+- [ ] T012 Módulo `obras`: máquina de estados y registro de cambios — archivos: `backend/src/modules/obras/` — cubre: RF-5, RF-6, RF-7
+- [ ] T013 Suscriptor de `SenaValidada`: creación idempotente, ficha prellenada, carpetas fijas mínimas y checklist — archivos: `backend/src/modules/obras/creacion/` — cubre: RF-1
+- [ ] T014 Ficha técnica con historial y exposición de horarios y reglamento — archivos: `backend/src/modules/obras/ficha/` — cubre: RF-2
+- [ ] T015 Equipo de la obra y notificaciones de asignación — archivos: `backend/src/modules/obras/equipo/` — cubre: RF-3
+- [ ] T016 Checklist con recordatorios y `ChecklistCompletoPort` — archivos: `backend/src/modules/obras/checklist/` — cubre: RF-4
+- [ ] T017 `CondicionesInicio` e inicio con evento `ObraIniciada` — archivos: `backend/src/modules/obras/inicio/` — cubre: RF-5
+- [ ] T018 Suspender y reanudar con eventos — archivos: `backend/src/modules/obras/suspension/` — cubre: RF-6
+- [ ] T019 Cancelación con liquidación por moneda y confirmación por Administración (recibo vía 004) — archivos: `backend/src/modules/obras/cancelacion/` — cubre: RF-7
+- [ ] T020 Consultas de carpeta de obra, lista y dashboard por perfil — archivos: `backend/src/modules/obras/consultas/` — cubre: RF-8
+
+## Fase 4 — Integración (web)
+- [ ] T021 [P] Lista de obras como carpetas en un estante y carpeta de obra con pestañas por perfil — archivos: `web/app/obras/` — cubre: RF-8
+- [ ] T022 [P] Ficha técnica editable con historial — archivos: `web/app/obras/[id]/ficha/` — cubre: RF-2
+- [ ] T023 [P] Checklist: edición de la Arquitecta y carga mobile-first del cliente — archivos: `web/app/obras/[id]/checklist/`, `web/app/mi-obra/checklist/` — cubre: RF-4
+- [ ] T024 Panel de inicio con condiciones y links; suspender, reanudar y cancelar con deslizar para confirmar — archivos: `web/app/obras/[id]/estado/` — cubre: RF-5, RF-6, RF-7
+- [ ] T025 [P] Dashboard global de la Arquitecta — archivos: `web/app/dashboard/` — cubre: RF-8
+- [ ] T026 e2e Playwright: seña validada crea la obra y la Arquitecta ve las condiciones de inicio — archivos: `web/tests/obras.spec.ts` — cubre: RF-1, RF-5
+
+## Fase 5 — Pulido
+- [ ] T027 [P] Estados vacíos y lenguaje sin jerga para el cliente en el resumen ("Tu obra va al 62%") — archivos: `web/app/mi-obra/` — cubre: RF-8
+- [ ] T028 [P] Documentar endpoints en OpenAPI — archivos: `backend/src/modules/obras/` — cubre: —
+
+## Matriz de trazabilidad
+| Requisito | Tareas | Tests |
+|-----------|--------|-------|
+| RF-1 | T001, T002, T013, T026 | T004 |
+| RF-2 | T001, T014, T022 | T004, T005 |
+| RF-3 | T015 | T006 |
+| RF-4 | T001, T016, T023 | T007 |
+| RF-5 | T002, T012, T017, T024, T026 | T003, T008 |
+| RF-6 | T001, T012, T018, T024 | T003, T009 |
+| RF-7 | T001, T002, T012, T019, T024 | T003, T010 |
+| RF-8 | T020, T021, T025, T027 | T011 |
+
+## Dependencias
+- Requiere 001 a 004. T002 depende de T001. Cada tarea de Fase 3 depende de su test.
+- Los puertos de T002 se completan en 006 (cronograma), 007 (tareas), 008 (diseño), 009 y 014 (comprometido) y 017 (documentos).

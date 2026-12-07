@@ -1,6 +1,6 @@
 # Spec 002: Clientes, agenda y relevamiento
 
-- **Estado:** En revisión
+- **Estado:** Aprobado
 - **Fecha:** 2026-12-07
 - **Rama sugerida:** `002-clientes-agenda-relevamiento`
 
@@ -134,3 +134,4 @@ Cuenta del cliente (la crea él al aceptar, spec 001). Presupuesto (spec 003). V
 |-------|--------|
 | 2026-12-07 | Creación (a partir de los documentos MVP y maestro) |
 | 2026-12-07 | Clarificación ronda 1: sincronización con Google Calendar, recordatorio de cita, datos prellenados |
+| 2026-12-07 | Aprobada por Dani |

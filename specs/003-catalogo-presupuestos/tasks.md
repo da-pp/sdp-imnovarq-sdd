@@ -1,0 +1,80 @@
+# Tareas 003: Catálogo y presupuestos
+
+- **Spec:** [spec.md](./spec.md) · **Plan:** [plan.md](./plan.md)
+- **Leyenda:** `[P]` paralelizable · `cubre:` requisitos trazados · rutas: `backend/`, `web/`
+
+## Fase 1 — Preparación
+- [ ] T001 Modelo Prisma de catálogo, plantillas, cláusulas, presupuestos, ambientes, ítems, partidas, cuotas del plan, aperturas, aceptaciones y solicitudes de cambios; secuencia anual de numeración — archivos: `backend/prisma/schema.prisma` — cubre: RF-1, RF-5, RF-7, RF-10
+- [ ] T002 [P] Worker de PDF con Chromium headless y plantilla HTML *Oscura* — archivos: `backend/src/workers/pdf/`, `backend/templates/presupuesto-oscura.hbs` — cubre: RF-12
+- [ ] T003 [P] Seed de rubros con etapa por defecto y de las 9 cláusulas iniciales — archivos: `backend/prisma/seed.ts` — cubre: RF-1, RF-4
+
+## Fase 2 — Tests (primero deben fallar)
+- [ ] T004 [P] Tests tabulados de `CalculadoraPresupuesto`: subtotales, imprevistos, IVA apagado y encendido, margen, materiales a cargo del cliente, ejemplo real de $5.743.000 — archivos: `backend/test/unit/calculadora-presupuesto.spec.ts` — cubre: RF-6, RF-8, RF-9
+- [ ] T005 [P] Tests de reparto proporcional del plan con redondeo al centavo — archivos: `backend/test/unit/reparto-plan.spec.ts` — cubre: RF-10
+- [ ] T006 [P] e2e catálogo: CRUD, inactivación, margen — archivos: `backend/test/e2e/catalogo.e2e-spec.ts` — cubre: RF-1
+- [ ] T007 [P] e2e aumento masivo: vista previa, aplicación, borradores afectados ofrecidos, enviados y aceptados intactos — archivos: `backend/test/e2e/aumentos.e2e-spec.ts` — cubre: RF-2
+- [ ] T008 [P] e2e plantillas y cláusulas con variables — archivos: `backend/test/e2e/plantillas-clausulas.e2e-spec.ts` — cubre: RF-3, RF-4
+- [ ] T009 [P] e2e creación desde blanco, plantilla, duplicado y relevamiento; adicional vinculado; numeración `PRE-AAAA-NNNN vN` — archivos: `backend/test/e2e/presupuesto-crear.e2e-spec.ts` — cubre: RF-5, RF-11
+- [ ] T010 [P] e2e ítems de obra y partidas de encargo (ARS y USD) — archivos: `backend/test/e2e/presupuesto-items.e2e-spec.ts` — cubre: RF-6, RF-7
+- [ ] T011 [P] Tests de visibilidad: costo, margen y precio unitario ausentes según perfil; diseñador sin acceso — archivos: `backend/test/visibilidad/presupuestos.spec.ts` — cubre: RF-9, RF-14
+- [ ] T012 [P] e2e plan de cuotas: seña obligatoria, suma igual al total, envío bloqueado si no suma — archivos: `backend/test/e2e/plan-cuotas.e2e-spec.ts` — cubre: RF-10
+- [ ] T013 [P] e2e envío: PDF generado y archivado, email con link, inmutabilidad, apertura registrada, recordatorios — archivos: `backend/test/e2e/presupuesto-envio.e2e-spec.ts` — cubre: RF-12, RF-13
+- [ ] T014 [P] e2e aceptación total y parcial: IP, User-Agent, constancia, evento `PresupuestoAceptado`, confirmación de plan, adicional sin cuenta nueva — archivos: `backend/test/e2e/presupuesto-aceptar.e2e-spec.ts` — cubre: RF-15, RF-10
+- [ ] T015 [P] e2e pedir cambios, nueva versión, vigencia reiniciada, link anterior avisa versión nueva; comparación de versiones — archivos: `backend/test/e2e/presupuesto-cambios.e2e-spec.ts` — cubre: RF-16, RF-11
+- [ ] T016 [P] e2e vencimiento, regeneración a precios actuales, anulación y partidas pendientes aceptadas después — archivos: `backend/test/e2e/presupuesto-vigencia.e2e-spec.ts` — cubre: RF-17, RF-18, RF-19
+- [ ] T017 [P] Snapshot visual del PDF con la vista Cliente — archivos: `backend/test/pdf/presupuesto.spec.ts` — cubre: RF-12, RF-14
+
+## Fase 3 — Implementación núcleo
+- [ ] T018 `CalculadoraPresupuesto` pura con decimal exacto y reparto proporcional — archivos: `backend/src/modules/presupuestos/dominio/calculadora.ts` — cubre: RF-6, RF-8, RF-9, RF-10
+- [ ] T019 Módulo `catalogo`: rubros, ítems, inactivación — archivos: `backend/src/modules/catalogo/` — cubre: RF-1
+- [ ] T020 Aumentos masivos con vista previa y actualización de borradores seleccionados — archivos: `backend/src/modules/catalogo/aumentos/` — cubre: RF-2
+- [ ] T021 Plantillas y cláusulas con motor de variables — archivos: `backend/src/modules/catalogo/plantillas/` — cubre: RF-3, RF-4
+- [ ] T022 Módulo `presupuestos`: creación por origen, numeración, ambientes, ítems, partidas, máquina de estados — archivos: `backend/src/modules/presupuestos/` — cubre: RF-5, RF-6, RF-7
+- [ ] T023 Serializadores por perfil (Arquitecta, Cliente, Contratista, Sis solo total) — archivos: `backend/src/modules/presupuestos/vistas/` — cubre: RF-9, RF-14
+- [ ] T024 Plan de cuotas con disparadores y validación de suma; confirmación tras aceptación parcial — archivos: `backend/src/modules/presupuestos/plan/` — cubre: RF-10
+- [ ] T025 Duplicar, guardar como plantilla y comparar versiones — archivos: `backend/src/modules/presupuestos/versiones/` — cubre: RF-11
+- [ ] T026 Envío: congelado de versión, PDF en worker, token, email, archivado — archivos: `backend/src/modules/presupuestos/envio/` — cubre: RF-12
+- [ ] T027 API pública por token: vista, apertura, aceptación con partidas y términos, pedir cambios, PDF — archivos: `backend/src/modules/publico/presupuestos/` — cubre: RF-13, RF-14, RF-15, RF-16
+- [ ] T028 Integración de la aceptación con la activación de cuenta (001/RF-2) y evento `PresupuestoAceptado` — archivos: `backend/src/modules/publico/presupuestos/aceptacion.service.ts` — cubre: RF-15
+- [ ] T029 Jobs de vencimiento, recordatorios y aviso de no abierto; regeneración y anulación — archivos: `backend/src/modules/presupuestos/jobs/` — cubre: RF-13, RF-17, RF-18
+- [ ] T030 Aceptación posterior de partidas pendientes desde el portal del cliente — archivos: `backend/src/modules/presupuestos/partidas/` — cubre: RF-19
+
+## Fase 4 — Integración (web)
+- [ ] T031 [P] Catálogo: rubros, ítems, aumento masivo con vista previa y selección de borradores — archivos: `web/app/catalogo/` — cubre: RF-1, RF-2
+- [ ] T032 [P] Plantillas y biblioteca de cláusulas — archivos: `web/app/catalogo/plantillas/` — cubre: RF-3, RF-4
+- [ ] T033 Editor de presupuesto de obra y de encargo con totales y margen en vivo, arrastrar y soltar, plan de cuotas — archivos: `web/app/presupuestos/[id]/` — cubre: RF-5, RF-6, RF-7, RF-8, RF-9, RF-10
+- [ ] T034 [P] Seguimiento: estado, aperturas, días de vigencia, comparar versiones, anular, regenerar — archivos: `web/app/presupuestos/` — cubre: RF-11, RF-13, RF-17, RF-18
+- [ ] T035 Vista pública mobile-first del cliente con aceptación (deslizar para confirmar), selección de partidas y pedir cambios — archivos: `web/app/p/[token]/` — cubre: RF-14, RF-15, RF-16
+- [ ] T036 e2e Playwright: armar, enviar, aceptar parcialmente y confirmar plan — archivos: `web/tests/presupuestos.spec.ts` — cubre: RF-10, RF-12, RF-15
+
+## Fase 5 — Pulido
+- [ ] T037 [P] Lint de arquitectura que prohíbe devolver entidades de presupuesto sin serializador — archivos: `backend/eslint/` — cubre: RF-9
+- [ ] T038 [P] Rendimiento: PDF en menos de 5 s p95 con concurrencia limitada — archivos: `backend/src/workers/pdf/` — cubre: RNF
+
+## Matriz de trazabilidad
+| Requisito | Tareas | Tests |
+|-----------|--------|-------|
+| RF-1 | T001, T003, T019, T031 | T006 |
+| RF-2 | T020, T031 | T007 |
+| RF-3 | T021, T032 | T008 |
+| RF-4 | T003, T021, T032 | T008 |
+| RF-5 | T001, T022, T033 | T009 |
+| RF-6 | T018, T022, T033 | T004, T010 |
+| RF-7 | T001, T022, T033 | T010 |
+| RF-8 | T018, T033 | T004 |
+| RF-9 | T018, T023, T033, T037 | T004, T011 |
+| RF-10 | T001, T018, T024, T033, T036 | T005, T012, T014 |
+| RF-11 | T025, T034 | T009, T015 |
+| RF-12 | T002, T026, T036 | T013, T017 |
+| RF-13 | T027, T029, T034 | T013 |
+| RF-14 | T023, T027, T035 | T011, T017 |
+| RF-15 | T027, T028, T035, T036 | T014 |
+| RF-16 | T027, T035 | T015 |
+| RF-17 | T029, T034 | T016 |
+| RF-18 | T029, T034 | T016 |
+| RF-19 | T030 | T016 |
+
+## Dependencias
+- Requiere 001 y 002. T002 y T003 dependen de T001.
+- T018 antes que T022–T024. T023 antes que T026–T027. T028 depende de 001/T028.
+- Fase 4 depende de los endpoints de Fase 3.

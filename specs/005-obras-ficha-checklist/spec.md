@@ -1,6 +1,6 @@
 # Spec 005: Obras, ficha técnica y checklist del cliente
 
-- **Estado:** En revisión
+- **Estado:** Aprobado
 - **Fecha:** 2026-12-07
 - **Rama sugerida:** `005-obras-ficha-checklist`
 
@@ -132,3 +132,4 @@ Cronograma (006), tareas (007), diseño (008), cierre y garantía (019).
 |-------|--------|
 | 2026-12-07 | Creación (a partir de los documentos MVP y maestro) |
 | 2026-12-07 | Clarificación ronda 2 (asistente): obras sin diseñador, saldo al cancelar |
+| 2026-12-07 | Aprobada por Dani |

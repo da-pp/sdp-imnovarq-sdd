@@ -17,8 +17,9 @@ Especificación del sistema siguiendo **Spec-Driven Development** con el plugin 
 | `docs/fuentes/` | Documentos originales: definición del MVP (manda) y documento maestro |
 
 ## Estado
-- Constitución y base: **Borrador**. Las 20 specs: **En revisión**, sin marcas `[NECESITA ACLARACIÓN]`.
-- Próximo paso: aprobar 001 a 005 y generar su `plan.md` y `tasks.md`.
+- Constitución y base transversal: **Borrador**.
+- 001 a 005: **Aprobado**, con `plan.md` y `tasks.md` en Borrador. 006 a 020: **En revisión**.
+- Próximo paso: revisar planes y tareas de 001 a 005 y arrancar `/sdd-implement` por la 001.
 
 ## Orden de implementación sugerido
 1. 001 Usuarios → 002 Clientes → 003 Presupuestos → 004 Cobros → 005 Obras
