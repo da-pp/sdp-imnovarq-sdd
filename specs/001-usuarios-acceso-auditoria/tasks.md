@@ -96,6 +96,10 @@ Cada tarea empieza por su test (debe fallar) y después la implementación.
 - [x] T065 [P] Acotar Prettier (N23): `.prettierignore` (carpetas de agentes, `dist`, `src/generated`, `openapi.json`, `package-lock.json`) y formatear los archivos de la raíz; `npx prettier --check .` pasa — archivos: `backend/.prettierignore`, archivos de la raíz — cubre: Constitución XI
 - [x] T066 [P] Quitar el cuerpo de la respuesta de Resend del error (R2): solo el status; unit — archivos: `backend/src/modules/notificaciones-basicas/notificador.ts`, `backend/src/modules/notificaciones-basicas/notificador.spec.ts` — cubre: RNF privacidad de logs
 
+## Fase 12 — Ajustes de la séptima verificación (aprobada el 2026-12-07)
+El test va primero y debe fallar; después, la implementación.
+- [ ] T067 Cerrar las carreras residuales del modo soporte (N24, N25): `solicitar` lee también al Sis solicitante con `FOR SHARE` dentro de la transacción y exige `ACTIVA` (si no → `401 NO_AUTENTICADO`); `responder` lee al usuario con `FOR SHARE` antes del `updateMany` y exige `ACTIVA` (si no → `409 TRANSICION_INVALIDA`), así una transferencia simultánea espera y cierra la aceptación con `PERFIL_CAMBIADO`; `token()` marca `EXPIRADA` con `updateMany` condicionado a `ACEPTADA`; e2e de pedido simultáneo con el bloqueo del Sis y de aceptación simultánea con la transferencia — archivos: `backend/src/modules/soporte/soporte.service.ts`, `backend/test/e2e/soporte.e2e-spec.ts`, `backend/test/e2e/transferir-arquitecta.e2e-spec.ts` — cubre: RF-6, RF-11, Constitución II y IV
+
 ## Matriz de trazabilidad
 | Requisito | Tareas | Tests |
 |-----------|--------|-------|
@@ -104,12 +108,12 @@ Cada tarea empieza por su test (debe fallar) y después la implementación.
 | RF-3 | T023, T024, T033, T036, T045, T052, T054, T055, T058 | T011, T012, T045, T052, T054, T055, T058 |
 | RF-4 | T025, T032, T033, T043 | T013, T043 |
 | RF-5 | T026, T032, T033 | T014 |
-| RF-6 | T007, T027, T035, T047, T053, T059, T060, T061, T062 | T015, T047, T053, T059, T060, T061, T062 |
+| RF-6 | T007, T027, T035, T047, T053, T059, T060, T061, T062, T067 | T015, T047, T053, T059, T060, T061, T062, T067 |
 | RF-7 | T029, T034 | T016 |
 | RF-8 | T022, T030, T040 | T017, T040 |
 | RF-9 | T008, T022, T032, T035, T039 | T018, T039 |
 | RF-10 | T007, T021, T035, T041, T050, T056, T064 | T019, T041, T050, T056, T064 |
-| RF-11 | T031, T035, T051, T057, T059, T060, T061, T063, T064 | T020, T051, T057, T059, T060, T061, T063, T064 |
+| RF-11 | T031, T035, T051, T057, T059, T060, T061, T063, T064, T067 | T020, T051, T057, T059, T060, T061, T063, T064, T067 |
 
 ## Dependencias
 - T002–T006 dependen de T001. T007 depende de T002. T009–T020 dependen de T007.
