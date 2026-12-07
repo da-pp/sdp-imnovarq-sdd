@@ -78,7 +78,7 @@ Cada tarea empieza por su test (debe fallar) y después la implementación.
 Cada tarea empieza por su test (debe fallar) y después la implementación.
 - [x] T056 [P] `emailHash` de `LOGIN_FALLIDO` con HMAC-SHA256 y una clave derivada de `CIFRADO_CLAVE` (no se puede confirmar por diccionario); e2e — archivos: `backend/src/modules/auth/`, `backend/test/e2e/auditoria.e2e-spec.ts` — cubre: RF-10, Constitución II
 - [x] T057 [P] Cierre anticipado del modo soporte: `Aceptada → Expirada` cuando el usuario observado o el Sis dejan de estar activos, con `fin` actualizado y `SOPORTE_EXPIRADA` en la auditoría; e2e — archivos: `backend/src/modules/auth/jwt.strategy.ts`, `backend/test/e2e/soporte.e2e-spec.ts` — cubre: RF-11, Constitución IV
-- [ ] T058 [P] Email repetido en el alta con Google: unit de `crearCliente` con P2002, e2e más estricto y link a "iniciar sesión" en la web; `FotosGoogle` cancela el cuerpo que descarta — archivos: `backend/src/modules/auth/`, `backend/test/e2e/cuenta-cliente.e2e-spec.ts`, `backend/src/infraestructura/fotos-externas.ts`, `web/app/(auth)/registro/formulario-registro.tsx` — cubre: RF-2, RF-3
+- [x] T058 [P] Email repetido en el alta con Google: unit de `crearCliente` con P2002, e2e más estricto y link a "iniciar sesión" en la web; `FotosGoogle` cancela el cuerpo que descarta — archivos: `backend/src/modules/auth/`, `backend/test/e2e/cuenta-cliente.e2e-spec.ts`, `backend/src/infraestructura/fotos-externas.ts`, `web/app/(auth)/registro/formulario-registro.tsx` — cubre: RF-2, RF-3
 
 ## Matriz de trazabilidad
 | Requisito | Tareas | Tests |
