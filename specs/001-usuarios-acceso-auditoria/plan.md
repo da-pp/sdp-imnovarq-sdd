@@ -11,7 +11,7 @@ Es la primera feature y monta la base del backend: repositorio NestJS, PostgreSQ
 - Lenguaje / versión: TypeScript (Node LTS vigente al iniciar).
 - Dependencias principales: NestJS, Prisma, `@nestjs/passport` (estrategias local, JWT y Google OAuth 2.0), `argon2`, `otplib` (TOTP), `class-validator`, `@nestjs/throttler`, BullMQ + Redis (emails), Resend (D-012).
 - Almacenamiento: PostgreSQL (`usuarios`, `sesiones`, `permisos`, `registro_auditoria`, `solicitudes_soporte`, `contactos_adicionales`, `codigos_verificacion`).
-- Testing: Jest (unit), Supertest + Testcontainers (Postgres y Redis reales) para e2e; Playwright para la web.
+- Testing: Vitest (unit), Supertest + Testcontainers (Postgres y Redis reales) para e2e; Playwright para la web.
 - Código existente afectado: ninguno; se crean `sdp-imnovarq-backend` y `sdp-imnovarq-web` (el repo `sdp-imnovarq-frontend` es el plugin SDD, no la app).
 
 ## 3. Comprobación de la constitución

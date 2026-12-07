@@ -11,7 +11,7 @@ Módulo `obras` como agregado central: se crea al consumir `SenaValidada`, con f
 - Lenguaje / versión: TypeScript; NestJS + Prisma.
 - Dependencias principales: BullMQ (recordatorios del checklist), Resend, worker de PDF (no se usa aún).
 - Almacenamiento: PostgreSQL; adjuntos en `AlmacenamientoPort`; carpetas fijas en el módulo mínimo de documentos.
-- Testing: Jest, Supertest + Testcontainers, tests de la máquina de estados con todas las transiciones prohibidas.
+- Testing: Vitest, Supertest + Testcontainers, tests de la máquina de estados con todas las transiciones prohibidas.
 - Código existente afectado: `SenaValidada` (004), `RelevamientoParaFicha` (002), presupuestos (003), estado de cuenta y pagos (004) para el saldo al cancelar.
 
 ## 3. Comprobación de la constitución

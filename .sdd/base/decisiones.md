@@ -18,6 +18,7 @@ Decisiones tomadas con Dani cuando las fuentes se contradicen o no alcanzan. Cad
 | D-012 | 07/12/2026 | Alojamiento y email | **VPS propio** con Docker; emails con **Resend** | Plan técnico |
 | D-013 | 07/12/2026 | Repo de la app web | La app web del MVP se construye desde cero en **`sdp-imnovarq-web`** (rutas `web/…`). El proyecto Next.js existente `devzapotech/innovarq-frontend` (sitio público/SEO) queda **fuera del alcance** del SDD | Decisión de Dani al arrancar la implementación |
 | D-014 | 07/12/2026 | Tokens visuales de la web | La app (T006) toma sus tokens del sitio `innovarq-frontend` para verse igual: tinta `#111110`, salvia `#82866F` (hover `#A0A48C`), marfil `#F1EDE4`, blanco; opacidades de tinta y marfil (0.1–0.7); Cormorant Garamond para títulos e Inter para texto, pesos 300/400; tracking amplio en etiquetas (0.2–0.35em); bordes de 1px sin radio; selección salvia al 30%. Coincide con la Constitución. Solo se copian los valores, no el código; las fuentes se cargan con `next/font` (el sitio no las carga) | Decisión de Dani en T006 |
+| D-015 | 07/12/2026 | Tests y lint del backend | El backend usa lo que trae **Nest 12**: proyecto ESM, **Vitest** (unit y e2e, con Supertest y Testcontainers) y **oxlint**, en lugar de Jest y ESLint. Se corrigieron los planes 001–005 y T001. Prisma en su última versión estable (7.x, no la RC de la 8) | Decisión de Dani en T001 |
 
 ## Pendientes de decidir
 - (ninguno por ahora)

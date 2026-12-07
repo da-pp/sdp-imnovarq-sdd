@@ -11,7 +11,7 @@ Tres módulos del backend: `clientes` (ficha, contactos adicionales, contactos e
 - Lenguaje / versión: TypeScript; NestJS + Prisma.
 - Dependencias principales: `googleapis` (Calendar API v3 y Drive), servidor tus (`@tus/server`) para subidas reanudables, `sharp` para miniaturas, BullMQ para recordatorios y sincronización.
 - Almacenamiento: PostgreSQL; archivos en Google Drive vía `AlmacenamientoPort`.
-- Testing: Jest, Supertest + Testcontainers; Google simulado con un adaptador falso en tests.
+- Testing: Vitest, Supertest + Testcontainers; Google simulado con un adaptador falso en tests.
 - Código existente afectado: módulos `auth`, `permisos`, `auditoria`, `notificaciones-basicas` de la spec 001.
 
 ## 3. Comprobación de la constitución

@@ -11,7 +11,7 @@ Dos módulos: `catalogo` (rubros, ítems, aumentos masivos, plantillas, cláusul
 - Lenguaje / versión: TypeScript; NestJS + Prisma.
 - Dependencias principales: `decimal.js` (montos), Puppeteer/Chromium headless en worker para PDF, Handlebars para plantillas HTML de PDF, BullMQ (PDF, vencimientos, recordatorios), Resend.
 - Almacenamiento: PostgreSQL; PDF en `AlmacenamientoPort` (Drive).
-- Testing: Jest con casos de cálculo tabulados (incluido el ejemplo real de $5.743.000), Supertest + Testcontainers, tests de visibilidad por perfil, snapshot visual del PDF.
+- Testing: Vitest con casos de cálculo tabulados (incluido el ejemplo real de $5.743.000), Supertest + Testcontainers, tests de visibilidad por perfil, snapshot visual del PDF.
 - Código existente afectado: `clientes` y `relevamientos` (002), activación de cuenta de cliente (001/RF-2), `almacenamiento`.
 
 ## 3. Comprobación de la constitución

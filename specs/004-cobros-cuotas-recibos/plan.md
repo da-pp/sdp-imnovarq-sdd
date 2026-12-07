@@ -11,7 +11,7 @@ Módulo `cobros` con cuotas materializadas a partir del plan del presupuesto ace
 - Lenguaje / versión: TypeScript; NestJS + Prisma.
 - Dependencias principales: `decimal.js`, worker de PDF de la spec 003, BullMQ (recordatorios, vencimientos), Resend.
 - Almacenamiento: PostgreSQL; comprobantes y recibos en `AlmacenamientoPort`.
-- Testing: Jest, Supertest + Testcontainers, reloj simulado para vencimientos, tests de visibilidad.
+- Testing: Vitest, Supertest + Testcontainers, reloj simulado para vencimientos, tests de visibilidad.
 - Código existente afectado: evento `PresupuestoAceptado` y `PlanConfirmado` (003); `parametros` (cuentas bancarias del estudio y umbral de alerta, base de la spec 020).
 
 ## 3. Comprobación de la constitución

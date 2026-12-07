@@ -4,10 +4,10 @@
 - **Leyenda:** `[P]` paralelizable · `cubre:` requisitos trazados · rutas: `backend/` = repo `sdp-imnovarq-backend`, `web/` = repo `sdp-imnovarq-web`
 
 ## Fase 1 — Preparación
-- [ ] T001 Crear repo backend NestJS con TypeScript estricto, ESLint, Prettier, Jest y estructura `src/modules/` — archivos: `backend/` — cubre: —
-- [ ] T002 [P] Docker Compose de desarrollo con PostgreSQL y Redis; Prisma inicializado y migración vacía — archivos: `backend/docker-compose.yml`, `backend/prisma/schema.prisma` — cubre: —
-- [ ] T003 [P] Configuración tipada por entorno (Postgres, Redis, Resend, Google OAuth, JWT) con validación al arrancar — archivos: `backend/src/config/` — cubre: —
-- [ ] T004 [P] Generación de OpenAPI y formato de errores RFC 9457 con códigos de negocio — archivos: `backend/src/common/` — cubre: —
+- [x] T001 Crear repo backend NestJS (ESM) con TypeScript estricto, oxlint, Prettier, Vitest y estructura `src/modules/` — archivos: `backend/` — cubre: —
+- [x] T002 [P] Docker Compose de desarrollo con PostgreSQL y Redis; Prisma inicializado y migración vacía — archivos: `backend/docker-compose.yml`, `backend/prisma/schema.prisma` — cubre: —
+- [x] T003 [P] Configuración tipada por entorno (Postgres, Redis, Resend, Google OAuth, JWT) con validación al arrancar — archivos: `backend/src/config/` — cubre: —
+- [x] T004 [P] Generación de OpenAPI y formato de errores RFC 9457 con códigos de negocio — archivos: `backend/src/common/` — cubre: —
 - [ ] T005 [P] CI en GitHub Actions: lint, tests unitarios y e2e con Testcontainers — archivos: `backend/.github/workflows/ci.yml` — cubre: —
 - [x] T006 [P] Crear repo web Next.js con tokens del design system (paleta, Cormorant + Inter cargadas como fuentes web) y cliente de API generado desde OpenAPI — archivos: `web/` — cubre: —
 - [ ] T007 Modelo Prisma de usuarios, contactos, sesiones, códigos, permisos, auditoría, historial y soporte; migración con índice único parcial de Arquitecta activa y permisos de base sin UPDATE/DELETE en auditoría — archivos: `backend/prisma/` — cubre: RF-6, RF-10
