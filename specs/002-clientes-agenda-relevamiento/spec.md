@@ -1,6 +1,6 @@
 # Spec 002: Clientes, agenda y relevamiento
 
-- **Estado:** Borrador
+- **Estado:** En revisión
 - **Fecha:** 2026-12-07
 - **Rama sugerida:** `002-clientes-agenda-relevamiento`
 
@@ -44,7 +44,7 @@ Como Arquitecta, quiero cargar un cliente con sus datos de contacto, para agenda
 - **CA-1.1** Dado que estoy en Clientes, cuando cargo nombre, apellido y al menos un medio de contacto (teléfono o email) y guardo, entonces el cliente queda en estado `Potencial`.
 - **CA-1.2** Si el email o el teléfono ya existen en otro cliente, el sistema me avisa y me ofrece abrir esa ficha en lugar de duplicar.
 - **CA-1.3** Puedo cargar opcionalmente: tipo (persona o empresa), razón social, DNI o CUIT, condición frente al IVA, cómo conoció al estudio, canal preferido y horario de contacto.
-- **CA-1.4** Cuando el cliente crea su cuenta al aceptar un presupuesto (001/RF-2), la cuenta se vincula a esta ficha y el cliente pasa a `Activo`; los datos que él cargue completan los vacíos sin pisar los que ya cargó la arquitecta sin avisarle **(propuesta: se le muestran prellenados para confirmar)**.
+- **CA-1.4** Cuando el cliente crea su cuenta al aceptar un presupuesto (001/RF-2), la cuenta se vincula a esta ficha y el cliente pasa a `Activo`; los datos que él cargue completan los vacíos sin pisar los que ya cargó la arquitecta sin avisarle; al crear la cuenta se le muestran prellenados para que los confirme o corrija.
 
 ### RF-2: Ficha del cliente con historial
 
@@ -70,9 +70,12 @@ Como Arquitecta, quiero agendar citas con clientes, para organizar mis reuniones
 **Criterios de aceptación**
 - **CA-4.1** Cargo cliente, fecha, hora de inicio, duración, lugar (dirección o "virtual" con link) y motivo (primera reunión, relevamiento, presentación de presupuesto, otro).
 - **CA-4.2** Si la cita se superpone con otra cita mía, el sistema me avisa pero me deja guardar.
-- **CA-4.3** Si el cliente tiene email, puedo enviarle la confirmación con la fecha y la dirección, y un recordatorio automático 24 h antes **(propuesta)**.
+- **CA-4.3** Si el cliente tiene email, puedo enviarle la confirmación con la fecha y la dirección, y le llega un recordatorio automático por email 24 h antes.
 - **CA-4.4** Estados de la cita: `Agendada` → `Realizada` / `Cancelada` (motivo) / `Reprogramada` (nueva fecha, conserva la anterior en el historial).
 - **CA-4.5** Veo mis citas en una agenda con vista de día, semana y mes, junto con las demás actividades de mi calendario semanal (spec 006).
+- **CA-4.6** Puedo conectar mi Google Calendar desde Mi perfil. Dado que está conectado, cuando creo, reprogramo o cancelo una cita (o una entrega o visita de compras), entonces el evento se crea, mueve o cancela en mi Google Calendar.
+- **CA-4.7** Dado que está conectado, los eventos de mi Google Calendar se muestran en la agenda como "Ocupado" (sin detalle) y cuentan para el aviso de superposición de CA-4.2.
+- **CA-4.8** Si la conexión con Google falla o se revoca, la agenda del sistema sigue funcionando y se me avisa para reconectar.
 
 ### RF-5: Relevamiento con fotos y medidas
 
@@ -119,11 +122,15 @@ Cuenta del cliente (la crea él al aceptar, spec 001). Presupuesto (spec 003). V
 | ContactoExterno | id, obra o cliente, nombre, rol, teléfono, email, notas |
 
 ## 10. Preguntas abiertas
-- [NECESITA ACLARACIÓN: ¿Querés sincronizar la agenda con Google Calendar de la arquitecta en el MVP o queda para después?]
-- [NECESITA ACLARACIÓN: ¿Se envía recordatorio automático de cita al cliente?]
-- [NECESITA ACLARACIÓN: confirmar el comportamiento marcado como (propuesta) en CA-4.3]
+- Ninguna.
+
+### Clarificaciones (2026-12-07)
+- ¿Sincronizar con Google Calendar? → **Sí, en el MVP** (CA-4.6 a CA-4.8): el sistema publica sus eventos en el calendario de la arquitecta y lee sus horarios ocupados. Decisión D-007.
+- ¿Recordatorio automático de cita? → **Sí**, por email 24 h antes (CA-4.3).
+- ¿Datos prellenados al crear la cuenta? → **Sí**, el cliente los confirma o corrige (CA-1.4).
 
 ## Historial de cambios
 | Fecha | Cambio |
 |-------|--------|
 | 2026-12-07 | Creación (a partir de los documentos MVP y maestro) |
+| 2026-12-07 | Clarificación ronda 1: sincronización con Google Calendar, recordatorio de cita, datos prellenados |

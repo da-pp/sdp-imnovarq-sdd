@@ -1,6 +1,6 @@
 # Spec 001: Usuarios, acceso y auditoría
 
-- **Estado:** Borrador
+- **Estado:** En revisión
 - **Fecha:** 2026-12-07
 - **Rama sugerida:** `001-usuarios-acceso-auditoria`
 
@@ -70,6 +70,8 @@ Como usuario, quiero iniciar sesión con email y contraseña, para acceder a lo 
 - **CA-3.2** Con credenciales inválidas veo un mensaje genérico ("email o contraseña incorrectos"); tras 5 intentos fallidos en 15 minutos la cuenta se bloquea 15 minutos.
 - **CA-3.3** Una cuenta `Bloqueada` o `Baja` no puede entrar y ve un mensaje que indica contactar al estudio.
 - **CA-3.4** La sesión se mantiene con un token renovable válido para web y app (Constitución V).
+- **CA-3.5** Dado que soy Cliente o contacto adicional, cuando elijo "Continuar con Google", entonces entro con mi cuenta de Google si su email coincide con el de mi cuenta; si no tengo cuenta y vengo del link de un presupuesto aceptado, se crea con los datos de Google (nombre, apellido, email, foto) y completo el resto.
+- **CA-3.6** Una cuenta puede tener contraseña, Google o ambos; puedo vincular o desvincular Google desde Mi perfil siempre que me quede al menos un método de ingreso.
 
 ### RF-4: Doble factor
 
@@ -135,7 +137,7 @@ Como Administrador del sistema, quiero ver los datos de un usuario, para resolve
 
 **Criterios de aceptación**
 - **CA-11.1** Pido acceso indicando el motivo; el usuario recibe la solicitud y la acepta o rechaza.
-- **CA-11.2** Si acepta, tengo acceso de solo lectura a lo que ese usuario ve, durante un tiempo limitado (60 minutos, propuesta).
+- **CA-11.2** Si acepta, tengo acceso de solo lectura a lo que ese usuario ve, durante 60 minutos; para seguir, debo pedir un nuevo consentimiento.
 - **CA-11.3** Todo lo que veo queda en la auditoría (quién, cuándo, qué pantallas y motivo).
 
 ## 6. Requisitos no funcionales
@@ -165,10 +167,14 @@ Legajos de contratistas y credencial QR (spec 010). Plantillas de comprobantes y
 | SolicitudSoporte | solicitante, usuario, motivo, estado, inicio, fin |
 
 ## 10. Preguntas abiertas
-- [NECESITA ACLARACIÓN: ¿El cliente puede entrar con Google además de email y contraseña?]
-- [NECESITA ACLARACIÓN: ¿Duración del modo soporte: 60 minutos te parece bien?]
+- Ninguna.
+
+### Clarificaciones (2026-12-07)
+- ¿Login con Google? → **Sí**, para el cliente y sus contactos adicionales (CA-3.5, CA-3.6). Decisión D-006.
+- ¿Duración del modo soporte? → **60 minutos**, renovables con nuevo consentimiento (CA-11.2).
 
 ## Historial de cambios
 | Fecha | Cambio |
 |-------|--------|
 | 2026-12-07 | Creación (a partir de los documentos MVP y maestro) |
+| 2026-12-07 | Clarificación ronda 1: login con Google para clientes; modo soporte de 60 minutos |
