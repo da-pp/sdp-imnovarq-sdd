@@ -1,6 +1,6 @@
 # Plan técnico 001: Usuarios, acceso y auditoría
 
-- **Estado:** Borrador
+- **Estado:** Aprobado
 - **Spec:** [spec.md](./spec.md)
 - **Fecha:** 2026-12-07
 

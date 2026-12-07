@@ -1,6 +1,6 @@
 # Plan técnico 003: Catálogo y presupuestos
 
-- **Estado:** Borrador
+- **Estado:** Aprobado
 - **Spec:** [spec.md](./spec.md)
 - **Fecha:** 2026-12-07
 

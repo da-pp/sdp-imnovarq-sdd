@@ -1,6 +1,6 @@
 # Plan técnico 005: Obras, ficha técnica y checklist del cliente
 
-- **Estado:** Borrador
+- **Estado:** Aprobado
 - **Spec:** [spec.md](./spec.md)
 - **Fecha:** 2026-12-07
 
