@@ -71,7 +71,7 @@ Cada tarea empieza por su test (debe fallar) y después la implementación.
 - [x] T051 [P] Token de soporte solo para el Sis que hizo la solicitud; con el token, rechazar si el usuario observado o el Sis ya no están activos; e2e — archivos: `backend/src/modules/soporte/`, `backend/src/modules/auth/jwt.strategy.ts`, `backend/test/e2e/soporte.e2e-spec.ts` — cubre: RF-11
 - [x] T052 [P] Alta del cliente (registro y Google) con usuario y `CLIENTE_ALTA` en una transacción; email repetido en el alta con Google → `409 CUENTA_EXISTENTE`; e2e — archivos: `backend/src/modules/usuarios/cuenta-cliente.controller.ts`, `backend/src/modules/auth/auth.service.ts` — cubre: RF-2, RF-3
 - [x] T053 Transferencia de Arquitecta: actualizar con condición de estado dentro de la transacción, `estadoAnterior` en el detalle, e2e con una cuenta de Administración que ya tiene 2FA — archivos: `backend/src/modules/usuarios/usuarios.service.ts`, `backend/test/e2e/transferir-arquitecta.e2e-spec.ts` — cubre: RF-6
-- [ ] T054 [P] `PATCH /yo`: clientes y contactos no pueden dejar el teléfono vacío; e2e — archivos: `backend/src/modules/usuarios/yo.service.ts`, `backend/test/e2e/mi-perfil.e2e-spec.ts` — cubre: RF-3, RF-7
+- [x] T054 [P] `PATCH /yo`: clientes y contactos no pueden dejar el teléfono vacío; e2e — archivos: `backend/src/modules/usuarios/yo.service.ts`, `backend/test/e2e/mi-perfil.e2e-spec.ts` — cubre: RF-3, RF-7
 - [ ] T055 [P] `FotosGoogle`: leer en streaming con corte a los 2 MB y comprobar los bytes iniciales (JPEG, PNG o WebP); unit — archivos: `backend/src/infraestructura/fotos-externas.ts` — cubre: RF-3
 
 ## Matriz de trazabilidad
