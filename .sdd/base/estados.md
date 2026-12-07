@@ -121,11 +121,13 @@ stateDiagram-v2
   [*] --> Pendiente: Sis pide acceso (motivo)
   Pendiente --> Aceptada: el usuario acepta
   Pendiente --> Rechazada: el usuario rechaza
+  Pendiente --> Rechazada: automático, el usuario observado o el Sis dejan de estar Activa
   Aceptada --> Expirada: automático, a los 60 min de aceptada
-  Aceptada --> Expirada: anticipada, el usuario observado o el Sis dejan de estar Activa
+  Aceptada --> Expirada: anticipada, el usuario observado o el Sis dejan de estar Activa, o el usuario observado cambia de perfil
 ```
 **Guardas:**
 - Solo se pide sobre un usuario `Activa`. Solo el destinatario acepta o rechaza, y solo desde `Pendiente`.
 - Con `Aceptada` y dentro del plazo, Sis obtiene un token de solo lectura; para seguir después de `Expirada` hace falta una solicitud nueva (CA-11.2).
-- La expiración anticipada ocurre en la misma operación que bloquea o da de baja la cuenta (también al transferir el rol de Arquitecta), fija `fin` en ese momento y queda una vez en la auditoría (`SOPORTE_EXPIRADA` con el motivo).
+- La expiración anticipada ocurre en la misma operación que bloquea o da de baja la cuenta, o que transfiere el rol de Arquitecta (a la saliente y a la nueva, porque su consentimiento se dio con otro perfil). Fija `fin` en ese momento y queda una vez en la auditoría (`SOPORTE_EXPIRADA` con el motivo). Una solicitud cuyo plazo ya pasó solo se marca `Expirada`, sin cambiar `fin` ni auditar.
+- El rechazo automático de las `Pendiente` ocurre en la misma operación que bloquea o da de baja la cuenta y queda en la auditoría (`SOPORTE_RECHAZADA` con el motivo).
 - `Rechazada` y `Expirada` son finales.
