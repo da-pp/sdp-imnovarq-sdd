@@ -9,7 +9,7 @@
 - [ ] T003 [P] Configuración tipada por entorno (Postgres, Redis, Resend, Google OAuth, JWT) con validación al arrancar — archivos: `backend/src/config/` — cubre: —
 - [ ] T004 [P] Generación de OpenAPI y formato de errores RFC 9457 con códigos de negocio — archivos: `backend/src/common/` — cubre: —
 - [ ] T005 [P] CI en GitHub Actions: lint, tests unitarios y e2e con Testcontainers — archivos: `backend/.github/workflows/ci.yml` — cubre: —
-- [ ] T006 [P] Crear repo web Next.js con tokens del design system (paleta, Cormorant + Inter cargadas como fuentes web) y cliente de API generado desde OpenAPI — archivos: `web/` — cubre: —
+- [x] T006 [P] Crear repo web Next.js con tokens del design system (paleta, Cormorant + Inter cargadas como fuentes web) y cliente de API generado desde OpenAPI — archivos: `web/` — cubre: —
 - [ ] T007 Modelo Prisma de usuarios, contactos, sesiones, códigos, permisos, auditoría, historial y soporte; migración con índice único parcial de Arquitecta activa y permisos de base sin UPDATE/DELETE en auditoría — archivos: `backend/prisma/` — cubre: RF-6, RF-10
 - [ ] T008 Seed de la matriz de permisos desde `.sdd/base/permisos.md` y de la cuenta inicial de Sis — archivos: `backend/prisma/seed.ts` — cubre: RF-9
 
