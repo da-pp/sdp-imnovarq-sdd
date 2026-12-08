@@ -105,15 +105,19 @@ El test va primero y debe fallar; después, la implementación.
 - [x] T068 Revocar las sesiones dentro de la transacción (N27): `TokensService.revocarTodas` acepta `tx`; la transferencia de Arquitecta (saliente y nueva) y el cambio de estado lo llaman dentro de su transacción; e2e: si la revocación falla, la transferencia y el bloqueo se deshacen enteros (test determinista; uno por timing no distingue un request ya autenticado antes de la confirmación) — archivos: `backend/src/modules/auth/tokens.service.ts`, `backend/src/modules/usuarios/usuarios.service.ts`, `backend/test/e2e/transferir-arquitecta.e2e-spec.ts`, `backend/test/e2e/usuarios-estado.e2e-spec.ts` — cubre: RF-4, RF-6, Constitución IV
 - [x] T069 Hacer exclusivos de Sis la gestión de cuentas y el modo soporte (N26, decisión de Dani): restricción dura que deniega `cuentas-usuario` EDITAR y APROBAR a todo perfil que no sea Sis; la transferencia toma las dos filas con un solo `SELECT … ORDER BY id FOR UPDATE` antes de actualizarlas; el e2e de aceptación durante la transferencia también comprueba el caso no aceptado; unit de la matriz y e2e de permisos — archivos: `backend/src/modules/permisos/matriz-base.ts`, `backend/src/modules/permisos/matriz-base.spec.ts`, `backend/src/modules/usuarios/usuarios.service.ts`, `backend/test/e2e/permisos.e2e-spec.ts`, `backend/test/e2e/transferir-arquitecta.e2e-spec.ts` — cubre: RF-6, RF-9, RF-11, Constitución II
 
+## Fase 14 — Ajustes de la novena verificación (aprobada el 2026-12-07)
+El test va primero y debe fallar; después, la implementación.
+- [ ] T070 Serializar la emisión de sesiones con los cambios de cuenta (N28) y restablecer la contraseña de forma atómica (N30): `TokensService.emitir` relee `perfil` y `estado` con `FOR SHARE` en la transacción que crea la sesión y responde `401 NO_AUTENTICADO` si cambiaron desde la lectura del login o del refresh; `restablecer` cambia la contraseña, revoca las sesiones y audita en una sola transacción; e2e deterministas: login y refresh de la receptora que se emiten después de la transferencia con el usuario leído antes, y revocación fallida al restablecer — archivos: `backend/src/modules/auth/tokens.service.ts`, `backend/src/modules/auth/recuperacion.service.ts`, `backend/test/e2e/transferir-arquitecta.e2e-spec.ts`, `backend/test/e2e/recuperar.e2e-spec.ts` — cubre: RF-3, RF-4, RF-5, RF-6
+
 ## Matriz de trazabilidad
 | Requisito | Tareas | Tests |
 |-----------|--------|-------|
 | RF-1 | T026, T027, T032, T035, T036, T048 | T009, T048 |
 | RF-2 | T028, T033, T046, T052, T058 | T010, T046, T052, T058 |
-| RF-3 | T023, T024, T033, T036, T045, T052, T054, T055, T058 | T011, T012, T045, T052, T054, T055, T058 |
-| RF-4 | T025, T032, T033, T043, T068 | T013, T043, T068 |
-| RF-5 | T026, T032, T033 | T014 |
-| RF-6 | T007, T027, T035, T047, T053, T059, T060, T061, T062, T067, T068, T069 | T015, T047, T053, T059, T060, T061, T062, T067, T068, T069 |
+| RF-3 | T023, T024, T033, T036, T045, T052, T054, T055, T058, T070 | T011, T012, T045, T052, T054, T055, T058, T070 |
+| RF-4 | T025, T032, T033, T043, T068, T070 | T013, T043, T068, T070 |
+| RF-5 | T026, T032, T033, T070 | T014, T070 |
+| RF-6 | T007, T027, T035, T047, T053, T059, T060, T061, T062, T067, T068, T069, T070 | T015, T047, T053, T059, T060, T061, T062, T067, T068, T069, T070 |
 | RF-7 | T029, T034 | T016 |
 | RF-8 | T022, T030, T040 | T017, T040 |
 | RF-9 | T008, T022, T032, T035, T039, T069 | T018, T039, T069 |
