@@ -100,20 +100,25 @@ Cada tarea empieza por su test (debe fallar) y después la implementación.
 El test va primero y debe fallar; después, la implementación.
 - [x] T067 Cerrar las carreras residuales del modo soporte (N24, N25): `solicitar` lee también al Sis solicitante con `FOR SHARE` dentro de la transacción y exige `ACTIVA` (si no → `401 NO_AUTENTICADO`); `responder` lee al usuario con `FOR SHARE` antes del `updateMany` y exige `ACTIVA` (si no → `409 TRANSICION_INVALIDA`), así una transferencia simultánea espera y cierra la aceptación con `PERFIL_CAMBIADO`; `token()` marca `EXPIRADA` con `updateMany` condicionado a `ACEPTADA`; e2e de pedido simultáneo con el bloqueo del Sis y de aceptación simultánea con la transferencia — archivos: `backend/src/modules/soporte/soporte.service.ts`, `backend/test/e2e/soporte.e2e-spec.ts`, `backend/test/e2e/transferir-arquitecta.e2e-spec.ts` — cubre: RF-6, RF-11, Constitución II y IV
 
+## Fase 13 — Ajustes de la octava verificación (aprobada el 2026-12-07)
+El test va primero y debe fallar; después, la implementación.
+- [ ] T068 Revocar las sesiones dentro de la transacción (N27): `TokensService.revocarTodas` acepta `tx`; la transferencia de Arquitecta (saliente y nueva) y el cambio de estado lo llaman dentro de su transacción; e2e: en el mismo instante en que la transferencia se confirma, la sesión anterior de la nueva ya no vale — archivos: `backend/src/modules/auth/tokens.service.ts`, `backend/src/modules/usuarios/usuarios.service.ts`, `backend/test/e2e/transferir-arquitecta.e2e-spec.ts` — cubre: RF-4, RF-6, Constitución IV
+- [ ] T069 Hacer exclusivos de Sis la gestión de cuentas y el modo soporte (N26, decisión de Dani): restricción dura que deniega `cuentas-usuario` EDITAR y APROBAR a todo perfil que no sea Sis; la transferencia toma las dos filas con un solo `SELECT … ORDER BY id FOR UPDATE` antes de actualizarlas; el e2e de aceptación durante la transferencia también comprueba el caso no aceptado; unit de la matriz y e2e de permisos — archivos: `backend/src/modules/permisos/matriz-base.ts`, `backend/src/modules/permisos/matriz-base.spec.ts`, `backend/src/modules/usuarios/usuarios.service.ts`, `backend/test/e2e/permisos.e2e-spec.ts`, `backend/test/e2e/transferir-arquitecta.e2e-spec.ts` — cubre: RF-6, RF-9, RF-11, Constitución II
+
 ## Matriz de trazabilidad
 | Requisito | Tareas | Tests |
 |-----------|--------|-------|
 | RF-1 | T026, T027, T032, T035, T036, T048 | T009, T048 |
 | RF-2 | T028, T033, T046, T052, T058 | T010, T046, T052, T058 |
 | RF-3 | T023, T024, T033, T036, T045, T052, T054, T055, T058 | T011, T012, T045, T052, T054, T055, T058 |
-| RF-4 | T025, T032, T033, T043 | T013, T043 |
+| RF-4 | T025, T032, T033, T043, T068 | T013, T043, T068 |
 | RF-5 | T026, T032, T033 | T014 |
-| RF-6 | T007, T027, T035, T047, T053, T059, T060, T061, T062, T067 | T015, T047, T053, T059, T060, T061, T062, T067 |
+| RF-6 | T007, T027, T035, T047, T053, T059, T060, T061, T062, T067, T068, T069 | T015, T047, T053, T059, T060, T061, T062, T067, T068, T069 |
 | RF-7 | T029, T034 | T016 |
 | RF-8 | T022, T030, T040 | T017, T040 |
-| RF-9 | T008, T022, T032, T035, T039 | T018, T039 |
+| RF-9 | T008, T022, T032, T035, T039, T069 | T018, T039, T069 |
 | RF-10 | T007, T021, T035, T041, T050, T056, T064 | T019, T041, T050, T056, T064 |
-| RF-11 | T031, T035, T051, T057, T059, T060, T061, T063, T064, T067 | T020, T051, T057, T059, T060, T061, T063, T064, T067 |
+| RF-11 | T031, T035, T051, T057, T059, T060, T061, T063, T064, T067, T069 | T020, T051, T057, T059, T060, T061, T063, T064, T067, T069 |
 
 ## Dependencias
 - T002–T006 dependen de T001. T007 depende de T002. T009–T020 dependen de T007.

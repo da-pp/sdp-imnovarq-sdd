@@ -37,7 +37,7 @@ Qué ve y qué hace cada perfil en este módulo (detalle global en `.sdd/base/pe
 ## 5. Requisitos funcionales
 
 **Reglas de negocio del módulo**
-1. Solo el Administrador del sistema da altas, bajas y bloqueos; la excepción es el cliente (se crea solo) y sus contactos adicionales (los agrega la Arquitecta).
+1. Solo el Administrador del sistema da altas, bajas y bloqueos, y pide el modo soporte; la excepción es el cliente (se crea solo) y sus contactos adicionales (los agrega la Arquitecta). Esta exclusividad no se delega desde la matriz de permisos.
 2. Hay una sola Arquitecta activa.
 3. Los filtros de visibilidad se aplican en la API (Constitución II).
 4. Sis nunca ve montos, chats, fotos, documentos ni datos de clientes; solo el total del presupuesto de obras iniciadas.
@@ -139,7 +139,7 @@ Como Administrador del sistema (y la Arquitecta, para cambios de permisos), quie
 Como Administrador del sistema, quiero ver los datos de un usuario, para resolver un problema, solo con su consentimiento.
 
 **Criterios de aceptación**
-- **CA-11.1** Pido acceso indicando el motivo; el usuario recibe la solicitud y la acepta o rechaza.
+- **CA-11.1** Pido acceso indicando el motivo; el usuario recibe la solicitud y la acepta o rechaza. Ningún otro perfil puede pedir acceso, aunque se edite la matriz de permisos.
 - **CA-11.2** Si acepta, tengo acceso de solo lectura a lo que ese usuario ve, durante 60 minutos; para seguir, debo pedir un nuevo consentimiento.
 - **CA-11.3** Todo lo que veo queda en la auditoría (quién, cuándo, qué pantallas y motivo).
 
@@ -194,3 +194,4 @@ Legajos de contratistas y credencial QR (spec 010). Plantillas de comprobantes y
 | 2026-12-07 | Tras la verificación: CA-1.5 y CA-6.5 nuevos; CA-2.1, 2.3, 3.1, 3.5 y 7.1 precisados; RNF de login medible (D-016 a D-021) |
 | 2026-12-07 | Segunda verificación: CA-6.5 precisa que la nueva Arquitecta conserva su 2FA si ya lo tenía (N3) |
 | 2026-12-07 | Tercera verificación: orden de CA-8.3 y CA-8.4 (sin cambio de contenido) |
+| 2026-12-07 | Octava verificación (decisión de Dani): la gestión de cuentas y el modo soporte son exclusivos de Sis y no se delegan en la matriz (regla 1, CA-11.1; N26) |

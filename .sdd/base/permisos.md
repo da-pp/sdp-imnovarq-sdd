@@ -10,7 +10,7 @@ Alcance: el Diseñador y el Contratista solo ven obras asignadas; el Cliente sol
 
 | Recurso | Arq | Dis | Cli | Adm | Cont | Sis | Notas |
 |---|:-:|:-:|:-:|:-:|:-:|:-:|---|
-| Cuentas de usuario | L | — | — | L | — | E | Sis da altas, bajas, bloqueos y reseteo de 2FA. El cliente crea su propia cuenta |
+| Cuentas de usuario | L | — | — | L | — | E | Sis da altas, bajas, bloqueos, reseteo de 2FA y pide el modo soporte. Editar es exclusivo de Sis: restricción no editable. El cliente crea su propia cuenta |
 | Contactos adicionales del cliente | E | — | L | L | — | — | Los agrega solo Arq |
 | Legajos (contratistas, diseñadores) | L | — | — | E | P | — | Cont edita teléfono, nombre de fantasía y CBU (CBU queda pendiente de Adm) |
 | Calificación interna de contratistas | E | — | — | — | — | — | |
