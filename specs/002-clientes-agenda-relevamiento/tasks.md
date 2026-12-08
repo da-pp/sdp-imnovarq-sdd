@@ -134,7 +134,7 @@
   Archivos: `web/tests/unit/`, `web/tests/clientes.spec.ts`, `web/tests/agenda.spec.ts`, `web/tests/relevamientos.spec.ts` — cubre: RF-1, RF-2, RF-4, RF-5
 
 ## Fase 5 — Pulido
-- [ ] T028 [P] Estados vacíos y pistas de primer uso en clientes, agenda y relevamientos — archivos: `web/app/` — cubre: —
+- [x] T028 [P] Estados vacíos y pistas de primer uso en clientes, agenda y relevamientos — archivos: `web/app/` — cubre: —
 - [x] T029 [P] OpenAPI:
   - Documentar los endpoints y los errores nuevos.
   - Exportar `openapi.json`.
