@@ -9,7 +9,7 @@
 - Montos como objeto `{ "monto": "125000.00", "moneda": "ARS" }` (string decimal).
 - Paginación por cursor: `?cursor=&limit=`. Filtros por query string.
 - Errores con formato RFC 9457 (`application/problem+json`) y códigos de negocio estables (por ejemplo, `TAREA_SIN_FOTOS`, `CONTRATISTA_ART_VENCIDA`, `CONFLICTO_TURNO`).
-- Idempotencia: `Idempotency-Key` en POST que crean recursos o registran pagos (preparado para el modo sin conexión).
+- Idempotencia de las altas: la app genera el `id` (UUID) del recurso y lo manda en el cuerpo del POST. Repetir con el mismo `id` y el mismo cuerpo devuelve el recurso existente (200); con otro cuerpo, `409 ID_EN_USO`. La clave primaria garantiza un solo registro aun con pedidos simultáneos (decidido en la spec 002, T033; habilita el modo sin conexión). Los POST que no crean un recurso propio, como el registro de pagos, podrán usar `Idempotency-Key` cuando su spec lo pida.
 - Las respuestas ya vienen filtradas por perfil; el front nunca oculta campos sensibles por su cuenta.
 
 ## Endpoints públicos (sin sesión)
