@@ -91,9 +91,9 @@ Entidad simple ligada a un cliente o a una obra, sin usuario. Ninguna ruta de au
 - **Exporta** sus citas como actividades del calendario semanal de la spec 006.
 
 ### `google-calendar`
-- **Conexión.** OAuth de la persona, con scopes `calendar.events` y `calendar.freebusy`. Los tokens se cifran con la misma clave derivada de `CIFRADO_CLAVE` que los secretos TOTP de la 001.
+- **Conexión.** OAuth de la persona, con scope `calendar.events`. Los tokens se cifran con la misma clave derivada de `CIFRADO_CLAVE` que los secretos TOTP de la 001.
 - **Publicación.** Al crear, mover o cancelar un evento se publica de forma asíncrona, a partir de los eventos de dominio de la cita. Así una caída de Google nunca hace fallar la operación de la agenda (CA-4.8).
-- **Ocupados.** Se consultan con free/busy por rango.
+- **Ocupados.** Se leen con `events.list` por rango, descartando los eventos que publica Innovarq y los marcados como libres (`transparent`): free/busy no permite distinguirlos y contaría las citas dos veces.
 - **Fallas.** Una falla marca la conexión como `CON_ERROR` y avisa para reconectar.
 - **Transferencia de la Arquitecta (CA-4.9).** `transferirArquitecta` (001) desconecta en su transacción la conexión de la saliente. Las citas futuras se publican en el calendario de la nueva cuando ella conecte el suyo.
 
@@ -189,3 +189,4 @@ Cada una lleva `detalle` con antes → después cuando aplica, nunca con el emai
 | 2026-12-07 | Revisión tras cerrar la 001 y la clarificación ronda 2: concurrencia desde el diseño (índices únicos, transiciones condicionadas), lista de acciones auditadas, puertos existentes (`AlmacenamientoPort`, `ClientesPort`), migración de `contactos_adicionales`, recordatorio que sigue a la cita, desconexión de Google al transferir la Arquitecta, Administración solo con la ficha, paquetes oficiales de Nest, convenciones de tests |
 | 2026-12-07 | Aprobado por Dani |
 | 2026-12-08 | Fase 2 (tests): contratos precisados por los tests (lista y `mios` de clientes, prellenado, estado de Google, subida tus en `/archivos/subidas`, cola de recordatorios, formato de decimales) |
+| 2026-12-08 | Ajustes tras la verificación (H13): ocupados con `events.list` y scope único `calendar.events`; rutas reales de T021 (`src/modules/archivos/` y `src/infraestructura/almacenamiento.ts`), T023–T025 (`web/app/(estudio)/…`) y T026 (`web/app/(auth)/registro/`); la subida tus (`/archivos/subidas`) sigue el protocolo tus 1.0 con metadatos `entidad`, `entidadId`, `nombre` y `tipo` (MIME, que se comprueba con los bytes reales al terminar), y queda fuera de OpenAPI porque no es REST; Fase 6 (T030–T039) |

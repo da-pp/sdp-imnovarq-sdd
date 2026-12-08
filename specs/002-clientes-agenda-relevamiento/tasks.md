@@ -142,6 +142,32 @@
 
   Archivos: `backend/src/modules/**`, `backend/openapi.json`, `web/lib/api/schema.d.ts` — cubre: —
 
+
+## Fase 6 — Ajustes tras la verificación (aprobada el 2026-12-08)
+Cada tarea empieza por su test (debe fallar) y después la implementación. Hallazgos en [verification.md](./verification.md).
+- [ ] T030 [P] Duplicados con fichas inactivas (H1): el aviso incluye las `INACTIVO` con su estado y la web ofrece «Reactivar» en lugar de crear otra; el índice único sigue siendo parcial; e2e y Vitest — archivos: `backend/src/modules/clientes/clientes.service.ts`, `backend/test/e2e/clientes.e2e-spec.ts`, `web/app/(estudio)/clientes/formulario-cliente.tsx`, `web/lib/clientes.ts` — cubre: RF-1 (CA-1.2)
+- [ ] T031 Datos fiscales en el formulario web (H2): tipo y número de documento (DNI o CUIT) y condición IVA, con la validación fiscal de la 001 (`web/lib/fiscales.ts`); Playwright — archivos: `web/app/(estudio)/clientes/formulario-cliente.tsx`, `web/tests/clientes.spec.ts` — cubre: RF-1 (CA-1.3)
+- [ ] T032 [P] Reconexión con Google (H3): `prompt: 'consent'` en el pedido de código; al desconectar se revoca el token en Google (si falla, se desconecta igual y se loguea sin datos personales); unit del adaptador con `googleapis` simulado — archivos: `web/app/perfil/_componentes/google-calendar.tsx`, `backend/src/modules/google-calendar/`, `backend/src/infraestructura/calendario-google.ts` — cubre: RF-4 (CA-4.6, CA-4.8)
+- [ ] T033 Altas idempotentes con id del cliente (H7, Constitución VI): `id` UUID opcional en `POST /clientes`, `/citas`, `/relevamientos` y `/relevamientos/{id}/ambientes`; repetir con el mismo id y el mismo cuerpo devuelve el recurso existente (200) y con otro cuerpo, 409 `ID_EN_USO`; `actualizadoEn` en las respuestas de cliente, cita y ambiente; la web genera el id; OpenAPI y tipos regenerados; e2e — archivos: `backend/src/modules/clientes/`, `backend/src/modules/agenda/`, `backend/src/modules/relevamientos/`, `backend/openapi.json`, `web/lib/api/schema.d.ts` — cubre: RF-1, RF-4, RF-5
+- [ ] T034 [P] Edición sin dejar la ficha sin contacto (H4): `PATCH /clientes/{id}` valida email o teléfono sobre los valores resultantes (400 `CONTACTO_REQUERIDO`); e2e — archivos: `backend/src/modules/clientes/`, `backend/test/e2e/clientes.e2e-spec.ts` — cubre: RF-1 (CA-1.1)
+- [ ] T035 [P] Reprogramación como el alta (H6): `POST /citas/{id}/reprogramar` devuelve `superposiciones` y acepta `enviarConfirmacion`; la web muestra el aviso y la opción; e2e — archivos: `backend/src/modules/agenda/`, `web/app/(estudio)/agenda/cita.tsx` — cubre: RF-4 (CA-4.2)
+- [ ] T036 [P] Áreas táctiles de 44 px (H8, Constitución X): `min-h-11` en `Boton` (todas las variantes) y en los botones de la cola de subidas; Playwright que mide `boundingBox` en el proyecto `movil` — archivos: `web/components/ui/boton.tsx`, `web/app/(estudio)/relevamientos/[id]/subidas.tsx`, `web/tests/accesibilidad.spec.ts` — cubre: Constitución X
+- [ ] T037 [P] Prellenado protegido (H12): límite de intentos de la 001 en `GET /auth/registro-cliente/prellenado`; respuesta vacía si la ficha ya tiene cuenta; e2e y Playwright de la confirmación de datos con el doble del presupuesto — archivos: `backend/src/modules/usuarios/cuenta-cliente.controller.ts`, `backend/test/e2e/clientes.e2e-spec.ts`, `web/tests/registro-cliente.spec.ts` — cubre: RF-1 (CA-1.4)
+- [ ] T038 Reglas que fuerza el backend (H15, H16):
+  - Citas, relevamientos y contactos externos de un cliente `Inactivo` → 409 `CLIENTE_INACTIVO`.
+  - `fichaParaVincular` ignora las fichas `Inactivo` (nunca 500); se crea una ficha nueva como en CA-1.1.
+  - La web no ofrece agregar contactos adicionales si el cliente no está `Activo`.
+  - La migración copia el teléfono solo si no lo comparte otro cliente.
+
+  Archivos: `backend/src/modules/clientes/`, `backend/src/modules/agenda/`, `backend/src/modules/relevamientos/`, `backend/prisma/migrations/`, `web/app/(estudio)/clientes/[id]/contactos.tsx` — cubre: RF-1, RF-3, RF-4, RF-5, RF-6, Constitución IV
+- [ ] T039 [P] Cobertura y carpeta de miniaturas (H9, H10, H11):
+  - Las miniaturas se guardan en la carpeta de la entidad también en Drive; unit del adaptador de Drive con un doble de `googleapis`.
+  - e2e: transferir el rol, conectar a la nueva Arquitecta y ver publicadas sus citas futuras.
+  - Unit del filtro de ocupados del adaptador real (eventos propios y `transparent`).
+  - Tests de los puertos `RelevamientoParaFicha` y `AmbientesParaPresupuesto` (decimales como texto, `archivoIds`, orden).
+
+  Archivos: `backend/src/modules/archivos/`, `backend/src/infraestructura/`, `backend/src/modules/google-calendar/`, `backend/src/modules/relevamientos/`, `backend/test/e2e/` — cubre: RF-4 (CA-4.7, CA-4.9), RF-5 (CA-5.6, CA-5.7)
+
 ## Matriz de trazabilidad
 | Requisito | Tareas | Tests |
 |-----------|--------|-------|
@@ -161,3 +187,4 @@
   - T020 depende de T019.
   - T022 depende de T021.
 - **Fase 4:** depende de los endpoints de la Fase 3 y de T029, que regenera los tipos de la web.
+- **Fase 6:** T030, T031, T034 y T038 tocan `clientes`: van en ese orden. T033 va al final porque cambia las altas de clientes, citas y relevamientos que tocan T030, T035 y T038. T032, T036, T037 y T039 son independientes.

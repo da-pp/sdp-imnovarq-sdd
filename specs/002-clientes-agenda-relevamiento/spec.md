@@ -45,7 +45,7 @@ Como Arquitecta, quiero cargar un cliente con sus datos de contacto, para agenda
 - **CA-1.1** Dado que estoy en Clientes, cuando cargo nombre, apellido y al menos un medio de contacto (teléfono o email) y guardo, entonces el cliente queda en estado `Potencial`.
 - **CA-1.2** Si el email o el teléfono ya existen en otro cliente, el sistema me avisa y me ofrece abrir esa ficha en lugar de duplicar.
 - **CA-1.3** Puedo cargar opcionalmente: tipo (persona o empresa), razón social, DNI o CUIT, condición frente al IVA, cómo conoció al estudio, canal preferido y horario de contacto.
-- **CA-1.4** Cuando el cliente crea su cuenta al aceptar un presupuesto (001/RF-2), la cuenta se vincula a esta ficha y el cliente pasa a `Activo`; los datos que él cargue completan los vacíos sin pisar los que ya cargó la arquitecta sin avisarle; al crear la cuenta se le muestran prellenados para que los confirme o corrija.
+- **CA-1.4** Cuando el cliente crea su cuenta al aceptar un presupuesto (001/RF-2), la cuenta se vincula a esta ficha y el cliente pasa a `Activo`; los datos que él cargue completan los vacíos y nunca pisan los que ya cargó la arquitecta (los valores distintos quedan registrados en la auditoría del vínculo, sin notificación); al crear la cuenta se le muestran prellenados para que los confirme o corrija.
 - **CA-1.5** Puedo marcar un cliente como `Inactivo` (con motivo opcional) y reactivarlo cuando quiera: vuelve a `Activo` si tiene cuenta y a `Potencial` si no. Un cliente inactivo no aparece en la búsqueda salvo que filtre por ese estado.
 - **CA-1.6** Las cuentas de cliente creadas antes de esta spec (001/RF-2) tienen su ficha en estado `Activo`, con los datos que ya cargaron.
 
@@ -111,7 +111,7 @@ Como Arquitecta, quiero guardar contactos sin usuario vinculados a una obra o cl
 - Ver los criterios de aceptación de error de cada RF y las transiciones no permitidas en `.sdd/base/estados.md` (se rechazan).
 
 ## 8. Fuera de alcance
-Cuenta del cliente (la crea él al aceptar, spec 001). Presupuesto (spec 003). Visita de compras (spec 013). Landing o formulario público (fuera del MVP).
+Cuenta del cliente (la crea él al aceptar, spec 001). Presupuesto (spec 003). Pantalla del cliente para ver su ficha y sus contactos (portal del cliente; la API `GET /clientes/mios` ya existe). Anticipación configurable del recordatorio de cita (hoy 24 h fijas; spec 020). Visita de compras (spec 013). Landing o formulario público (fuera del MVP).
 
 ## 9. Dependencias y supuestos
 - **Depende de:** 001
@@ -150,3 +150,4 @@ Cuenta del cliente (la crea él al aceptar, spec 001). Presupuesto (spec 003). V
 | 2026-12-07 | Aprobada por Dani |
 | 2026-12-07 | Clarificación ronda 2 (tras cerrar la 001): estados de cliente y cita, reprogramación, alcance de Google Calendar y transferencia de la Arquitecta, visibilidad de Administración, recordatorio, fichas de cuentas previas, contactos sobre 001/RF-8 (CA-1.5, 1.6, 4.9 nuevos; CA-4.3, 4.4, 4.6 precisados) |
 | 2026-12-07 | Aprobada por Dani tras la ronda 2 |
+| 2026-12-08 | Ajustes tras la verificación: CA-1.4 precisado (los conflictos del prellenado quedan en la auditoría, sin notificación — H5); fuera de alcance la pantalla del cliente (H14) y el recordatorio configurable (spec 020) |
