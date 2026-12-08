@@ -85,7 +85,7 @@
   Archivos: `backend/test/visibilidad/clientes.spec.ts` (matriz), `backend/test/e2e/clientes-visibilidad.e2e-spec.ts` (recorte por módulo) — cubre: RF-1, RF-2, RF-4, RF-5
 
 ## Fase 3 — Implementación núcleo
-- [ ] T015 Módulo `clientes`:
+- [x] T015 Módulo `clientes`:
   - CRUD con normalización de teléfono.
   - Duplicados: aviso, y 409 por índice.
   - Estados con transiciones condicionadas.
@@ -93,10 +93,10 @@
   - Auditoría.
 
   Archivos: `backend/src/modules/clientes/`, `backend/src/common/puertos.ts`, `backend/src/infraestructura/implementaciones.ts` — cubre: RF-1
-- [ ] T016 Línea de tiempo y búsqueda; presupuestos y obras por puertos nulos hasta las specs 003 y 005 — archivos: `backend/src/modules/clientes/linea-de-tiempo/` — cubre: RF-2
-- [ ] T017 Contactos adicionales sobre la tabla y el alcance de la 001: alta con invitación, cambio de permiso, revocación con `revocarTodas(id, tx)` y auditoría — archivos: `backend/src/modules/clientes/contactos-adicionales/` — cubre: RF-3
-- [ ] T018 Contactos externos — archivos: `backend/src/modules/clientes/contactos-externos/` — cubre: RF-6
-- [ ] T019 Módulo `agenda`:
+- [x] T016 Línea de tiempo y búsqueda; presupuestos y obras por puertos nulos hasta las specs 003 y 005 — archivos: `backend/src/modules/clientes/linea-de-tiempo/` — cubre: RF-2
+- [x] T017 Contactos adicionales sobre la tabla y el alcance de la 001: alta con invitación, cambio de permiso, revocación con `revocarTodas(id, tx)` y auditoría — archivos: `backend/src/modules/clientes/contactos-adicionales/` — cubre: RF-3
+- [x] T018 Contactos externos — archivos: `backend/src/modules/clientes/contactos-externos/` — cubre: RF-6
+- [x] T019 Módulo `agenda`:
   - Citas con máquina de estados condicionada.
   - Reprogramación transaccional.
   - Superposición.
@@ -105,21 +105,21 @@
   - Auditoría.
 
   Archivos: `backend/src/modules/agenda/` — cubre: RF-4
-- [ ] T020 Módulo `google-calendar`:
+- [x] T020 Módulo `google-calendar`:
   - OAuth con tokens cifrados con `CIFRADO_CLAVE`.
   - Publicación asíncrona por eventos de dominio y free/busy.
   - Manejo de fallos.
   - Desconexión dentro de la transacción de `transferirArquitecta`.
 
   Archivos: `backend/src/modules/google-calendar/`, `backend/src/modules/usuarios/usuarios.service.ts` — cubre: RF-4
-- [ ] T021 Extender `almacenamiento`:
+- [x] T021 Extender `almacenamiento`:
   - `AlmacenamientoPort` suma `descargar`, `borrar` y `mover`; `guardar` sigue igual para la foto de perfil de la 001.
   - Adaptador de Google Drive.
   - Subida reanudable y worker de miniaturas.
   - Descarga validada por la API.
 
   Archivos: `backend/src/common/puertos.ts`, `backend/src/infraestructura/`, `backend/src/modules/almacenamiento/` — cubre: RF-5
-- [ ] T022 Módulo `relevamientos` con los puertos `RelevamientoParaFicha` y `AmbientesParaPresupuesto` — archivos: `backend/src/modules/relevamientos/` — cubre: RF-5
+- [x] T022 Módulo `relevamientos` con los puertos `RelevamientoParaFicha` y `AmbientesParaPresupuesto` — archivos: `backend/src/modules/relevamientos/` — cubre: RF-5
 
 ## Fase 4 — Integración (web)
 - [ ] T023 [P] Lista y ficha de clientes: línea de tiempo, inactivar y reactivar, contactos adicionales y externos, aviso de duplicados — archivos: `web/app/clientes/` — cubre: RF-1, RF-2, RF-3, RF-6
