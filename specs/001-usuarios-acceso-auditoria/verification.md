@@ -1,7 +1,7 @@
 # Verificación 001: Usuarios, acceso y auditoría
 
-- **Fecha:** 2026-12-07 (novena verificación, después de la Fase 13)
-- **Resultado global:** ✅ Cumple. La feature se puede cerrar.
+- **Fecha:** 2026-12-07 (novena verificación, después de la Fase 13; verificación de cierre acotada a T070 al final)
+- **Resultado global:** ✅ Cumple. **La feature queda cerrada.** T070 cerró N28 y N30 (ver "Verificación de cierre").
   - T068 (N27) y T069 (N26) están correctas, y todas las suites pasan.
   - Queda un hallazgo real de severidad baja: **N28**. Si la receptora inicia sesión o refresca su sesión en el mismo instante en que se transfiere el rol, puede quedarle una sesión viva como ARQUITECTA sin 2FA.
   - Hay además dos hallazgos marginales (N29, N30) que se pueden anotar como deuda.
@@ -115,6 +115,29 @@ En las tablas, "e2e" es `backend/test/e2e/` y "vis" es `backend/test/visibilidad
   - la receptora solo puede ser DISENADOR o ADMINISTRACION.
 
 Las tareas T001 a T069 están marcadas. La Fase 13 no tiene código fuera de su alcance.
+
+## Verificación de cierre (T070, backend `f708e76`)
+
+Alcance: solo el cambio de T070, a pedido de Dani. La web no cambió desde `ceb3c84`.
+
+- **N28 cerrado.** `tokens.service.ts:84-104`: la sesión se crea en una transacción que relee `perfil` y `estado` con `FOR SHARE` y responde 401 si cambiaron.
+  - Todos los llamadores pasan por `refrescar` (`tokens.service.ts:159`) o `AuthService.sesion` (`auth.service.ts:251`): login, Google (cuenta existente y alta), 2FA y alta de cliente. Ninguno pasa un usuario desactualizado, así que no hay falsos 401.
+  - No hay deadlocks nuevos: es una sola fila bloqueada, sin anidamiento.
+  - Tests: e2e `transferir-arquitecta:405-453` (login y refresh).
+  - Sonda 10, 30 rondas: login 0 sesiones vivas (antes 9/30); refresh 0 (antes 15/30); N, 0 deadlocks.
+- **N30 cerrado.** `recuperacion.service.ts:87-105`: el cambio de contraseña, la revocación y la auditoría van en una sola transacción. Test: e2e `recuperar:121-137`.
+- **Comandos (backend):**
+  - `prettier`, `lint`, `typecheck` y `build`: OK.
+  - Tests: 138/138 unitarios y 291/291 e2e.
+  - `openapi:exportar`: 29 rutas, sin diferencias.
+  - `bench:login`: p95 380 ms.
+  - git limpio.
+- **Deuda marginal anotada (sin impacto real):**
+  - N29: `SISTEMA · cuentas-usuario · APROBAR` editable.
+  - El link de recuperación se consume fuera de la transacción: si falla, hay que pedir otro.
+  - Una cuenta bloqueada durante su propio login recibe `NO_AUTENTICADO` en lugar de `CUENTA_INHABILITADA`.
+  - Un refresh que pierde la carrera obliga a volver a entrar, sin un aviso específico.
+  - `LOGIN` se audita fuera de la transacción de `emitir` (previo a T070).
 
 ## Ejecución de tests
 ```
