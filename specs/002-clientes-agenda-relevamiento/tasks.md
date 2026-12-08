@@ -135,7 +135,7 @@
 
 ## Fase 5 — Pulido
 - [ ] T028 [P] Estados vacíos y pistas de primer uso en clientes, agenda y relevamientos — archivos: `web/app/` — cubre: —
-- [ ] T029 [P] OpenAPI:
+- [x] T029 [P] OpenAPI:
   - Documentar los endpoints y los errores nuevos.
   - Exportar `openapi.json`.
   - Regenerar los tipos de la web.
