@@ -133,24 +133,27 @@ Cada una lleva `detalle` con antes → después cuando aplica, nunca con el emai
 
 ## 6. Contratos / interfaces
 - **Clientes:**
-  - `GET/POST /clientes`
+  - `GET/POST /clientes` (lista paginada con cursor; `q` busca por nombre, email, teléfono o dirección de relevamiento; sin `estado` excluye los inactivos)
+  - `GET /clientes/mios`: las fichas que ve el cliente (la suya) o el contacto (las de sus clientes)
   - `GET/PATCH /clientes/{id}`
   - `POST /clientes/{id}/inactivar` y `POST /clientes/{id}/reactivar`
   - `GET /clientes/{id}/linea-de-tiempo`
   - `GET /clientes/duplicados?email&telefono`
+  - `GET /auth/registro-cliente/prellenado?token`: datos de la ficha del presupuesto para que el cliente los confirme (CA-1.4). `PresupuestoAceptadoPort.resolver` devuelve además el `clienteId` de la ficha
 - **Contactos adicionales:** `POST /clientes/{id}/contactos-adicionales` y `PATCH|DELETE /contactos-adicionales/{id}`.
 - **Contactos externos:** `GET/POST /contactos-externos`.
 - **Agenda:**
   - `GET /agenda?desde&hasta`: citas más ocupados de Google.
   - `POST /citas`
   - `POST /citas/{id}/realizar`, `POST /citas/{id}/cancelar` y `POST /citas/{id}/reprogramar`; la última devuelve la cita nueva.
-- **Integración con Google Calendar:** `POST /integraciones/google-calendar/conectar` y `DELETE /integraciones/google-calendar`.
+- **Integración con Google Calendar:** `GET /integraciones/google-calendar` (estado para Mi perfil), `POST /integraciones/google-calendar/conectar` y `DELETE /integraciones/google-calendar`. El puerto `CalendarioGooglePort` (conectar, crear, mover y cancelar eventos, ocupados) se reemplaza por un doble en los tests.
 - **Relevamientos y archivos:**
   - `POST /relevamientos` y `PATCH /relevamientos/{id}`
   - `POST /relevamientos/{id}/ambientes`
-  - subida reanudable en `/archivos`
+  - subida reanudable tus en `/archivos/subidas` (metadatos: entidad `ambiente` o `relevamiento`, entidadId, nombre, tipo; imágenes y PDF, hasta 25 MB)
   - `GET /archivos/{id}` (descarga validada).
-- **Eventos de dominio:** `CitaAgendada`, `CitaReprogramada` y `CitaCancelada`. Los consumen google-calendar y los recordatorios.
+- **Eventos de dominio:** `CitaAgendada`, `CitaReprogramada`, `CitaCancelada` y `CitaRealizada`, por outbox (D-022). Los consumen google-calendar y los recordatorios (cola `recordatorios`, trabajo `recordatorio-{citaId}`).
+- **Respuestas:** `POST /citas` devuelve la cita con `superposiciones` (`CITA` u `OCUPADO`) y `confirmacionEnviada`. Los decimales (superficies, medidas) viajan como texto con dos decimales.
 - **Errores nuevos (RFC 9457):** `CLIENTE_DUPLICADO` (409) y `CLIENTE_NO_ACTIVO` (409, para contactos adicionales).
 
 ## 7. Mapeo requisitos → diseño
@@ -185,3 +188,4 @@ Cada una lleva `detalle` con antes → después cuando aplica, nunca con el emai
 | 2026-12-07 | Creación |
 | 2026-12-07 | Revisión tras cerrar la 001 y la clarificación ronda 2: concurrencia desde el diseño (índices únicos, transiciones condicionadas), lista de acciones auditadas, puertos existentes (`AlmacenamientoPort`, `ClientesPort`), migración de `contactos_adicionales`, recordatorio que sigue a la cita, desconexión de Google al transferir la Arquitecta, Administración solo con la ficha, paquetes oficiales de Nest, convenciones de tests |
 | 2026-12-07 | Aprobado por Dani |
+| 2026-12-08 | Fase 2 (tests): contratos precisados por los tests (lista y `mios` de clientes, prellenado, estado de Google, subida tus en `/archivos/subidas`, cola de recordatorios, formato de decimales) |

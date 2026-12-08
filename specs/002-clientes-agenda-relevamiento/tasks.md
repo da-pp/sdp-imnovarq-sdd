@@ -32,7 +32,7 @@
   Archivos: `backend/src/modules/permisos/matriz-base.ts`, `backend/src/modules/permisos/matriz-base.spec.ts` — cubre: RF-1, RF-2
 
 ## Fase 2 — Tests (primero deben fallar)
-- [ ] T005 [P] e2e de clientes:
+- [x] T005 [P] e2e de clientes:
   - Alta de cliente potencial.
   - Aviso de duplicados, y dos altas simultáneas con el mismo email: una 201 y otra 409 `CLIENTE_DUPLICADO`.
   - Inactivar y reactivar: el estado sale de la cuenta; transiciones simultáneas.
@@ -40,49 +40,49 @@
   - Cada transición auditada.
 
   Archivos: `backend/test/e2e/clientes.e2e-spec.ts` — cubre: RF-1
-- [ ] T006 [P] e2e de la migración: una base con un cliente y un contacto adicional creados como en la 001 termina con su ficha `ACTIVO` y el contacto apuntando a ella; correr la migración dos veces no cambia nada — archivos: `backend/test/e2e/clientes-migracion.e2e-spec.ts` — cubre: RF-1, RF-3
-- [ ] T007 [P] e2e de la ficha: línea de tiempo, búsqueda y filtros por estado (los inactivos solo aparecen al filtrarlos) — archivos: `backend/test/e2e/clientes-ficha.e2e-spec.ts` — cubre: RF-2
-- [ ] T008 [P] e2e de contactos adicionales:
+- [x] T006 [P] e2e de la migración: una base con un cliente y un contacto adicional creados como en la 001 termina con su ficha `ACTIVO` y el contacto apuntando a ella; correr la migración dos veces no cambia nada — archivos: `backend/test/e2e/clientes-migracion.e2e-spec.ts` — cubre: RF-1, RF-3
+- [x] T007 [P] e2e de la ficha: línea de tiempo, búsqueda y filtros por estado (los inactivos solo aparecen al filtrarlos) — archivos: `backend/test/e2e/clientes-ficha.e2e-spec.ts` — cubre: RF-2
+- [x] T008 [P] e2e de contactos adicionales:
   - Invitación, cambio de permiso y revocación que cierra las sesiones en la misma transacción.
   - Cliente no activo rechazado con 409 `CLIENTE_NO_ACTIVO`.
   - Todo auditado.
-  - CA-8.2 de la 001 probado sobre una ruta real de la ficha (N5).
+  - 001/RF-8 probado sobre una ruta real de la ficha (N5): CA-8.1, el contacto ve la ficha de su cliente como el cliente. CA-8.2 (aprobar y subir comprobantes) no tiene ruta en la 002; se prueba con las de las specs 003 y 004.
 
   Archivos: `backend/test/e2e/contactos-adicionales.e2e-spec.ts` — cubre: RF-3
-- [ ] T009 [P] e2e de citas:
+- [x] T009 [P] e2e de citas:
   - Estados.
   - Reprogramación: la original queda `REPROGRAMADA` y se crea una nueva enlazada.
   - Transiciones simultáneas: un 200 y un 409, una sola auditoría.
   - Aviso de superposición y email de confirmación.
 
   Archivos: `backend/test/e2e/citas.e2e-spec.ts` — cubre: RF-4
-- [ ] T010 [P] Test del recordatorio a 24 h con el reloj falso:
+- [x] T010 [P] Test del recordatorio a 24 h con el reloj falso:
   - Se envía para una cita `AGENDADA`.
   - Al reprogramar, sale 24 h antes de la nueva.
   - No sale si la cita se canceló o se realizó.
 
   Archivos: `backend/src/modules/agenda/recordatorio.spec.ts`, `backend/test/e2e/citas.e2e-spec.ts` — cubre: RF-4
-- [ ] T011 [P] e2e de Google Calendar con un doble:
+- [x] T011 [P] e2e de Google Calendar con un doble:
   - Publicar, mover y cancelar eventos.
   - Ocupados en la agenda, que cuentan para la superposición.
   - Una caída de Google no hace fallar la agenda y marca `CON_ERROR`.
   - Al transferir el rol de Arquitecta se desconecta la saliente.
 
   Archivos: `backend/test/e2e/google-calendar.e2e-spec.ts` — cubre: RF-4
-- [ ] T012 [P] e2e de relevamientos:
+- [x] T012 [P] e2e de relevamientos:
   - Ambientes, medidas, fotos y adjuntos.
   - Subida interrumpida y retomada.
   - La descarga valida el permiso.
 
   Archivos: `backend/test/e2e/relevamientos.e2e-spec.ts` — cubre: RF-5
-- [ ] T013 [P] e2e de contactos externos, y que nunca obtengan acceso — archivos: `backend/test/e2e/contactos-externos.e2e-spec.ts` — cubre: RF-6
-- [ ] T014 [P] Tests de visibilidad:
+- [x] T013 [P] e2e de contactos externos, y que nunca obtengan acceso — archivos: `backend/test/e2e/contactos-externos.e2e-spec.ts` — cubre: RF-6
+- [x] T014 [P] Tests de visibilidad:
   - Solo la Arquitecta escribe.
   - Administración lee la ficha (contacto y fiscales) pero no las citas ni los relevamientos.
   - El cliente ve lo suyo.
   - Sis no ve datos de clientes.
 
-  Archivos: `backend/test/visibilidad/clientes.spec.ts` — cubre: RF-1, RF-2, RF-4, RF-5
+  Archivos: `backend/test/visibilidad/clientes.spec.ts` (matriz), `backend/test/e2e/clientes-visibilidad.e2e-spec.ts` (recorte por módulo) — cubre: RF-1, RF-2, RF-4, RF-5
 
 ## Fase 3 — Implementación núcleo
 - [ ] T015 Módulo `clientes`:
