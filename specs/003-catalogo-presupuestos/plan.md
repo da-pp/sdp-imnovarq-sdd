@@ -1,6 +1,6 @@
 # Plan técnico 003: Catálogo y presupuestos
 
-- **Estado:** En revisión
+- **Estado:** Aprobado
 - **Spec:** [spec.md](./spec.md)
 - **Fecha:** 2026-12-07 (revisado el 2026-12-08 tras cerrar la 002)
 
@@ -166,3 +166,4 @@ Dentro de la transacción y sin datos personales en el detalle: `PRESUPUESTO_CRE
 | 2026-12-07 | Creación |
 | 2026-12-07 | Aprobado por Dani |
 | 2026-12-08 | Revisión tras cerrar la 002 (D-023, D-024, T039 nueva): integración con los puertos de la 001 y la 002 (§4.1), aceptación según la ficha tenga cuenta (§4.2) y fichas inactivas (§4.3) decididas con Dani, visibilidad por perfil (§4.4), concurrencia (§4.5), auditoría (§4.6), link público con límite de intentos (§4.7), numeración con contador anual, outbox, altas idempotentes, migraciones nuevas, elección de librerías en T003 |
+| 2026-12-08 | Revisión aprobada por Dani |
