@@ -20,7 +20,7 @@
   - Migración de datos idempotente: fichas `ACTIVO` para los usuarios CLIENTE existentes y remapeo de `contactos_adicionales.cliente_id` con su clave foránea.
 
   Archivos: `backend/prisma/schema.prisma`, `backend/prisma/migrations/` — cubre: RF-1, RF-3, RF-4, RF-5, RF-6
-- [ ] T003 [P] Elegir las librerías:
+- [x] T003 [P] Elegir las librerías:
   - Comparar los paquetes oficiales de Nest con las librerías externas para la subida reanudable, los jobs diferidos y la publicación confiable a Google (plan §2).
   - Registrar la elección en `decisiones.md`.
 
