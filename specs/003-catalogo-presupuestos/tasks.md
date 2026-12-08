@@ -5,7 +5,8 @@
 
 ## Fase 1 — Preparación
 - [ ] T001 Modelo Prisma de catálogo, plantillas, cláusulas, presupuestos, ambientes, ítems, partidas, cuotas del plan, aperturas, aceptaciones y solicitudes de cambios; secuencia anual de numeración — archivos: `backend/prisma/schema.prisma` — cubre: RF-1, RF-5, RF-7, RF-10
-- [ ] T002 [P] (tras elegir librerías, ver plan §2) Worker de PDF con Chromium headless y plantilla HTML *Oscura* — archivos: `backend/src/workers/pdf/`, `backend/templates/presupuesto-oscura.hbs` — cubre: RF-12
+- [ ] T039 Elegir y registrar en `decisiones.md` las librerías del PDF (Chromium headless, plantillas HTML, snapshot visual), revisando antes los paquetes oficiales de Nest; cómo corre Chromium en el CI — archivos: `backend/package.json`, `backend/.github/workflows/` — cubre: RF-12
+- [ ] T002 [P] Worker de PDF con Chromium headless y plantilla HTML *Oscura* — archivos: `backend/src/workers/pdf/`, `backend/templates/presupuesto-oscura.hbs` — cubre: RF-12
 - [ ] T003 [P] Seed de rubros con etapa por defecto y de las 9 cláusulas iniciales — archivos: `backend/prisma/seed.ts` — cubre: RF-1, RF-4
 
 ## Fase 2 — Tests (primero deben fallar)
@@ -65,7 +66,7 @@
 | RF-9 | T018, T023, T033, T037 | T004, T011 |
 | RF-10 | T001, T018, T024, T033, T036 | T005, T012, T014 |
 | RF-11 | T025, T034 | T009, T015 |
-| RF-12 | T002, T026, T036 | T013, T017 |
+| RF-12 | T039, T002, T026, T036 | T013, T017 |
 | RF-13 | T027, T029, T034 | T013 |
 | RF-14 | T023, T027, T035 | T011, T017 |
 | RF-15 | T027, T028, T035, T036 | T014 |
@@ -75,6 +76,6 @@
 | RF-19 | T030 | T016 |
 
 ## Dependencias
-- Requiere 001 y 002. T002 y T003 dependen de T001.
+- Requiere 001 y 002. T002 y T003 dependen de T001; T002 depende de T039 (va antes, con otro número para no renumerar).
 - T018 antes que T022–T024. T023 antes que T026–T027. T028 depende de 001/T028.
 - Fase 4 depende de los endpoints de Fase 3.

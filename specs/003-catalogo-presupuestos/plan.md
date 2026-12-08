@@ -13,7 +13,7 @@ La 003 **reemplaza los puertos nulos** que dejaron la 001 y la 002 (§4.1): con 
 - Lenguaje / versión: TypeScript; NestJS 12 (ESM) + Prisma, como la 001 y la 002.
 - Dependencias principales:
   - Decimal exacto: `Prisma.Decimal` (decimal.js), igual que la 002; los montos viajan como texto con dos decimales.
-  - PDF: Chromium headless en un worker de BullMQ con concurrencia limitada; plantillas HTML. La librería concreta (Puppeteer o Playwright; Handlebars u otra) y la del snapshot visual se eligen en T003 y se registran en `decisiones.md`, revisando antes los paquetes oficiales de Nest (AGENTS.md del backend).
+  - PDF: Chromium headless en un worker de BullMQ con concurrencia limitada; plantillas HTML. La librería concreta (Puppeteer o Playwright; Handlebars u otra) y la del snapshot visual se eligen en T039 y se registran en `decisiones.md`, revisando antes los paquetes oficiales de Nest (AGENTS.md del backend).
   - Colas y eventos: BullMQ (PDF, vencimientos, recordatorios) y `@nestjs/outbox` para los eventos de dominio (D-022).
   - Email: Resend, por el `NotificadorPort` existente.
 - Almacenamiento: PostgreSQL; PDF de presupuestos y constancias en `AlmacenamientoPort` (Drive en el MVP, carpeta del cliente como en la 002).
@@ -154,7 +154,7 @@ Dentro de la transacción y sin datos personales en el detalle: `PRESUPUESTO_CRE
 - Errores de redondeo en el reparto de cuotas → decimal exacto, ajuste en la última cuota y tests tabulados.
 - Fuga de costo por un endpoint nuevo que reutiliza la vista de Arquitecta → solo serializadores, tests de visibilidad y una regla de lint (oxlint o test de arquitectura, D-015) que prohíbe devolver entidades crudas desde los controladores de presupuestos.
 - Token del link filtrado → token de 128 bits guardado hasheado; límite de intentos; con la ficha con cuenta, aceptar exige sesión (§4.2); acciones auditadas.
-- Chromium pesado en el VPS y en el CI → worker separado con concurrencia limitada; en el CI, el navegador que ya instala Playwright (T003).
+- Chromium pesado en el VPS y en el CI → worker separado con concurrencia limitada; en el CI, el navegador que ya instala Playwright (T039).
 - Activar el registro desde el link (antes nulo) puede destapar casos de la 001/002 → e2e del recorrido completo aceptar → registrarse → ficha vinculada, incluida la vinculación pendiente de T045.
 
 ## 10. Excepciones a la constitución
@@ -165,4 +165,4 @@ Dentro de la transacción y sin datos personales en el detalle: `PRESUPUESTO_CRE
 |-------|--------|
 | 2026-12-07 | Creación |
 | 2026-12-07 | Aprobado por Dani |
-| 2026-12-08 | Revisión tras cerrar la 002: integración con los puertos de la 001 y la 002 (§4.1), aceptación según la ficha tenga cuenta (§4.2) y fichas inactivas (§4.3) decididas con Dani, visibilidad por perfil (§4.4), concurrencia (§4.5), auditoría (§4.6), link público con límite de intentos (§4.7), numeración con contador anual, outbox, altas idempotentes, migraciones nuevas, elección de librerías en T003 |
+| 2026-12-08 | Revisión tras cerrar la 002 (D-023, D-024, T039 nueva): integración con los puertos de la 001 y la 002 (§4.1), aceptación según la ficha tenga cuenta (§4.2) y fichas inactivas (§4.3) decididas con Dani, visibilidad por perfil (§4.4), concurrencia (§4.5), auditoría (§4.6), link público con límite de intentos (§4.7), numeración con contador anual, outbox, altas idempotentes, migraciones nuevas, elección de librerías en T003 |

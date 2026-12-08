@@ -105,10 +105,13 @@ stateDiagram-v2
   Activo --> Inactivo: Arquitecta (motivo opcional)
   Inactivo --> Potencial: Arquitecta reactiva (sin cuenta)
   Inactivo --> Activo: Arquitecta reactiva (con cuenta)
+  Inactivo --> Potencial: se acepta un presupuesto enviado (sin cuenta, spec 003)
+  Inactivo --> Activo: se acepta un presupuesto enviado (con cuenta, spec 003)
 ```
 **Guardas:**
 - Un cliente con presupuestos u obras no se borra; se inactiva (regla 3).
 - Al reactivar, el estado sale de si tiene cuenta vinculada, no lo elige la Arquitecta.
+- Aceptar un presupuesto enviado antes de la inactivación reactiva la ficha en la misma transacción (D-023).
 - Cada transición queda en la auditoría con antes → después.
 
 ## Cita (spec 002, RF-4)
