@@ -1,6 +1,6 @@
 # Plan técnico 002: Clientes, agenda y relevamiento
 
-- **Estado:** En revisión
+- **Estado:** Aprobado
 - **Spec:** [spec.md](./spec.md)
 - **Fecha:** 2026-12-07 (revisado tras cerrar la 001 y la clarificación ronda 2)
 
@@ -184,3 +184,4 @@ Cada una lleva `detalle` con antes → después cuando aplica, nunca con el emai
 |-------|--------|
 | 2026-12-07 | Creación |
 | 2026-12-07 | Revisión tras cerrar la 001 y la clarificación ronda 2: concurrencia desde el diseño (índices únicos, transiciones condicionadas), lista de acciones auditadas, puertos existentes (`AlmacenamientoPort`, `ClientesPort`), migración de `contactos_adicionales`, recordatorio que sigue a la cita, desconexión de Google al transferir la Arquitecta, Administración solo con la ficha, paquetes oficiales de Nest, convenciones de tests |
+| 2026-12-07 | Aprobado por Dani |
