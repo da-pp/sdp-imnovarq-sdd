@@ -122,11 +122,11 @@
 - [x] T022 Módulo `relevamientos` con los puertos `RelevamientoParaFicha` y `AmbientesParaPresupuesto` — archivos: `backend/src/modules/relevamientos/` — cubre: RF-5
 
 ## Fase 4 — Integración (web)
-- [ ] T023 [P] Lista y ficha de clientes: línea de tiempo, inactivar y reactivar, contactos adicionales y externos, aviso de duplicados — archivos: `web/app/clientes/` — cubre: RF-1, RF-2, RF-3, RF-6
-- [ ] T024 [P] Agenda en vistas de día, semana y mes, con citas y ocupados, y reprogramación; conexión con Google desde Mi perfil — archivos: `web/app/agenda/`, `web/app/perfil/` — cubre: RF-4
-- [ ] T025 [P] Relevamiento mobile-first con cámara, compresión y cola de subida visible — archivos: `web/app/relevamientos/` — cubre: RF-5
-- [ ] T026 Pantalla para que el cliente confirme sus datos prellenados al crear la cuenta — archivos: `web/app/(auth)/` — cubre: RF-1
-- [ ] T027 Tests de interfaz de la web (N5/N16 de la 001):
+- [x] T023 [P] Lista y ficha de clientes: línea de tiempo, inactivar y reactivar, contactos adicionales y externos, aviso de duplicados — archivos: `web/app/clientes/` — cubre: RF-1, RF-2, RF-3, RF-6
+- [x] T024 [P] Agenda en vistas de día, semana y mes, con citas y ocupados, y reprogramación; conexión con Google desde Mi perfil — archivos: `web/app/agenda/`, `web/app/perfil/` — cubre: RF-4
+- [x] T025 [P] Relevamiento mobile-first con cámara, compresión y cola de subida visible — archivos: `web/app/relevamientos/` — cubre: RF-5
+- [x] T026 Pantalla para que el cliente confirme sus datos prellenados al crear la cuenta — archivos: `web/app/(auth)/` — cubre: RF-1
+- [x] T027 Tests de interfaz de la web (N5/N16 de la 001):
   - Vitest de la lógica de las pantallas nuevas.
   - Playwright: alta de cliente, cita y reprogramación, relevamiento con fotos.
   - Administración no ve citas ni relevamientos.
