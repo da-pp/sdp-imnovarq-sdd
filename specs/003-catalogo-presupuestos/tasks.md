@@ -26,19 +26,19 @@
 - [x] T017 [P] Snapshot visual del PDF con la vista Cliente — archivos: `backend/test/pdf/presupuesto.e2e-spec.ts` — cubre: RF-12, RF-14
 
 ## Fase 3 — Implementación núcleo
-- [ ] T018 `CalculadoraPresupuesto` pura con decimal exacto y reparto proporcional — archivos: `backend/src/modules/presupuestos/dominio/calculadora.ts` — cubre: RF-6, RF-8, RF-9, RF-10
-- [ ] T019 Módulo `catalogo`: rubros, ítems, inactivación — archivos: `backend/src/modules/catalogo/` — cubre: RF-1
-- [ ] T020 Aumentos masivos con vista previa y actualización de borradores seleccionados — archivos: `backend/src/modules/catalogo/aumentos/` — cubre: RF-2
-- [ ] T021 Plantillas y cláusulas con motor de variables — archivos: `backend/src/modules/catalogo/plantillas/` — cubre: RF-3, RF-4
-- [ ] T022 Módulo `presupuestos`: creación por origen, numeración, ambientes, ítems, partidas, máquina de estados; reemplaza el índice único de aceptaciones por versión (plan §6.1, migración nueva) y ajusta el test de modelo de T001 — archivos: `backend/src/modules/presupuestos/` — cubre: RF-5, RF-6, RF-7
-- [ ] T023 Serializadores por perfil (Arquitecta, Cliente, Contratista, Sis solo total) — archivos: `backend/src/modules/presupuestos/vistas/` — cubre: RF-9, RF-14
-- [ ] T024 Plan de cuotas con disparadores y validación de suma; confirmación tras aceptación parcial — archivos: `backend/src/modules/presupuestos/plan/` — cubre: RF-10
-- [ ] T025 Duplicar, guardar como plantilla y comparar versiones — archivos: `backend/src/modules/presupuestos/versiones/` — cubre: RF-11
-- [ ] T026 Envío: congelado de versión, PDF en worker, token, email, archivado — archivos: `backend/src/modules/presupuestos/envio/` — cubre: RF-12
-- [ ] T027 API pública por token: vista, apertura, aceptación con partidas y términos, pedir cambios, PDF — archivos: `backend/src/modules/publico/presupuestos/` — cubre: RF-13, RF-14, RF-15, RF-16
-- [ ] T028 Integración de la aceptación con la activación de cuenta (001/RF-2) y evento `PresupuestoAceptado` — archivos: `backend/src/modules/publico/presupuestos/aceptacion.service.ts` — cubre: RF-15
-- [ ] T029 Jobs de vencimiento, recordatorios y aviso de no abierto; regeneración y anulación — archivos: `backend/src/modules/presupuestos/jobs/` — cubre: RF-13, RF-17, RF-18
-- [ ] T030 Aceptación posterior de partidas pendientes desde el portal del cliente — archivos: `backend/src/modules/presupuestos/partidas/` — cubre: RF-19
+- [x] T018 `CalculadoraPresupuesto` pura con decimal exacto y reparto proporcional — archivos: `backend/src/modules/presupuestos/dominio/calculadora.ts` — cubre: RF-6, RF-8, RF-9, RF-10
+- [x] T019 Módulo `catalogo`: rubros, ítems, inactivación — archivos: `backend/src/modules/catalogo/` — cubre: RF-1
+- [x] T020 Aumentos masivos con vista previa y actualización de borradores seleccionados — archivos: `backend/src/modules/catalogo/aumentos/` — cubre: RF-2
+- [x] T021 Plantillas y cláusulas con motor de variables — archivos: `backend/src/modules/catalogo/plantillas/` — cubre: RF-3, RF-4
+- [x] T022 Módulo `presupuestos`: creación por origen, numeración, ambientes, ítems, partidas, máquina de estados; reemplaza el índice único de aceptaciones por versión (plan §6.1, migración nueva) y ajusta el test de modelo de T001 — archivos: `backend/src/modules/presupuestos/` — cubre: RF-5, RF-6, RF-7
+- [x] T023 Serializadores por perfil (Arquitecta, Cliente, Contratista, Sis solo total) — archivos: `backend/src/modules/presupuestos/vistas/` — cubre: RF-9, RF-14
+- [x] T024 Plan de cuotas con disparadores y validación de suma; confirmación tras aceptación parcial — archivos: `backend/src/modules/presupuestos/plan/` — cubre: RF-10
+- [x] T025 Duplicar, guardar como plantilla y comparar versiones — archivos: `backend/src/modules/presupuestos/versiones/` — cubre: RF-11
+- [x] T026 Envío: congelado de versión, PDF en worker, token, email, archivado — archivos: `backend/src/modules/presupuestos/envio/` — cubre: RF-12
+- [x] T027 API pública por token: vista, apertura, aceptación con partidas y términos, pedir cambios, PDF — archivos: `backend/src/modules/publico/presupuestos/` — cubre: RF-13, RF-14, RF-15, RF-16
+- [x] T028 Integración de la aceptación con la activación de cuenta (001/RF-2) y evento `PresupuestoAceptado` — archivos: `backend/src/modules/publico/presupuestos/aceptacion.service.ts` — cubre: RF-15
+- [x] T029 Jobs de vencimiento, recordatorios y aviso de no abierto; regeneración y anulación — archivos: `backend/src/modules/presupuestos/jobs/` — cubre: RF-13, RF-17, RF-18
+- [x] T030 Aceptación posterior de partidas pendientes desde el portal del cliente — archivos: `backend/src/modules/presupuestos/partidas/` — cubre: RF-19
 
 ## Fase 4 — Integración (web)
 - [ ] T031 [P] Catálogo: rubros, ítems, aumento masivo con vista previa y selección de borradores — archivos: `web/app/(estudio)/catalogo/` — cubre: RF-1, RF-2
