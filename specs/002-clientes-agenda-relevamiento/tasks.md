@@ -190,12 +190,12 @@ Cada tarea empieza por su test (debe fallar) y después la implementación. Hall
 ## Matriz de trazabilidad
 | Requisito | Tareas | Tests |
 |-----------|--------|-------|
-| RF-1 | T002, T004, T015, T023, T026, T027 | T005, T006, T014, T027 |
+| RF-1 | T002, T004, T015, T023, T026, T027, T030, T031, T033, T034, T037, T038, T041 | T005, T006, T014, T027, T030, T031, T033, T034, T037, T038, T041 |
 | RF-2 | T004, T016, T023, T027 | T007, T014, T027 |
-| RF-3 | T002, T017, T023 | T006, T008 |
-| RF-4 | T002, T003, T019, T020, T024, T027 | T009, T010, T011, T014, T027 |
-| RF-5 | T002, T003, T021, T022, T025, T027 | T012, T014, T027 |
-| RF-6 | T002, T018, T023 | T013 |
+| RF-3 | T002, T017, T023, T038, T043 | T006, T008, T043 |
+| RF-4 | T002, T003, T019, T020, T024, T027, T032, T033, T035, T038, T039, T042 | T009, T010, T011, T014, T027, T032, T033, T035, T038, T039, T042 |
+| RF-5 | T002, T003, T021, T022, T025, T027, T033, T036, T038, T039 | T012, T014, T027, T033, T036, T038, T039 |
+| RF-6 | T002, T018, T023, T038 | T013, T038 |
 
 ## Dependencias
 - **Requisito previo:** la spec 001 implementada (auth, permisos, auditoría, notificaciones básicas). Está cerrada y mergeada.

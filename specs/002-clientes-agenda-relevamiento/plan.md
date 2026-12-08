@@ -123,7 +123,8 @@ Cada una lleva `detalle` con antes → después cuando aplica, nunca con el emai
     - `usuario_id`, parcial donde no es nulo;
     - `email`, parcial donde `estado <> 'INACTIVO'`;
     - `telefono_e164`, parcial donde `estado <> 'INACTIVO'`.
-- **`contactos_adicionales`:** se agrega la clave foránea de `cliente_id` a `clientes(id)`, con la migración de datos de §4.
+  - **CHECK `clientes_contacto_check` (T041):** `email IS NOT NULL OR telefono_e164 IS NOT NULL`.
+- **`contactos_adicionales`:** se agrega la clave foránea de `cliente_id` a `clientes(id)`, con la migración de datos de §4. Revocación lógica (T043): `estado` (`ACTIVO`, `REVOCADO`), `revocado_en` y `revocado_por_id` (FK a `usuarios`, RESTRICT), con CHECK de coherencia; el único de (`usuario_id`, `cliente_id`) pasa a ser parcial donde `estado = 'ACTIVO'` para poder volver a invitar.
 - **`contactos_externos`:** id, cliente_id (nullable), obra_id (nullable), nombre, rol, telefono, email, notas.
 - **`citas`:** id, cliente_id, inicio (timestamptz), duracion_min, lugar, link, motivo (enum), estado, motivo_cancelacion, cita_anterior_id (única: una cita se reprograma una sola vez), google_event_id.
 - **`relevamientos`:** id, cliente_id, cita_id, direccion, tipo_inmueble, piso, ascensor (bool), superficie_total, superficie_intervenir, estructura, estado_previo, servicios (jsonb), acopio, reglamento (jsonb).

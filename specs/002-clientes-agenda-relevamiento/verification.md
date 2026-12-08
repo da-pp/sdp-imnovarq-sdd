@@ -2,7 +2,7 @@
 
 - **Fecha:** 2026-12-08
 - **Código revisado:** backend `916152f`, web `987256c`, SDD `cfaa9ad` (re-verificación tras la Fase 6; la primera verificación revisó backend `1c2b3f1`, web `e857066`, SDD `0b9e848`)
-- **Resultado global:** ⚠️ Cumple parcialmente, muy cerca de Cumple. Los 16 hallazgos de la primera verificación quedaron cerrados: 12 resueltos, 2 por cambio de spec o plan y 2 parciales menores (H13, H15). Todos los CA, RNF y principios aplicables cumplen. Lo que impide el ✅ es H18 (media, solo desarrollo): un valor mal escrito en `CORS_ORIGENES_EXTRA` habilita el origen `null` con credenciales. Ver «Re-verificación (2026-12-08)» al final; las tablas siguientes son de la primera verificación.
+- **Resultado global:** ✅ Cumple (verificación final del 2026-12-08, tras la Fase 7). Pendiente documentado: H23, decisión de producto que no se puede alcanzar en producción hasta que la spec 003 conecte el link del presupuesto. Las secciones anteriores son el historial de la primera verificación y de la re-verificación.
 
 Abreviaturas: "e2e" = `backend/test/e2e/`, "vis" = `backend/test/visibilidad/`, "PW" = Playwright de la web (`web/tests/`). Las rutas `src/` son del backend.
 
@@ -142,3 +142,36 @@ OpenAPI regenerado vs backend/openapi.json (52 rutas) y web/lib/api/schema.d.ts:
 - **H20 (baja):** (a) el reintento idempotente de una cita responde `confirmacionEnviada` según el flag del reintento, sin haber enviado nada; (b) reprogramar no es idempotente (el reintento da 409) y el email va después del commit (si falla, 500 con la reprogramación hecha). Propuesta: (a) responder `false` en el reintento; (b) que la web trate ese 409 recargando la cita y que la falla del email no convierta el resultado en 500.
 - **H21 (baja):** revocar un contacto adicional borra la fila (`contactos-adicionales.service.ts:184`). Propuesta: estado `REVOCADO` con fecha, o registrar en spec y plan la decisión de borrar y confiar en la auditoría.
 - **H22 (baja, documental):** el ajuste de CORS de desarrollo (`CORS_ORIGENES_EXTRA`, `DEV_HOSTS_EXTRA`) no tiene nota en el plan; `tasks.md` y el §6 del plan tienen textos desactualizados (ver H13).
+
+## Verificación final (2026-12-08, tras la Fase 7)
+
+**Resultado:** ✅ Cumple. Código revisado: backend `b556898`, web `740734d`, SDD `a65c7e3`.
+
+### Ejecución de tests
+```
+backend  npm test                          195/195
+backend  npm run test:e2e                  35 archivos, 433/433
+backend  lint / tsc / build                ok
+web      npx vitest run                    89/89
+web      lint / typecheck / build          ok
+web      npx playwright test               28/28 (proyecto movil)
+OpenAPI y tipos de la web regenerados: sin diferencias (52 rutas)
+prisma migrate diff contra una base con las 6 migraciones: sin deriva
+```
+
+### Hallazgos de la re-verificación
+| H | Estado | Evidencia |
+|---|--------|-----------|
+| H13 | ✅ Cerrado (T044) | `tasks.md` T020, T021, T023–T026; plan §6 |
+| H15 | ✅ Cerrado (T043) | Revocación lógica |
+| H17 | ✅ Resuelto | Nota en el historial del plan; T041 y T043 con migraciones nuevas; checksum de la base de desarrollo actualizado sin reset |
+| H18 | ✅ Resuelto | `entorno.ts` (`origenHttp`: solo http/https, nunca `null`); `entorno.spec.ts` |
+| H19 | ✅ Resuelto | Migración `20261208120000_clientes_contacto_check`; `clientes.service.ts` (`esSinContacto`); e2e `clientes:358,377` |
+| H20 | ✅ Resuelto | `citas.service.ts` (`confirmar`); e2e `citas:153,352,378`; web `lib/agenda.ts` (`citaYaCambio`), `cita.tsx`, `agenda.tsx`; Vitest `agenda.test.ts` |
+| H21 | ✅ Resuelto | Revisadas todas las consultas a `contactoAdicional`: alcance, guard, ficha, archivos, relevamientos y `GET /clientes/mios` solo consideran vínculos `ACTIVO`; e2e `contactos-adicionales`; `estados.md` |
+| H22 | ✅ Resuelto | Historial del plan y §6 |
+| H24 | ✅ Resuelto | Plan §5 (CHECK y revocación) y matriz de trazabilidad con las Fases 6 y 7 |
+
+### Pendientes
+- **H23 (baja hoy, media cuando se conecte la 003; decisión de producto):** en `crearOVincular` (`clientes.service.ts`), si el email y el teléfono de quien se registra ya están en otras fichas vigentes, el CHECK de T041 hace fallar el alta de la ficha con 500, y la cuenta queda creada sin ficha (la vinculación corre después de crear la cuenta). Hoy no se alcanza en producción porque `PresupuestosNulos.resolver` devuelve null. Propuesta: buscar como respaldo una ficha Potencial sin cuenta con el mismo email; si aun así no queda contacto, decidir entre crear la ficha igual o un error de negocio con aviso a la Arquitecta, y nunca 500; e2e del escenario. Registrarla como tarea previa de la spec 003.
+- **H25 (marginal):** el reintento idempotente de una cita responde `confirmacionEnviada: false` aunque el pedido original la haya enviado, y la web dice que no salió. Propuesta: guardar en la cita si se envió la confirmación, o un texto neutral para el reintento.
