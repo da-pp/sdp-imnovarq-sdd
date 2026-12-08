@@ -1,8 +1,8 @@
 # Verificación 002: Clientes, agenda y relevamiento
 
 - **Fecha:** 2026-12-08
-- **Código revisado:** backend `1c2b3f1`, web `e857066`, SDD `0b9e848`
-- **Resultado global:** ⚠️ Cumple parcialmente. El núcleo está completo: visibilidad en el backend, máquinas de estado con tests de concurrencia, auditoría, OpenAPI sincronizado y CI de la web. No hay hallazgos de severidad alta. Quedan cuatro de severidad media (H1, H2, H3 y H7) y doce de severidad baja o marginal.
+- **Código revisado:** backend `916152f`, web `987256c`, SDD `cfaa9ad` (re-verificación tras la Fase 6; la primera verificación revisó backend `1c2b3f1`, web `e857066`, SDD `0b9e848`)
+- **Resultado global:** ⚠️ Cumple parcialmente, muy cerca de Cumple. Los 16 hallazgos de la primera verificación quedaron cerrados: 12 resueltos, 2 por cambio de spec o plan y 2 parciales menores (H13, H15). Todos los CA, RNF y principios aplicables cumplen. Lo que impide el ✅ es H18 (media, solo desarrollo): un valor mal escrito en `CORS_ORIGENES_EXTRA` habilita el origen `null` con credenciales. Ver «Re-verificación (2026-12-08)» al final; las tablas siguientes son de la primera verificación.
 
 Abreviaturas: "e2e" = `backend/test/e2e/`, "vis" = `backend/test/visibilidad/`, "PW" = Playwright de la web (`web/tests/`). Las rutas `src/` son del backend.
 
@@ -95,3 +95,50 @@ web      npm run lint / typecheck / build  ok
 web      npx playwright test               22/22 (proyecto movil)
 OpenAPI regenerado vs backend/openapi.json y web/lib/api/schema.d.ts: sin diferencias
 ```
+
+## Re-verificación (2026-12-08, tras la Fase 6)
+
+### Ejecución de tests
+```
+backend  npm test                          20 archivos, 188/188
+backend  npm run test:e2e                  35 archivos, 424/424
+backend  npm run lint / npx tsc --noEmit   ok
+web      npx vitest run                    13 archivos, 86/86
+web      npm run lint / typecheck          ok
+web      npx playwright test               28/28 (proyecto movil)
+OpenAPI regenerado vs backend/openapi.json (52 rutas) y web/lib/api/schema.d.ts: sin diferencias
+```
+
+### Hallazgos de la primera verificación
+| H | Estado | Evidencia |
+|---|--------|-----------|
+| H1 | ✅ Resuelto | `clientes.service.ts:67,75`; web `lib/clientes.ts` (`accionDuplicado`); e2e `clientes:251`; Vitest `clientes.test.ts:36` |
+| H2 | ✅ Resuelto | `formulario-cliente.tsx:21-23,36-38`; PW `clientes.spec.ts:48` |
+| H3 | ✅ Resuelto | `perfil/_componentes/google-calendar.tsx:39`; `google-calendar.service.ts:172-197` (revocación, outbox en la transferencia); unit `calendario-google.spec.ts:52,58`; e2e `google-calendar:130,141` |
+| H4 | ✅ Resuelto (ver H19) | `clientes.service.ts:172-176`; e2e `clientes:316` |
+| H5 | ✅ Por cambio de spec | CA-1.4 precisado |
+| H6 | ✅ Resuelto | `citas.service.ts:319,356-364`; e2e `citas:244,300` |
+| H7 | ✅ Resuelto | `src/common/idempotencia.ts`; web `lib/ids.ts`; e2e `clientes:147,163,178`, `citas:139,162,177`, `relevamientos:237,264,283,310` |
+| H8 | ✅ Resuelto | `components/ui/boton.tsx:21`, `subidas.tsx:117,132`, enlaces de la ficha; PW `accesibilidad.spec.ts` |
+| H9 | ✅ Resuelto | `miniaturas.processor.ts:46,72`; unit `miniaturas.processor.spec.ts`, `almacenamiento-drive.spec.ts` |
+| H10 | ✅ Resuelto | e2e `google-calendar:325`; unit `calendario-google.spec.ts:90,119` |
+| H11 | ✅ Resuelto | e2e `relevamientos-puertos` |
+| H12 | ✅ Resuelto | `cuenta-cliente.controller.ts:76-87`; límite en `limite.module.ts:11-12`; e2e `prellenado`; PW `registro-cliente.spec.ts` |
+| H13 | ⚠️ Parcial | Plan actualizado; quedan textos viejos en `tasks.md` (T020 «free/busy», rutas de T021 y T023–T026) y el §6 del plan sin el `id` de las altas ni los errores nuevos → H22 |
+| H14 | ✅ Por cambio de spec | §8 Fuera de alcance |
+| H15 | ⚠️ Parcial | `CLIENTE_INACTIVO` (`clientes/vigente.ts`) en citas, relevamientos y contactos externos; `fichaParaVincular` filtra inactivas. Abierto: revocar un contacto adicional borra la fila → H21 |
+| H16 | ✅ Resuelto (ver H17) | `migration.sql:231-253`; e2e `clientes-migracion:72` |
+| Const. VIII | ✅ Por cambio de spec | Recordatorio configurable pasa a la spec 020 |
+
+### Criterios, RNF y constitución
+- **Criterios:** todos cumplen. Los que estaban parciales (CA-1.1, 1.2, 1.3, 1.4, 4.2, 4.7, 4.9, 5.6, 5.7) pasan a ✅; CA-2.2 cumple en lo que toca a esta spec («Crear presupuesto» llega con la 003). Los que ya cumplían no tuvieron regresiones.
+- **RNF:** visibilidad, auditoría, decimales y logs cumplen. Concurrencia cumple salvo H19.
+- **Constitución:** II, V, VI, VIII, IX, X y XI cumplen; IV con la salvedad de H21.
+
+### Hallazgos nuevos
+- **H17 (baja):** T038 editó una migración ya aplicada; la base de desarrollo tiene otro checksum y el próximo `prisma migrate dev` pedirá reset. Propuesta: anotarlo y, en desarrollo, `prisma migrate reset` o actualizar el checksum; en adelante, migraciones nuevas.
+- **H18 (media, solo desarrollo):** `CORS_ORIGENES_EXTRA` acepta cualquier esquema (`z.url()`), y `new URL('localhost:3000').origin` da `"null"`: CORS y tus aceptarían `Origin: null` con credenciales. Propuesta: solo `http`/`https` y rechazar el origen `null`, con tests en `entorno.spec.ts`.
+- **H19 (baja):** dos PATCH simultáneos (uno borra el email, otro el teléfono) pueden dejar la ficha sin contacto. Propuesta: `CHECK (email IS NOT NULL OR telefono_e164 IS NOT NULL)` en una migración nueva, mapeado a `CONTACTO_REQUERIDO`, con e2e concurrente.
+- **H20 (baja):** (a) el reintento idempotente de una cita responde `confirmacionEnviada` según el flag del reintento, sin haber enviado nada; (b) reprogramar no es idempotente (el reintento da 409) y el email va después del commit (si falla, 500 con la reprogramación hecha). Propuesta: (a) responder `false` en el reintento; (b) que la web trate ese 409 recargando la cita y que la falla del email no convierta el resultado en 500.
+- **H21 (baja):** revocar un contacto adicional borra la fila (`contactos-adicionales.service.ts:184`). Propuesta: estado `REVOCADO` con fecha, o registrar en spec y plan la decisión de borrar y confiar en la auditoría.
+- **H22 (baja, documental):** el ajuste de CORS de desarrollo (`CORS_ORIGENES_EXTRA`, `DEV_HOSTS_EXTRA`) no tiene nota en el plan; `tasks.md` y el §6 del plan tienen textos desactualizados (ver H13).

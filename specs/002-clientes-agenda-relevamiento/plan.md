@@ -153,8 +153,10 @@ Cada una lleva `detalle` con antes → después cuando aplica, nunca con el emai
   - subida reanudable tus en `/archivos/subidas` (metadatos: entidad `ambiente` o `relevamiento`, entidadId, nombre, tipo; imágenes y PDF, hasta 25 MB)
   - `GET /archivos/{id}` (descarga validada).
 - **Eventos de dominio:** `CitaAgendada`, `CitaReprogramada`, `CitaCancelada` y `CitaRealizada`, por outbox (D-022). Los consumen google-calendar y los recordatorios (cola `recordatorios`, trabajo `recordatorio-{citaId}`).
-- **Respuestas:** `POST /citas` devuelve la cita con `superposiciones` (`CITA` u `OCUPADO`) y `confirmacionEnviada`. Los decimales (superficies, medidas) viajan como texto con dos decimales.
-- **Errores nuevos (RFC 9457):** `CLIENTE_DUPLICADO` (409) y `CLIENTE_NO_ACTIVO` (409, para contactos adicionales).
+- **Altas idempotentes (T033):** `POST /clientes`, `/citas`, `/relevamientos` y `/relevamientos/{id}/ambientes` aceptan un `id` UUID opcional generado por la app. Mismo `id` y mismo cuerpo → 200 con el recurso existente (sin repetir auditoría ni emails); otro cuerpo → 409 `ID_EN_USO`. Las respuestas de cliente, cita y ambiente incluyen `actualizadoEn`.
+- **Respuestas:** `POST /citas` y `POST /citas/{id}/reprogramar` devuelven la cita con `superposiciones` (`CITA` u `OCUPADO`) y `confirmacionEnviada`; reprogramar acepta `enviarConfirmacion`. Los decimales (superficies, medidas) viajan como texto con dos decimales.
+- **Contactos adicionales revocados (T043):** `DELETE /contactos-adicionales/{id}` no borra el vínculo: lo pasa a `REVOCADO` con fecha y autor, cierra sus sesiones y deja de dar acceso.
+- **Errores nuevos (RFC 9457):** `CLIENTE_DUPLICADO` (409), `CLIENTE_NO_ACTIVO` (409, para contactos adicionales), `CLIENTE_INACTIVO` (409, citas, relevamientos y contactos externos de una ficha inactiva), `CONTACTO_REQUERIDO` (400, la ficha quedaría sin email ni teléfono) e `ID_EN_USO` (409).
 
 ## 7. Mapeo requisitos → diseño
 | Requisito | Componente(s) | Estrategia de test |
@@ -190,3 +192,4 @@ Cada una lleva `detalle` con antes → después cuando aplica, nunca con el emai
 | 2026-12-07 | Aprobado por Dani |
 | 2026-12-08 | Fase 2 (tests): contratos precisados por los tests (lista y `mios` de clientes, prellenado, estado de Google, subida tus en `/archivos/subidas`, cola de recordatorios, formato de decimales) |
 | 2026-12-08 | Ajustes tras la verificación (H13): ocupados con `events.list` y scope único `calendar.events`; rutas reales de T021 (`src/modules/archivos/` y `src/infraestructura/almacenamiento.ts`), T023–T025 (`web/app/(estudio)/…`) y T026 (`web/app/(auth)/registro/`); la subida tus (`/archivos/subidas`) sigue el protocolo tus 1.0 con metadatos `entidad`, `entidadId`, `nombre` y `tipo` (MIME, que se comprueba con los bytes reales al terminar), y queda fuera de OpenAPI porque no es REST; Fase 6 (T030–T039) |
+| 2026-12-08 | Re-verificación (H13, H17, H22): §6 con altas idempotentes, reprogramación con avisos, revocación lógica de contactos y errores nuevos. Orígenes de desarrollo: `CORS_ORIGENES_EXTRA` en el backend (solo http/https, rechazado en producción) y `DEV_HOSTS_EXTRA` en la web, que llama a la API en el host desde el que se abrió la página. La migración `20261207120000_clientes_agenda_relevamiento` se editó en T038 antes de llegar a `main`; desde ahora los cambios de esquema van siempre en migraciones nuevas. Fase 7 (T040–T044) |

@@ -125,6 +125,21 @@ stateDiagram-v2
 - El recordatorio de 24 h solo se envía para una cita `Agendada`.
 - Cada transición queda en la auditoría.
 
+## Contacto adicional (spec 002, RF-3; 001/RF-8)
+Estado del vínculo entre un contacto y un cliente (no de su cuenta de usuario).
+```mermaid
+stateDiagram-v2
+  [*] --> Activo: la Arquitecta lo agrega a un cliente Activo (CA-3.1, CA-3.4)
+  Activo --> Activo: Arquitecta cambia el permiso (CA-3.3)
+  Activo --> Revocado: Arquitecta revoca (CA-3.3)
+```
+**Guardas:**
+- `Revocado` es final y lógico: el vínculo no se borra, guarda la fecha y quién lo revocó (Constitución IV). No se le cambia el permiso ni se revoca otra vez (404).
+- `Activo → Revocado` cierra todas las sesiones del contacto en la misma transacción; si no se pueden cerrar, no se revoca.
+- Solo un vínculo `Activo` da acceso: los `Revocado` no cuentan para el permiso del contacto, el alcance de sus fichas ni la lista de contactos de la ficha.
+- Hay a lo sumo un vínculo `Activo` por contacto y cliente; volver a invitar a un contacto revocado crea un vínculo nuevo.
+- Cada transición queda en la auditoría (`CONTACTO_ADICIONAL_ALTA`, `CONTACTO_ADICIONAL_PERMISO`, `CONTACTO_ADICIONAL_REVOCADO`).
+
 ## Usuario (spec 001, RF-1, RF-6)
 ```mermaid
 stateDiagram-v2

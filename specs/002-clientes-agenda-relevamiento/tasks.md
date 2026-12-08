@@ -107,7 +107,7 @@
   Archivos: `backend/src/modules/agenda/` — cubre: RF-4
 - [x] T020 Módulo `google-calendar`:
   - OAuth con tokens cifrados con `CIFRADO_CLAVE`.
-  - Publicación asíncrona por eventos de dominio y free/busy.
+  - Publicación asíncrona por eventos de dominio; ocupados con `events.list` (ver plan).
   - Manejo de fallos.
   - Desconexión dentro de la transacción de `transferirArquitecta`.
 
@@ -118,14 +118,14 @@
   - Subida reanudable y worker de miniaturas.
   - Descarga validada por la API.
 
-  Archivos: `backend/src/common/puertos.ts`, `backend/src/infraestructura/`, `backend/src/modules/almacenamiento/` — cubre: RF-5
+  Archivos: `backend/src/common/puertos.ts`, `backend/src/infraestructura/almacenamiento.ts`, `backend/src/modules/archivos/` — cubre: RF-5
 - [x] T022 Módulo `relevamientos` con los puertos `RelevamientoParaFicha` y `AmbientesParaPresupuesto` — archivos: `backend/src/modules/relevamientos/` — cubre: RF-5
 
 ## Fase 4 — Integración (web)
-- [x] T023 [P] Lista y ficha de clientes: línea de tiempo, inactivar y reactivar, contactos adicionales y externos, aviso de duplicados — archivos: `web/app/clientes/` — cubre: RF-1, RF-2, RF-3, RF-6
-- [x] T024 [P] Agenda en vistas de día, semana y mes, con citas y ocupados, y reprogramación; conexión con Google desde Mi perfil — archivos: `web/app/agenda/`, `web/app/perfil/` — cubre: RF-4
-- [x] T025 [P] Relevamiento mobile-first con cámara, compresión y cola de subida visible — archivos: `web/app/relevamientos/` — cubre: RF-5
-- [x] T026 Pantalla para que el cliente confirme sus datos prellenados al crear la cuenta — archivos: `web/app/(auth)/` — cubre: RF-1
+- [x] T023 [P] Lista y ficha de clientes: línea de tiempo, inactivar y reactivar, contactos adicionales y externos, aviso de duplicados — archivos: `web/app/(estudio)/clientes/` — cubre: RF-1, RF-2, RF-3, RF-6
+- [x] T024 [P] Agenda en vistas de día, semana y mes, con citas y ocupados, y reprogramación; conexión con Google desde Mi perfil — archivos: `web/app/(estudio)/agenda/`, `web/app/perfil/` — cubre: RF-4
+- [x] T025 [P] Relevamiento mobile-first con cámara, compresión y cola de subida visible — archivos: `web/app/(estudio)/relevamientos/` — cubre: RF-5
+- [x] T026 Pantalla para que el cliente confirme sus datos prellenados al crear la cuenta — archivos: `web/app/(auth)/registro/` — cubre: RF-1
 - [x] T027 Tests de interfaz de la web (N5/N16 de la 001):
   - Vitest de la lógica de las pantallas nuevas.
   - Playwright: alta de cliente, cita y reprogramación, relevamiento con fotos.
@@ -168,6 +168,25 @@ Cada tarea empieza por su test (debe fallar) y después la implementación. Hall
 
   Archivos: `backend/src/modules/archivos/`, `backend/src/infraestructura/`, `backend/src/modules/google-calendar/`, `backend/src/modules/relevamientos/`, `backend/test/e2e/` — cubre: RF-4 (CA-4.7, CA-4.9), RF-5 (CA-5.6, CA-5.7)
 
+
+## Fase 7 — Ajustes de la re-verificación (aprobada el 2026-12-08)
+Cada tarea empieza por su test (debe fallar) y después la implementación. Hallazgos H17–H22 en [verification.md](./verification.md).
+- [x] T040 [P] `CORS_ORIGENES_EXTRA` solo con orígenes `http`/`https` válidos; rechaza el origen `null` y cualquier otro esquema (H18); unit en `entorno.spec.ts` — archivos: `backend/src/config/entorno.ts`, `backend/src/config/entorno.spec.ts` — cubre: Constitución II
+- [x] T041 Ficha siempre con contacto ante ediciones simultáneas (H19): `CHECK (email IS NOT NULL OR telefono_e164 IS NOT NULL)` en una migración nueva; la violación responde 400 `CONTACTO_REQUERIDO`; e2e con dos PATCH simultáneos — archivos: `backend/prisma/migrations/`, `backend/src/modules/clientes/`, `backend/test/e2e/clientes.e2e-spec.ts` — cubre: RF-1 (CA-1.1)
+- [x] T042 [P] Citas ante reintentos (H20):
+  - El reintento idempotente del alta responde `confirmacionEnviada: false` (no envió nada).
+  - Si el email de confirmación falla después del commit (alta o reprogramación), la operación responde bien con `confirmacionEnviada: false` y se loguea sin datos personales.
+  - La web, ante 409 `TRANSICION_INVALIDA` al reprogramar, recarga la agenda y avisa que la cita ya había cambiado.
+
+  Archivos: `backend/src/modules/agenda/`, `backend/test/e2e/citas.e2e-spec.ts`, `web/app/(estudio)/agenda/` — cubre: RF-4 (CA-4.2, CA-4.4)
+- [x] T043 Revocación lógica de contactos adicionales (H21, Constitución IV): el vínculo pasa a `REVOCADO` con `revocadoEn` y quién revocó, en lugar de borrarse; los revocados no tienen acceso (sesiones cerradas, permisos y alcance los ignoran) y no se listan como activos; volver a invitar al mismo contacto crea un vínculo nuevo; migración nueva; e2e de acceso y de listado — archivos: `backend/prisma/`, `backend/src/modules/clientes/contactos-adicionales/`, `backend/src/modules/permisos/`, `backend/test/e2e/contactos-adicionales.e2e-spec.ts` — cubre: RF-3 (CA-3.3)
+- [x] T044 [P] Documentación (H13, H17, H22):
+  - Plan: ajuste de orígenes de desarrollo (`CORS_ORIGENES_EXTRA`, `DEV_HOSTS_EXTRA`, base de la API según el host); §6 con el `id` de las altas, `ID_EN_USO`, `CLIENTE_INACTIVO` y `CONTACTO_REQUERIDO`; nota de la migración editada en T038 y regla de migraciones nuevas en adelante.
+  - `tasks.md`: T020 con `events.list` y rutas reales de T021 y T023–T026.
+  - Base de desarrollo: checksum de la migración editada actualizado en `_prisma_migrations` (sin reset).
+
+  Archivos: `specs/002-clientes-agenda-relevamiento/plan.md`, `specs/002-clientes-agenda-relevamiento/tasks.md` — cubre: —
+
 ## Matriz de trazabilidad
 | Requisito | Tareas | Tests |
 |-----------|--------|-------|
@@ -188,3 +207,4 @@ Cada tarea empieza por su test (debe fallar) y después la implementación. Hall
   - T022 depende de T021.
 - **Fase 4:** depende de los endpoints de la Fase 3 y de T029, que regenera los tipos de la web.
 - **Fase 6:** T030, T031, T034 y T038 tocan `clientes`: van en ese orden. T033 va al final porque cambia las altas de clientes, citas y relevamientos que tocan T030, T035 y T038. T032, T036, T037 y T039 son independientes.
+- **Fase 7:** T041 y T043 crean migraciones y van en ese orden. T040, T042 y T044 son independientes.
