@@ -12,7 +12,7 @@
   - Un commit por tarea, con su ID en el mensaje.
 
 ## Fase 1 — Preparación
-- [ ] T001 [P] CI de la web (R3 de la 001): lint, typecheck, Vitest, build y Playwright en cada push y PR — archivos: `web/.github/workflows/ci.yml` — cubre: Constitución XI
+- [x] T001 [P] CI de la web (R3 de la 001): lint, typecheck, Vitest, build y Playwright en cada push y PR — archivos: `web/.github/workflows/ci.yml` — cubre: Constitución XI
 - [ ] T002 Modelo Prisma y migración del modelo de clientes:
   - Tablas: `clientes`, `contactos_externos`, `citas`, `relevamientos`, `ambientes_relevados`, `archivos` y `conexiones_google`.
   - Índices únicos parciales de `clientes`.
