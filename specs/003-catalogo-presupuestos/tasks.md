@@ -5,12 +5,12 @@
 
 ## Fase 1 — Preparación
 - [ ] T001 Modelo Prisma de catálogo, plantillas, cláusulas, presupuestos, ambientes, ítems, partidas, cuotas del plan, aperturas, aceptaciones y solicitudes de cambios; secuencia anual de numeración — archivos: `backend/prisma/schema.prisma` — cubre: RF-1, RF-5, RF-7, RF-10
-- [ ] T002 [P] Worker de PDF con Chromium headless y plantilla HTML *Oscura* — archivos: `backend/src/workers/pdf/`, `backend/templates/presupuesto-oscura.hbs` — cubre: RF-12
+- [ ] T002 [P] (tras elegir librerías, ver plan §2) Worker de PDF con Chromium headless y plantilla HTML *Oscura* — archivos: `backend/src/workers/pdf/`, `backend/templates/presupuesto-oscura.hbs` — cubre: RF-12
 - [ ] T003 [P] Seed de rubros con etapa por defecto y de las 9 cláusulas iniciales — archivos: `backend/prisma/seed.ts` — cubre: RF-1, RF-4
 
 ## Fase 2 — Tests (primero deben fallar)
-- [ ] T004 [P] Tests tabulados de `CalculadoraPresupuesto`: subtotales, imprevistos, IVA apagado y encendido, margen, materiales a cargo del cliente, ejemplo real de $5.743.000 — archivos: `backend/test/unit/calculadora-presupuesto.spec.ts` — cubre: RF-6, RF-8, RF-9
-- [ ] T005 [P] Tests de reparto proporcional del plan con redondeo al centavo — archivos: `backend/test/unit/reparto-plan.spec.ts` — cubre: RF-10
+- [ ] T004 [P] Tests tabulados de `CalculadoraPresupuesto`: subtotales, imprevistos, IVA apagado y encendido, margen, materiales a cargo del cliente, ejemplo real de $5.743.000 — archivos: `backend/src/modules/presupuestos/dominio/calculadora.spec.ts` — cubre: RF-6, RF-8, RF-9
+- [ ] T005 [P] Tests de reparto proporcional del plan con redondeo al centavo — archivos: `backend/src/modules/presupuestos/dominio/reparto-plan.spec.ts` — cubre: RF-10
 - [ ] T006 [P] e2e catálogo: CRUD, inactivación, margen — archivos: `backend/test/e2e/catalogo.e2e-spec.ts` — cubre: RF-1
 - [ ] T007 [P] e2e aumento masivo: vista previa, aplicación, borradores afectados ofrecidos, enviados y aceptados intactos — archivos: `backend/test/e2e/aumentos.e2e-spec.ts` — cubre: RF-2
 - [ ] T008 [P] e2e plantillas y cláusulas con variables — archivos: `backend/test/e2e/plantillas-clausulas.e2e-spec.ts` — cubre: RF-3, RF-4
@@ -40,15 +40,15 @@
 - [ ] T030 Aceptación posterior de partidas pendientes desde el portal del cliente — archivos: `backend/src/modules/presupuestos/partidas/` — cubre: RF-19
 
 ## Fase 4 — Integración (web)
-- [ ] T031 [P] Catálogo: rubros, ítems, aumento masivo con vista previa y selección de borradores — archivos: `web/app/catalogo/` — cubre: RF-1, RF-2
-- [ ] T032 [P] Plantillas y biblioteca de cláusulas — archivos: `web/app/catalogo/plantillas/` — cubre: RF-3, RF-4
-- [ ] T033 Editor de presupuesto de obra y de encargo con totales y margen en vivo, arrastrar y soltar, plan de cuotas — archivos: `web/app/presupuestos/[id]/` — cubre: RF-5, RF-6, RF-7, RF-8, RF-9, RF-10
-- [ ] T034 [P] Seguimiento: estado, aperturas, días de vigencia, comparar versiones, anular, regenerar — archivos: `web/app/presupuestos/` — cubre: RF-11, RF-13, RF-17, RF-18
+- [ ] T031 [P] Catálogo: rubros, ítems, aumento masivo con vista previa y selección de borradores — archivos: `web/app/(estudio)/catalogo/` — cubre: RF-1, RF-2
+- [ ] T032 [P] Plantillas y biblioteca de cláusulas — archivos: `web/app/(estudio)/catalogo/plantillas/` — cubre: RF-3, RF-4
+- [ ] T033 Editor de presupuesto de obra y de encargo con totales y margen en vivo, arrastrar y soltar, plan de cuotas — archivos: `web/app/(estudio)/presupuestos/[id]/` — cubre: RF-5, RF-6, RF-7, RF-8, RF-9, RF-10
+- [ ] T034 [P] Seguimiento: estado, aperturas, días de vigencia, comparar versiones, anular, regenerar — archivos: `web/app/(estudio)/presupuestos/` — cubre: RF-11, RF-13, RF-17, RF-18
 - [ ] T035 Vista pública mobile-first del cliente con aceptación (deslizar para confirmar), selección de partidas y pedir cambios — archivos: `web/app/p/[token]/` — cubre: RF-14, RF-15, RF-16
 - [ ] T036 e2e Playwright: armar, enviar, aceptar parcialmente y confirmar plan — archivos: `web/tests/presupuestos.spec.ts` — cubre: RF-10, RF-12, RF-15
 
 ## Fase 5 — Pulido
-- [ ] T037 [P] Lint de arquitectura que prohíbe devolver entidades de presupuesto sin serializador — archivos: `backend/eslint/` — cubre: RF-9
+- [ ] T037 [P] Regla de arquitectura (oxlint o test, D-015) que prohíbe devolver entidades de presupuesto sin serializador — archivos: `backend/test/arquitectura/` — cubre: RF-9
 - [ ] T038 [P] Rendimiento: PDF en menos de 5 s p95 con concurrencia limitada — archivos: `backend/src/workers/pdf/` — cubre: RNF
 
 ## Matriz de trazabilidad
