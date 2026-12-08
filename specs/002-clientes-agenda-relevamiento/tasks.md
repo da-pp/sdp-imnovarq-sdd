@@ -13,7 +13,7 @@
 
 ## Fase 1 — Preparación
 - [x] T001 [P] CI de la web (R3 de la 001): lint, typecheck, Vitest, build y Playwright en cada push y PR — archivos: `web/.github/workflows/ci.yml` — cubre: Constitución XI
-- [ ] T002 Modelo Prisma y migración del modelo de clientes:
+- [x] T002 Modelo Prisma y migración del modelo de clientes:
   - Tablas: `clientes`, `contactos_externos`, `citas`, `relevamientos`, `ambientes_relevados`, `archivos` y `conexiones_google`.
   - Índices únicos parciales de `clientes`.
   - `cita_anterior_id` único.
@@ -25,7 +25,7 @@
   - Registrar la elección en `decisiones.md`.
 
   Archivos: `.sdd/base/decisiones.md` — cubre: RF-4, RF-5
-- [ ] T004 Matriz de permisos:
+- [x] T004 Matriz de permisos:
   - La celda Administración · Clientes, citas, relevamiento pasa a `P`, con acción parcial de solo lectura de la ficha.
   - El test de transcripción vuelve a coincidir con `permisos.md`.
 
