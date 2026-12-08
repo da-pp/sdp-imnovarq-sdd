@@ -4,10 +4,10 @@
 - **Leyenda:** `[P]` paralelizable · `cubre:` requisitos trazados · rutas: `backend/`, `web/`
 
 ## Fase 1 — Preparación
-- [ ] T001 Modelo Prisma de catálogo, plantillas, cláusulas, presupuestos, ambientes, ítems, partidas, cuotas del plan, aperturas, aceptaciones y solicitudes de cambios; secuencia anual de numeración — archivos: `backend/prisma/schema.prisma` — cubre: RF-1, RF-5, RF-7, RF-10
-- [ ] T039 Elegir y registrar en `decisiones.md` las librerías del PDF (Chromium headless, plantillas HTML, snapshot visual), revisando antes los paquetes oficiales de Nest; cómo corre Chromium en el CI — archivos: `backend/package.json`, `backend/.github/workflows/` — cubre: RF-12
-- [ ] T002 [P] Worker de PDF con Chromium headless y plantilla HTML *Oscura* — archivos: `backend/src/workers/pdf/`, `backend/templates/presupuesto-oscura.hbs` — cubre: RF-12
-- [ ] T003 [P] Seed de rubros con etapa por defecto y de las 9 cláusulas iniciales — archivos: `backend/prisma/seed.ts` — cubre: RF-1, RF-4
+- [x] T001 Modelo Prisma de catálogo, plantillas, cláusulas, presupuestos, ambientes, ítems, partidas, cuotas del plan, aperturas, aceptaciones y solicitudes de cambios; secuencia anual de numeración — archivos: `backend/prisma/schema.prisma` — cubre: RF-1, RF-5, RF-7, RF-10
+- [x] T039 Elegir y registrar en `decisiones.md` las librerías del PDF (Chromium headless, plantillas HTML, snapshot visual), revisando antes los paquetes oficiales de Nest; cómo corre Chromium en el CI — archivos: `backend/package.json`, `backend/.github/workflows/` — cubre: RF-12
+- [x] T002 [P] Worker de PDF con Chromium headless y plantilla HTML *Oscura* — archivos: `backend/src/workers/pdf/`, `backend/src/workers/pdf/plantillas/oscura.ts` — cubre: RF-12
+- [x] T003 [P] Seed de rubros con etapa por defecto y de las 9 cláusulas iniciales — archivos: `backend/prisma/seed.ts` — cubre: RF-1, RF-4
 
 ## Fase 2 — Tests (primero deben fallar)
 - [ ] T004 [P] Tests tabulados de `CalculadoraPresupuesto`: subtotales, imprevistos, IVA apagado y encendido, margen, materiales a cargo del cliente, ejemplo real de $5.743.000 — archivos: `backend/src/modules/presupuestos/dominio/calculadora.spec.ts` — cubre: RF-6, RF-8, RF-9
@@ -23,7 +23,7 @@
 - [ ] T014 [P] e2e aceptación total y parcial: IP, User-Agent, constancia, evento `PresupuestoAceptado`, confirmación de plan, adicional sin cuenta nueva — archivos: `backend/test/e2e/presupuesto-aceptar.e2e-spec.ts` — cubre: RF-15, RF-10
 - [ ] T015 [P] e2e pedir cambios, nueva versión, vigencia reiniciada, link anterior avisa versión nueva; comparación de versiones — archivos: `backend/test/e2e/presupuesto-cambios.e2e-spec.ts` — cubre: RF-16, RF-11
 - [ ] T016 [P] e2e vencimiento, regeneración a precios actuales, anulación y partidas pendientes aceptadas después — archivos: `backend/test/e2e/presupuesto-vigencia.e2e-spec.ts` — cubre: RF-17, RF-18, RF-19
-- [ ] T017 [P] Snapshot visual del PDF con la vista Cliente — archivos: `backend/test/pdf/presupuesto.spec.ts` — cubre: RF-12, RF-14
+- [ ] T017 [P] Snapshot visual del PDF con la vista Cliente — archivos: `backend/test/pdf/presupuesto.e2e-spec.ts` — cubre: RF-12, RF-14
 
 ## Fase 3 — Implementación núcleo
 - [ ] T018 `CalculadoraPresupuesto` pura con decimal exacto y reparto proporcional — archivos: `backend/src/modules/presupuestos/dominio/calculadora.ts` — cubre: RF-6, RF-8, RF-9, RF-10

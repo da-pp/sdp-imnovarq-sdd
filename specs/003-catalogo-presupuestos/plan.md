@@ -13,7 +13,7 @@ La 003 **reemplaza los puertos nulos** que dejaron la 001 y la 002 (§4.1): con 
 - Lenguaje / versión: TypeScript; NestJS 12 (ESM) + Prisma, como la 001 y la 002.
 - Dependencias principales:
   - Decimal exacto: `Prisma.Decimal` (decimal.js), igual que la 002; los montos viajan como texto con dos decimales.
-  - PDF: Chromium headless en un worker de BullMQ con concurrencia limitada; plantillas HTML. La librería concreta (Puppeteer o Playwright; Handlebars u otra) y la del snapshot visual se eligen en T039 y se registran en `decisiones.md`, revisando antes los paquetes oficiales de Nest (AGENTS.md del backend).
+  - PDF: Chromium headless en un worker de BullMQ con concurrencia limitada; plantillas HTML. `playwright-core`, plantillas como funciones TypeScript y snapshot con `pixelmatch` (D-025, T039).
   - Colas y eventos: BullMQ (PDF, vencimientos, recordatorios) y `@nestjs/outbox` para los eventos de dominio (D-022).
   - Email: Resend, por el `NotificadorPort` existente.
 - Almacenamiento: PostgreSQL; PDF de presupuestos y constancias en `AlmacenamientoPort` (Drive en el MVP, carpeta del cliente como en la 002).
