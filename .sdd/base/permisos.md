@@ -15,7 +15,7 @@ Alcance: el Diseñador y el Contratista solo ven obras asignadas; el Cliente sol
 | Legajos (contratistas, diseñadores) | L | — | — | E | P | — | Cont edita teléfono, nombre de fantasía y CBU (CBU queda pendiente de Adm) |
 | Calificación interna de contratistas | E | — | — | — | — | — | |
 | Credencial QR | L | — | — | E | P | — | Cont ve la suya y las de sus ayudantes |
-| Clientes, citas, relevamiento | E | — | P | L | — | — | Cli ve sus propios datos |
+| Clientes, citas, relevamiento | E | — | P | P | — | — | Cli ve sus propios datos. Adm solo lee la ficha (datos de contacto y fiscales), no citas ni relevamientos |
 | Catálogo de trabajos y plantillas | E | — | — | — | — | — | |
 | Presupuesto (con costos y margen) | E | — | — | — | — | — | |
 | Presupuesto (versión cliente) | E | — | A | L | — | P | Cli acepta o pide cambios. Sis ve solo el **total** de obras iniciadas |

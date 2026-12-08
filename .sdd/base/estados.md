@@ -95,6 +95,36 @@ stateDiagram-v2
 ## Cambio de CBU (MVP §13.4)
 `Pendiente de confirmación` → `Confirmado` / `Rechazado` (Administración). Hasta confirmarse, los pagos usan el CBU anterior.
 
+## Cliente (spec 002, RF-1)
+```mermaid
+stateDiagram-v2
+  [*] --> Potencial: la Arquitecta lo carga
+  [*] --> Activo: el cliente crea su cuenta sin ficha previa
+  Potencial --> Activo: el cliente crea su cuenta y se vincula (CA-1.4)
+  Potencial --> Inactivo: Arquitecta (motivo opcional)
+  Activo --> Inactivo: Arquitecta (motivo opcional)
+  Inactivo --> Potencial: Arquitecta reactiva (sin cuenta)
+  Inactivo --> Activo: Arquitecta reactiva (con cuenta)
+```
+**Guardas:**
+- Un cliente con presupuestos u obras no se borra; se inactiva (regla 3).
+- Al reactivar, el estado sale de si tiene cuenta vinculada, no lo elige la Arquitecta.
+- Cada transición queda en la auditoría con antes → después.
+
+## Cita (spec 002, RF-4)
+```mermaid
+stateDiagram-v2
+  [*] --> Agendada: la Arquitecta la crea
+  Agendada --> Realizada: Arquitecta
+  Agendada --> Cancelada: Arquitecta (motivo)
+  Agendada --> Reprogramada: Arquitecta (nueva fecha)
+```
+**Guardas:**
+- Reprogramar crea, en la misma operación, una cita nueva `Agendada` enlazada a la original.
+- `Realizada`, `Cancelada` y `Reprogramada` son finales.
+- El recordatorio de 24 h solo se envía para una cita `Agendada`.
+- Cada transición queda en la auditoría.
+
 ## Usuario (spec 001, RF-1, RF-6)
 ```mermaid
 stateDiagram-v2
