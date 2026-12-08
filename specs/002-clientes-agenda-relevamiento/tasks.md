@@ -187,6 +187,15 @@ Cada tarea empieza por su test (debe fallar) y después la implementación. Hall
 
   Archivos: `specs/002-clientes-agenda-relevamiento/plan.md`, `specs/002-clientes-agenda-relevamiento/tasks.md` — cubre: —
 
+
+## Fase 8 — Pendiente de la verificación final (aprobada el 2026-12-08)
+- [x] T045 Vinculación sin 500 cuando el contacto ya está en otras fichas (H23):
+  - Si la ficha del presupuesto no se puede usar, se busca como respaldo una ficha `Potencial` sin cuenta con el email de la cuenta y se vincula esa.
+  - Si aun así no queda email ni teléfono libre para crear la ficha, no se crea ninguna: responde 409 `CLIENTE_DUPLICADO` (nunca 500) y queda en la auditoría (`CLIENTE_VINCULACION_PENDIENTE`, sin datos personales en el detalle) para que la Arquitecta lo resuelva; un login posterior con el token lo vuelve a intentar.
+  - e2e de los dos escenarios, también con el alta con Google (sin teléfono).
+
+  Archivos: `backend/src/modules/clientes/clientes.service.ts`, `backend/src/modules/auth/`, `backend/test/e2e/clientes.e2e-spec.ts` — cubre: RF-1 (CA-1.1, CA-1.4)
+
 ## Matriz de trazabilidad
 | Requisito | Tareas | Tests |
 |-----------|--------|-------|

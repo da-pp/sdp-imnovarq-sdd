@@ -2,7 +2,7 @@
 
 - **Fecha:** 2026-12-08
 - **Código revisado:** backend `916152f`, web `987256c`, SDD `cfaa9ad` (re-verificación tras la Fase 6; la primera verificación revisó backend `1c2b3f1`, web `e857066`, SDD `0b9e848`)
-- **Resultado global:** ✅ Cumple (verificación final del 2026-12-08, tras la Fase 7). Pendiente documentado: H23, decisión de producto que no se puede alcanzar en producción hasta que la spec 003 conecte el link del presupuesto. Las secciones anteriores son el historial de la primera verificación y de la re-verificación.
+- **Resultado global:** ✅ Cumple (verificación final del 2026-12-08, tras la Fase 7; H23 resuelto en T045). Las secciones siguientes son el historial de las verificaciones.
 
 Abreviaturas: "e2e" = `backend/test/e2e/`, "vis" = `backend/test/visibilidad/`, "PW" = Playwright de la web (`web/tests/`). Las rutas `src/` son del backend.
 
@@ -175,3 +175,8 @@ prisma migrate diff contra una base con las 6 migraciones: sin deriva
 ### Pendientes
 - **H23 (baja hoy, media cuando se conecte la 003; decisión de producto):** en `crearOVincular` (`clientes.service.ts`), si el email y el teléfono de quien se registra ya están en otras fichas vigentes, el CHECK de T041 hace fallar el alta de la ficha con 500, y la cuenta queda creada sin ficha (la vinculación corre después de crear la cuenta). Hoy no se alcanza en producción porque `PresupuestosNulos.resolver` devuelve null. Propuesta: buscar como respaldo una ficha Potencial sin cuenta con el mismo email; si aun así no queda contacto, decidir entre crear la ficha igual o un error de negocio con aviso a la Arquitecta, y nunca 500; e2e del escenario. Registrarla como tarea previa de la spec 003.
 - **H25 (marginal):** el reintento idempotente de una cita responde `confirmacionEnviada: false` aunque el pedido original la haya enviado, y la web dice que no salió. Propuesta: guardar en la cita si se envió la confirmación, o un texto neutral para el reintento.
+
+### Cierre de H23 (T045)
+- **H23 ✅ Resuelto:** si la ficha del presupuesto no se puede usar, se vincula una ficha `Potencial` sin cuenta con el email de la cuenta; si aun así no queda email ni teléfono libre, no se crea ficha: 409 `CLIENTE_DUPLICADO` (nunca 500), sin `clienteId`, y auditoría `CLIENTE_VINCULACION_PENDIENTE` sin datos personales. La cuenta queda creada y un login posterior con el token reintenta. La web explica en el ingreso que la cuenta quedó creada (`lib/api/errores.ts` `mensajeDeIngreso`). Evidencia: backend `5d794df` (e2e `clientes`, «cuando el contacto ya está en otras fichas (H23)»: 3 escenarios, también Google sin teléfono), web `4c81f3f` y `3ebe739` (Vitest `errores.test.ts`). Suites: backend 195/195 y e2e 436/436; web 91/91, lint, typecheck, build y Playwright 28/28.
+- **Decisión de producto anotada:** mientras el dato siga ocupado, el login con el token del presupuesto responde 409 y no abre sesión; el login sin token entra. Si se prefiere abrir la sesión igual, es un cambio chico.
+- **H25 (marginal)** sigue abierto.
