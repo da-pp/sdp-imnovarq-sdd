@@ -68,25 +68,26 @@
 |-----------|--------|-------|
 | RF-1 | T001, T003, T019, T031 | T006 |
 | RF-2 | T020, T031 | T007 |
-| RF-3 | T021, T032 | T008 |
-| RF-4 | T003, T021, T032 | T008 |
+| RF-3 | T021, T032, T048 | T008 |
+| RF-4 | T003, T021, T032, T048 | T008 |
 | RF-5 | T001, T022, T033 | T009 |
-| RF-6 | T018, T022, T033 | T004, T010 |
+| RF-6 | T018, T022, T033, T045 | T004, T010 |
 | RF-7 | T001, T022, T033 | T010 |
-| RF-8 | T018, T033 | T004 |
-| RF-9 | T018, T023, T033, T037 | T004, T011 |
-| RF-10 | T001, T018, T024, T033, T036 | T005, T012, T014 |
-| RF-11 | T025, T034 | T009, T015 |
-| RF-12 | T039, T002, T026, T036 | T013, T017 |
-| RF-13 | T027, T029, T034 | T013 |
-| RF-14 | T023, T027, T035 | T011, T017 |
-| RF-15 | T027, T028, T035, T036 | T014 |
-| RF-16 | T027, T035 | T015 |
-| RF-17 | T029, T034 | T016 |
-| RF-18 | T029, T034 | T016 |
-| RF-19 | T030 | T016 |
+| RF-8 | T018, T033, T048 | T004 |
+| RF-9 | T018, T023, T033, T037, T040 | T004, T011 |
+| RF-10 | T001, T018, T024, T033, T036, T042 | T005, T012, T014 |
+| RF-11 | T025, T034, T045 | T009, T015 |
+| RF-12 | T039, T002, T026, T036, T043 | T013, T017 |
+| RF-13 | T027, T029, T034, T046, T048 | T013 |
+| RF-14 | T023, T027, T035, T048 | T011, T017 |
+| RF-15 | T027, T028, T035, T036, T041, T042, T048 | T014 |
+| RF-16 | T027, T035, T041, T048 | T015 |
+| RF-17 | T029, T034, T046, T048 | T016 |
+| RF-18 | T029, T034, T048 | T016 |
+| RF-19 | T030, T044 | T016 |
 
 ## Dependencias
 - Requiere 001 y 002. T002 y T003 dependen de T001; T002 depende de T039 (va antes, con otro número para no renumerar).
 - T018 antes que T022–T024. T023 antes que T026–T027. T028 depende de 001/T028.
 - Fase 4 depende de los endpoints de Fase 3.
+- Fase 6: T040 y T041 primero (defectos); T042 y T044 tocan la vista pública, una después de la otra.
