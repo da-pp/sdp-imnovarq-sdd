@@ -46,3 +46,10 @@
 - **Impacto si cambio de opinión:** bajo: una constante del barrido diario (T023) y `Sena.fijarRelativas`.
 - **Urgencia:** media: confirmar los 3 días con el estudio antes de producción.
 
+### [N-007] Ninguna cuota se habilita antes de pagar la seña
+- **Contexto:** 004/RF-6. La spec no dice qué pasa si llega la fecha o el hito de una cuota cuando la seña todavía no se pagó (la obra no existe).
+- **Opciones:** A) habilitarla igual / B) esperar a que la seña esté pagada; el barrido la habilita al día siguiente de pagarse si ya corresponde, y marcar un hito de evento antes responde CUOTA_NO_HABILITADA.
+- **Elegí:** B. No se le pide plata al cliente por una obra que aún no arrancó.
+- **Impacto si cambio de opinión:** bajo: el filtro `conSenaPagada` de `Disparadores`.
+- **Urgencia:** baja.
+
