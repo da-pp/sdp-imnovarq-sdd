@@ -16,7 +16,7 @@
 - [x] T008 [P] Tests de condiciones de inicio con puertos simulados; e2e inicio bloqueado y exitoso con evento `ObraIniciada` — archivos: `backend/test/e2e/obra-inicio.e2e-spec.ts` — cubre: RF-5
 - [x] T009 [P] e2e suspender y reanudar con motivo visible u oculto para el cliente — archivos: `backend/test/e2e/obra-suspension.e2e-spec.ts` — cubre: RF-6
 - [x] T010 [P] Tests del cálculo de saldo de cancelación por moneda; e2e propuesta y confirmación por Administración — archivos: `backend/test/e2e/obra-cancelacion.e2e-spec.ts` — cubre: RF-7
-- [ ] T011 [P] Tests de visibilidad de la carpeta de obra por perfil y del dashboard — archivos: `backend/test/visibilidad/obras.spec.ts` — cubre: RF-8
+- [x] T011 [P] Tests de visibilidad de la carpeta de obra por perfil y del dashboard — archivos: `backend/test/visibilidad/obras.spec.ts` — cubre: RF-8
 
 ## Fase 3 — Implementación núcleo
 - [x] T012 Módulo `obras`: máquina de estados y registro de cambios — archivos: `backend/src/modules/obras/` — cubre: RF-5, RF-6, RF-7
@@ -27,7 +27,7 @@
 - [x] T017 `CondicionesInicio` e inicio con evento `ObraIniciada` — archivos: `backend/src/modules/obras/inicio/` — cubre: RF-5
 - [x] T018 Suspender y reanudar con eventos — archivos: `backend/src/modules/obras/suspension/` — cubre: RF-6
 - [x] T019 Cancelación con liquidación por moneda y confirmación por Administración (recibo vía 004) — archivos: `backend/src/modules/obras/cancelacion/` — cubre: RF-7
-- [ ] T020 Consultas de carpeta de obra, lista y dashboard por perfil — archivos: `backend/src/modules/obras/consultas/` — cubre: RF-8
+- [x] T020 Consultas de carpeta de obra, lista y dashboard por perfil — archivos: `backend/src/modules/obras/consultas/` — cubre: RF-8
 
 ## Fase 4 — Integración (web)
 - [ ] T021 [P] Lista de obras como carpetas en un estante y carpeta de obra con pestañas por perfil — archivos: `web/app/obras/` — cubre: RF-8

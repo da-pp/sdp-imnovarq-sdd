@@ -128,3 +128,17 @@
 - **Impacto si cambio de opinión:** medio: el movimiento final es un endpoint más sobre la liquidación confirmada; la fórmula vive en `cancelacion/saldo.ts`.
 - **Urgencia:** media: **confirmar la fórmula (sobre todo el signo de «gastos del cliente») y cómo registrar la devolución o el cobro final con recibo**; también si las cuotas pendientes deberían anularse al cancelar.
 
+### [N-018] Pestañas de la carpeta por perfil y datos del resumen
+- **Contexto:** 005/CA-8.1 enumera las pestañas «según el perfil» sin decir cuáles ve cada uno. CA-8.2 y CA-8.4 piden avance e incidencias, que dependen de la 007 y la 012.
+- **Opciones:** A) derivarlas a mano de la matriz / B) mostrar todas y que cada pestaña responda 403.
+- **Elegí:** A (`obras/consultas/pestanas.ts`):
+  - **Arquitecta:** todas.
+  - **Administración:** Resumen, Presupuesto, Tareas, Pagos, Materiales, Incidencias y Documentos.
+  - **Diseñador:** Resumen, Diseño, Fotos, Documentos y Chat.
+  - **Cliente:** Resumen, Presupuesto, Diseño, Cronograma, Fotos, Pagos, Documentos y Chat.
+  - **Contacto:** lo mismo que el cliente, sin Chat.
+  - **Contratista:** Resumen, Cronograma, Tareas, Fotos, Materiales, Incidencias, Documentos y Chat.
+  - **Para todos:** Diseño aparece solo si la obra tiene diseño. Avance e incidencias vuelven en `null` hasta sus specs. Los «próximos hitos» son, por ahora, las próximas tres cuotas impagas.
+- **Impacto si cambio de opinión:** bajo: una tabla y su test de visibilidad.
+- **Urgencia:** baja.
+
