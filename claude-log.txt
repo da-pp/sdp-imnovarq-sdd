@@ -1,0 +1,13 @@
+﻿
+===== Ejecucion 2026-12-08 23:41 =====
+MODO PRUEBA
+Permission allow rule (..\..\.claude\settings.json): Bash(grep -bo 'data-screen-label=\\\\"[^\\\\]*\\\\"' toolu_01A6NapKLbMkAgkoUp8BVBrP.txt) has a wildcard before the rest of the command, so it also matches any options inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only use * after the subcommand.
+Permission deny rule (--disallowed-tools): Bash(git -C * push:*) mixes * with the trailing :* prefix syntax, so it is matched as a literal prefix (the * is not expanded) and will likely never match. Use Bash(git -C * push*) for wildcard matching.
+Permission deny rule (--disallowed-tools): Bash(git -C * reset --hard:*) mixes * with the trailing :* prefix syntax, so it is matched as a literal prefix (the * is not expanded) and will likely never match. Use Bash(git -C * reset --hard*) for wildcard matching.
+Permission deny rule (--disallowed-tools): Bash(git -C * clean:*) mixes * with the trailing :* prefix syntax, so it is matched as a literal prefix (the * is not expanded) and will likely never match. Use Bash(git -C * clean*) for wildcard matching.
+Permission deny rule (--disallowed-tools): Bash(git -C * branch -D:*) mixes * with the trailing :* prefix syntax, so it is matched as a literal prefix (the * is not expanded) and will likely never match. Use Bash(git -C * branch -D*) for wildcard matching.
+OK
+Fin prueba (codigo 0)
+
+===== Ejecucion 2026-12-08 23:42 =====
+Omitida: hubo actividad a las 23:40; la sesion anterior parece seguir activa.
