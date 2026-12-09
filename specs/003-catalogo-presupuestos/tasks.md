@@ -41,12 +41,12 @@
 - [x] T030 Aceptación posterior de partidas pendientes desde el portal del cliente — archivos: `backend/src/modules/presupuestos/partidas/` — cubre: RF-19
 
 ## Fase 4 — Integración (web)
-- [ ] T031 [P] Catálogo: rubros, ítems, aumento masivo con vista previa y selección de borradores — archivos: `web/app/(estudio)/catalogo/` — cubre: RF-1, RF-2
-- [ ] T032 [P] Plantillas y biblioteca de cláusulas — archivos: `web/app/(estudio)/catalogo/plantillas/` — cubre: RF-3, RF-4
-- [ ] T033 Editor de presupuesto de obra y de encargo con totales y margen en vivo, arrastrar y soltar, plan de cuotas — archivos: `web/app/(estudio)/presupuestos/[id]/` — cubre: RF-5, RF-6, RF-7, RF-8, RF-9, RF-10
-- [ ] T034 [P] Seguimiento: estado, aperturas, días de vigencia, comparar versiones, anular, regenerar — archivos: `web/app/(estudio)/presupuestos/` — cubre: RF-11, RF-13, RF-17, RF-18
-- [ ] T035 Vista pública mobile-first del cliente con aceptación (deslizar para confirmar), selección de partidas y pedir cambios — archivos: `web/app/p/[token]/` — cubre: RF-14, RF-15, RF-16
-- [ ] T036 e2e Playwright: armar, enviar, aceptar parcialmente y confirmar plan — archivos: `web/tests/presupuestos.spec.ts` — cubre: RF-10, RF-12, RF-15
+- [x] T031 [P] Catálogo: rubros, ítems, aumento masivo con vista previa y selección de borradores — archivos: `web/app/(estudio)/catalogo/` — cubre: RF-1, RF-2
+- [x] T032 [P] Plantillas y biblioteca de cláusulas — archivos: `web/app/(estudio)/catalogo/plantillas/` — cubre: RF-3, RF-4
+- [x] T033 Editor de presupuesto de obra y de encargo con totales y margen en vivo, arrastrar y soltar, plan de cuotas — archivos: `web/app/(estudio)/presupuestos/[id]/` — cubre: RF-5, RF-6, RF-7, RF-8, RF-9, RF-10
+- [x] T034 [P] Seguimiento: estado, aperturas, días de vigencia, comparar versiones, anular, regenerar — archivos: `web/app/(estudio)/presupuestos/` — cubre: RF-11, RF-13, RF-17, RF-18
+- [x] T035 Vista pública mobile-first del cliente con aceptación (deslizar para confirmar), selección de partidas y pedir cambios — archivos: `web/app/p/[token]/` — cubre: RF-14, RF-15, RF-16
+- [x] T036 e2e Playwright: armar, enviar, aceptar parcialmente y confirmar plan — archivos: `web/tests/presupuestos.spec.ts` — cubre: RF-10, RF-12, RF-15
 
 ## Fase 5 — Pulido
 - [ ] T037 [P] Regla de arquitectura (oxlint o test, D-015) que prohíbe devolver entidades de presupuesto sin serializador — archivos: `backend/test/arquitectura/` — cubre: RF-9
