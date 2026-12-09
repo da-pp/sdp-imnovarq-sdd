@@ -121,3 +121,10 @@
 - **Impacto si cambio de opinión:** bajo: una línea en `permisos/alcance/contacto.ts` y un test.
 - **Urgencia:** media: **confirmar si un contacto con permiso Completo debería poder cargar estos datos** (es probable que sí: suele ser la pareja del titular).
 
+### [N-017] Liquidación de cancelación: fórmula y movimiento final
+- **Contexto:** 005/CA-7.2 pide calcular el saldo por moneda y que Administración «registre la devolución o el cobro final, con recibo». La 004 no tiene un modelo de devolución, y un cobro final necesitaría una cuota nueva en un plan que la obra cancelada ya no sigue.
+- **Opciones:** A) inventar ahora un modelo de devolución y cuotas extra en la 004 / B) calcular, proponer y confirmar el saldo (PROPUESTA → CONFIRMADA, quién y cuándo), y dejar el registro del movimiento para una tarea nueva.
+- **Elegí:** B. Fórmula: saldo = cobrado (pagos validados de las cuotas del presupuesto, en esa moneda) − ejecutado − comprometido − gastos. Positivo: el estudio devuelve; negativo: cobro final. Las monedas salen del presupuesto y de su plan. Las cuotas pendientes de la obra cancelada no se tocan.
+- **Impacto si cambio de opinión:** medio: el movimiento final es un endpoint más sobre la liquidación confirmada; la fórmula vive en `cancelacion/saldo.ts`.
+- **Urgencia:** media: **confirmar la fórmula (sobre todo el signo de «gastos del cliente») y cómo registrar la devolución o el cobro final con recibo**; también si las cuotas pendientes deberían anularse al cancelar.
+
