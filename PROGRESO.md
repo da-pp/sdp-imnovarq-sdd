@@ -11,11 +11,10 @@ La rama nocturna sale de `main` en el SDD y de `003-catalogo-presupuestos` en B 
 - 003 H22 (W `e9eb3ff`), H23 y H24 (SDD `4f769cd`): retoques de texto de la verificación final.
 
 ## En curso
-- Esperando aprobación: spec 006 ajustada.
+- 006: spec y plan aprobados el 09/12; `tasks.md` con 40 tareas (rama `006-cronograma-gantt`). Siguiente: `/sdd-implement`.
 
 ## Próximas
-1. Merge de la rama (ver `REVISION-night-2026-12-08.md`).
-2. Spec 006: aprobar la spec ajustada y `/sdd-plan`.
+1. 006: implementar (empezando por T001 y los tests del motor).
 
 ## Notas para retomar
 - Playwright cambia las credenciales de desarrollo de la Arquitecta: después de correrlo, restaurarlas con
