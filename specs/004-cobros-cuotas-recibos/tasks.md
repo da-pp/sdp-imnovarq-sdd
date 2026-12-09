@@ -44,6 +44,13 @@
 - [x] T030 [P] Deslizar para confirmar en validar y registrar pago — archivos: `web/components/` — cubre: —
 - [x] T031 [P] Documentar endpoints en OpenAPI — archivos: `backend/src/modules/cobros/` — cubre: —
 
+## Fase 6 — Correcciones de la verificación (verification.md del 2026-12-09)
+- [x] T032 Auditar el alta y la edición de cuentas bancarias del estudio (antes y después; cambios de CBU) — archivos: `backend/src/modules/cobros/estado-de-cuenta/` — cubre: Constitución IV (H1)
+- [x] T033 Al quedar pagada una cuota (pago manual o validación de parte de los comprobantes), los comprobantes que siguen subidos se cierran solos con motivo — archivos: `backend/src/modules/cobros/` — cubre: CA-2.2, CA-4.1 (H2)
+- [x] T034 Indicador de ejecutado contra pagado: texto correcto para la Arquitecta y visible para el cliente en Mis pagos — archivos: `web/app/(estudio)/presupuestos/[id]/pagos/`, `web/app/(estudio)/mi-obra/pagos/` — cubre: CA-9.2, CA-9.3 (H3, H4)
+- [x] T035 Ajustes menores: rechazar todo lo de una cuota vencida la deja vencida; año del recibo en hora argentina; el rechazo también avisa al titular; Mis pagos de un contacto de varios clientes — archivos: `backend/src/modules/cobros/`, `web/app/(estudio)/mi-obra/pagos/` — cubre: CA-2.3, CA-5.1, CA-11.1 (H7, H8, H9, H11)
+- [x] T036 Test del tope de 10 MB del comprobante — archivos: `backend/test/e2e/comprobantes.e2e-spec.ts` — cubre: CA-1.2 (H12)
+
 ## Matriz de trazabilidad
 | Requisito | Tareas | Tests |
 |-----------|--------|-------|

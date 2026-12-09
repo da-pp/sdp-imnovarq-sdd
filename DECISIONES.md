@@ -224,3 +224,16 @@ Todo está en la rama `night/2026-12-08` de los tres repos, sin push. El detalle
 - **Impacto si cambio de opinión:** bajo en cada punto.
 - **Urgencia:** baja, salvo los puertos: **revisarlo al planificar la 007 y la 017.**
 
+### [N-021] Pendientes menores de la verificación de la 004
+- **Contexto:** la verificación de la 004 dejó hallazgos bajos que no se corrigieron en la fase 6.
+- **Elegí** dejarlos así, documentados:
+  - **H5:** `cobros.adicional-validado` se emite sin consumidor; lo consume la spec de adicionales (suma tareas e ítems a la obra).
+  - **H6:** el formato del número de recibo (`REC-AAAA-NNNN`) y la plantilla «oscura» son fijos; se configuran con la 020.
+  - **H10:** si la transición falla en carrera, el archivo ya subido queda sin referencia. Lo limpiará un barrido de huérfanos del módulo de archivos.
+  - **H11:** un contacto de varios clientes recibe VALIDACION en Mis pagos porque la web no manda `clienteId`. Falta un selector de cliente; hoy no hay contactos así.
+  - **H13:** idempotencia por `id` en el cuerpo y no por el header `Idempotency-Key` del plan §9. Las rutas de los tests difieren de `tasks.md`. La plantilla es `.ts` y no `.hbs`. Las transiciones `VENCIDA→EN_VALIDACION/PAGADA` faltan en `estados.md`.
+  - **H14:** la Arquitecta no tiene en la web la vista de morosos ni de pagos por cliente (el backend se lo permite).
+  - El cliente recibe ids internos de quien revisó o registró un pago (no son datos personales; se pueden quitar de la vista del cliente).
+- **Impacto si cambio de opinión:** bajo en cada punto.
+- **Urgencia:** baja; **H11 y H14 conviene resolverlos antes de dar acceso a contactos o a la Arquitecta en producción.**
+
