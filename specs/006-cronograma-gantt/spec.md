@@ -49,7 +49,7 @@ Qué ve y qué hace cada perfil en este módulo (detalle global en `.sdd/base/pe
 **Criterios de aceptación**
 - **CA-1.1** Al crearse la obra, se propone una tarea por rubro y ambiente del presupuesto aceptado. Esta spec crea la **tarea** con lo necesario para planificar (rubro, ambiente, ítems, duración, modalidad, contratista previsto). La 007 le suma la ejecución (estados, evidencias, aprobación, fechas reales) y la agrupación fina.
 - **CA-1.2** Duración en horas = Σ(cantidad / rendimiento) × 8. Si un ítem no tiene rendimiento, la tarea queda marcada "sin duración" y debo cargarla a mano.
-- **CA-1.3** Puedo ajustar cada duración y elegir por tarea si ocupa un **turno** (4 h/día) o el **día completo** (8 h/día). Ejemplo: 32 h en turno mañana = 8 días; en día completo = 4 días.
+- **CA-1.3** Puedo ajustar cada duración y elegir por tarea si ocupa un **turno** (4 h/día) o el **día completo** (8 h/día). Ejemplo, de lunes a viernes: 32 h en turno mañana = 8 días; en día completo = 4 días. Si hay un sábado en el medio, ese día suma 5 h (CA-1.6).
 - **CA-1.4** Se propone un orden por etapa por defecto del rubro (Demolición → Instalaciones → Terminaciones…) que puedo cambiar.
 - **CA-1.5** Cada tarea tiene una sola modalidad (turno mañana, turno tarde o día completo). Para combinar modalidades se divide en dos tareas.
 - **CA-1.6** El sábado, las tareas de turno mañana y de día completo trabajan las 5 h del único turno (08 a 13). Las de turno tarde no trabajan ese día.
@@ -174,3 +174,4 @@ Ejecución de tareas (007). Partes diarios (fase 2).
 | 2026-12-07 | Clarificación ronda 2 (asistente): sin tareas partidas, sábados 08 a 13 |
 | 2026-12-09 | Repaso contra 003-005 y decisiones del usuario (ver `repaso-previo.md`): tareas, ruido, sábados, feriados, armado, suspensión, hitos, diseñador; correcciones de texto |
 | 2026-12-09 | Aprobada por el usuario |
+| 2026-12-09 | Plan: el ejemplo de CA-1.3 aclara que vale de lunes a viernes |
