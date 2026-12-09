@@ -2,7 +2,8 @@
 
 - **Fecha:** 2026-12-09
 - **Rama:** `006-cronograma-gantt` (SDD, backend y web)
-- **Resultado global:** ⚠️ Cumple parcialmente. Ningún criterio «no cumple». Dos defectos de severidad media (H1 y H2, confirmados en el código) y dos huecos de alcance (H3, H4) deciden el cierre. Los diferidos a la 007 están decididos en plan §11 (S3, S8) y N-024.
+- **Resultado global (tras T041–T044):** ✅ Cumple. Los criterios restantes en ⚠️/⏸ dependen de la 007 o la 009 por decisión (N-026).
+- **Resultado de la primera pasada:** ⚠️ Cumple parcialmente. Ningún criterio «no cumple». Dos defectos de severidad media (H1 y H2, confirmados en el código) y dos huecos de alcance (H3, H4) deciden el cierre. Los diferidos a la 007 están decididos en plan §11 (S3, S8) y N-024.
 
 B = `sdp-imnovarq-backend`, W = `sdp-imnovarq-web`, `cron` = `B/src/modules/cronograma`, e2e = `B/test/e2e`.
 
@@ -108,3 +109,19 @@ web      npm test                                        158/158 (18 archivos)
 web      npm run lint · typecheck · build                 ok
 web      npx playwright test (archivo por archivo)        60/60 en 12 archivos; cronograma.spec.ts 5/5
 ```
+
+
+## Correcciones posteriores (T041–T044, 09/12/2026)
+| Hallazgo | Corrección | Evidencia |
+|----------|------------|-----------|
+| H1 | Eliminar una tarea con hito aprobado responde HITO_YA_APROBADO | B `40c6c86`; e2e `cronograma-hitos` (CA-9.2) |
+| H2 | Con la obra suspendida el cronograma se congela (no se edita ni recalcula); al reanudar se corre una sola vez. La web lo muestra de solo lectura | B `40c6c86`, W `0daaab5`; e2e `cronograma-cambios` (409 «congelado»), `cronograma-linea-base` (CA-7.2) |
+| H3, H6 | Diferidos a la 007 y la 009 | N-026 |
+| H4 | Hito y cuota en el editor de etapa → CA-9.1 ✅ | W `525b1c5`; Playwright «la etapa lleva su hito» |
+| H5 | Playwright con `page.mouse`: mover, estirar y enlazar → CA-3.1 y CA-6.2 ✅ | W `05fec3b` |
+| H7 | Auditoría `LINEA_BASE_CREADA` y `CRONOGRAMA_GENERADO` → RNF auditoría ✅ | B `ef9ac44`; e2e línea base y generación |
+| H8 | Rombos sin radio | W `5d9f9d1` |
+| H11 | Inicio previsto con el día de Argentina | B `ef9ac44` |
+| H17 | `obra.iniciada` sin descartes en el e2e de CA-7.1; títulos corregidos | B `ef9ac44` |
+
+Suite final: backend unit 439/439, e2e 848/848 (83 archivos), lint/prettier/tsc ok; web 158/158, lint/typecheck/build ok; Playwright 63/63 en 12 archivos (cronograma 8/8).
