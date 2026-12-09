@@ -231,3 +231,46 @@ Cambios pedidos, convertidos en tareas:
 - **Urgencia:** **alta para revisar**: el bug existía desde la 003; en producción, las cuotas de un cliente que abrió el link habrían tardado horas en aparecer.
 - **Revisión del usuario (09/12/2026):** aprobada, con la regla para las specs siguientes.
 
+
+### [N-023] Spec 006, T001: feriados precargados y permiso del diseñador
+- **Contexto:** la spec pide los feriados nacionales cargados (CA-2.1). Los trasladables dependen del decreto de cada año. Además, la matriz de base daba «—» al diseñador en etapas e hitos, y la spec le da lectura.
+- **Elegí:**
+  - La migración `20261210010000_cronograma` precarga 2026 y 2027: inamovibles, Carnaval y Viernes Santo calculados desde la Pascua, y trasladables según la ley 27.399 (Güemes 2026 al 15/6 y 2027 al 21/6; San Martín 2027 al 16/8; Diversidad 2027 al 11/10; Soberanía 2026 al 23/11). Sin días no laborables con fines turísticos. **Sistema tiene que revisarlos contra el decreto anual** desde la pantalla de feriados (T037).
+  - La misma migración pone `permitido = true` en la fila DISENADOR / `cronograma-etapas-hitos` / LEER. No distingue si Sistema la había editado: todavía no hay producción.
+- **Corrección de N-022:** los cinco tópicos `obra.*` **comparten** la clave `obra-<id>`, así que uno sin consumidor retiene a los siguientes de la misma obra. La 006 los consume a todos (plan §6).
+- **Impacto si cambio de opinión:** bajo (datos editables).
+- **Urgencia:** baja; revisar las fechas antes de producción.
+
+### [N-024] Spec 006, backend (T009-T029): criterios tomados al implementar
+- **Contexto:** al hacer el núcleo del backend aparecieron detalles que el plan no fijaba.
+- **Elegí:**
+  - **Corrección de T001:** `franjas_ruido` había quedado en `relevamientos`; va en `fichas_tecnicas` (B `352fb94`). La migración, sin aplicar en ninguna base, se corrigió en el mismo archivo.
+  - **Reanudación (CA-7.2):** son «pendientes» las tareas con inicio en el día de la suspensión o después. Se corren N días de obra (N = días de obra entre la suspensión y la reanudación) con una restricción «no antes de»; las que estaban en curso solo saltan el tramo bloqueado. Cuando la 007 dé estados reales, se puede afinar.
+  - **Alertas (CA-11.2):** se avisa al contratista previsto solo en obras **En curso**, en la mañana del día de obra anterior (o del primero que corra el job, sin repetir). En Pendiente de inicio no se avisa, porque la fecha de inicio todavía no es firme. CA-11.1 (atrasadas y por vencer) usa la misma marca de aviso y queda sin efecto hasta que la 007 dé estados.
+  - **Recálculos externos con conflictos** (feriados, ficha): se guardan igual y avisan a la Arquitecta (`CONFLICTO_CRONOGRAMA`). Si una tarea ya no entra (sin turnos), la obra queda como estaba y se registra un warning.
+  - **Permisos sin fila propia en la matriz:** `GET /feriados` (todo el personal, no el cliente), `GET /mi-agenda` (solo contratistas) y `GET …/hitos-cobro` (Arquitecta y Administración) validan el perfil en el servicio.
+  - **`GENERADOR_TAREAS`** queda definido con su implementación nula para la 007, pero la creación de la obra ya no lo llama: la 006 genera con `obra.creada`.
+  - **Commits:** T019, T020 y T021 comparten servicio y módulo y van en un commit (B `9912c83`); T024 y T025 comparten su e2e (T012) y van juntos (B `d6653eb`). Cada e2e va con la tarea que lo pone en verde.
+- **Impacto si cambio de opinión:** bajo.
+- **Urgencia:** media para la regla de reanudación y la de alertas, que son de negocio.
+
+### [N-025] Spec 006, web (T030-T039): criterios tomados al implementar
+- **Contexto:** la web del cronograma y su e2e pidieron detalles que el plan no fijaba.
+- **Elegí:**
+  - **Versión del cronograma:** si una simulación vuelve con CRONOGRAMA_MODIFICADO (otro cambio o un recálculo externo en el medio), la pantalla trae el cronograma nuevo y vuelve a simular la propuesta una vez; si vuelve a fallar, muestra el aviso. El aviso «Cambios guardados» sale recién después de recargar (W `23c3def`).
+  - **Pestaña Cronograma de la carpeta:** Arquitecta, Diseñador y Administración ven la línea de tiempo; la Arquitecta tiene además el enlace al Gantt, y Arquitecta y Administración las cuotas por hito. Al Contratista su inicio lo lleva a `/mi-agenda`.
+  - **Contratista de prueba:** `tests/e2e/crear-personal.mts` crea en cada corrida un contratista con 2FA por app y nombre único, para elegirlo en el Gantt. Las cuentas de prueba llevan teléfono para no caer en «completar datos».
+  - **API para Playwright:** con `start:dev` (watch), la preparación del e2e hace reiniciar la API y el primer login falla. Para correr Playwright conviene la API sin watch (`npm run start`), que es lo que levanta `playwright.config.ts` si no encuentra una.
+  - **Commits:** T031 y T032 separados aunque se escribieron juntos; T033 incluye los componentes compartidos de línea de tiempo y cuotas por hito, que usa T034.
+- **Impacto si cambio de opinión:** bajo.
+- **Urgencia:** baja.
+
+### [N-026] Spec 006, verificación: qué se corrige ahora y qué espera a otras specs
+- **Contexto:** `/sdd-verify` de la 006 (`specs/006-cronograma-gantt/verification.md`) dejó 19 hallazgos, sin criterios incumplidos. El usuario aprobó el 09/12 corregir los importantes antes del merge.
+- **Elegí:**
+  - **Ahora (T041–T044):** H1, H2, H4, H5, H7, H8, H11 y H17.
+  - **CA-6.4 (H3):** el desvío se mide entre el plan vigente y la línea base. El desvío contra lo **real** llega con la 007, que da las fechas reales (`EJECUCION_TAREAS.fechasReales`); igual que el % de avance (S8).
+  - **CA-4.2 (H6):** el recálculo cuando una entrega se atrasa lo dispara la 009 (entregas), llamando a `CambiosCronograma.recalcular`. Hoy el motor ya respeta la fecha de entrega.
+  - **Para su spec:** H10 (puerto de disponibilidad, 010), H12 (aviso de feriados del año siguiente, 020), H13 y H15 (avisos al contratista, con la 007), H16 (estados del hito, con la 007). H9, H14, H18 y H19 quedan como mejoras menores.
+- **Impacto si cambio de opinión:** bajo.
+- **Urgencia:** baja.

@@ -25,7 +25,7 @@ Alcance: el Diseñador y el Contratista solo ven obras asignadas; el Cliente sol
 | Obra y ficha técnica | E | L | P | L | P | — | Cli ve avance y fechas; Cont ve dirección y horarios de su tarea |
 | Checklist de datos del cliente | E | L | E | — | — | — | |
 | Cronograma (Gantt completo) | E | — | — | — | — | — | |
-| Cronograma (etapas e hitos) | E | — | L | P | P | — | Adm ve hitos de cobro; Cont ve agenda de sus tareas |
+| Cronograma (etapas e hitos) | E | L | L | P | P | — | Adm ve hitos de cobro; Cont ve agenda de sus tareas; Dis ve etapas y fecha estimada de sus obras, sin hitos (spec 006) |
 | Tareas | E | — | — | L | P | — | Cont: solo las suyas. Cli nunca ve tareas internas |
 | Evidencias (fotos de tareas) | A | P | P | — | P | — | Dis y Cli ven solo aprobadas; Cont las propias; Adm no ve fotos |
 | Diseño (versiones, marcadores) | A | E | A | — | — | — | Arq libera v1; Cli comenta y aprueba |
@@ -44,6 +44,8 @@ Alcance: el Diseñador y el Contratista solo ven obras asignadas; el Cliente sol
 | Dashboard global | L | — | — | — | — | — | |
 | Auditoría | L | — | — | — | — | E | Arq ve el detalle de cambios de permisos |
 | Configuración (parámetros, roles, plantillas, marca, integraciones) | L | — | — | — | — | E | Cambios de roles notifican a Arq de inmediato |
+
+**Feriados del cronograma (spec 006):** no son un recurso propio. Los edita quien tiene `configuracion` en E (Sis, en Sistema → Feriados) y los lee todo el personal; cada cambio recalcula las obras activas.
 
 ## 2. Documentos por carpeta (MVP §11.2, validada 04/12/2026)
 
