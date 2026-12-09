@@ -52,8 +52,8 @@
 - [x] T036 Test del tope de 10 MB del comprobante — archivos: `backend/test/e2e/comprobantes.e2e-spec.ts` — cubre: CA-1.2 (H12)
 
 ## Fase 7 — Pedidos de la revisión (N-021, 09/12/2026)
-- [ ] T037 Mis pagos de un contacto de varios clientes: elegir de qué cliente ver el estado de cuenta — archivos: `web/app/(estudio)/mi-obra/pagos/` — cubre: CA-11.1 (H11)
-- [ ] T038 La Arquitecta ve en la web los morosos y los pagos por cliente — archivos: `web/app/(estudio)/administracion/cobros/`, `web/lib/perfiles.ts` — cubre: spec §3 (H14)
+- [x] T037 Mis pagos de un contacto de varios clientes: elegir de qué cliente ver el estado de cuenta — archivos: `web/app/(estudio)/mi-obra/pagos/` — cubre: CA-11.1 (H11)
+- [x] T038 La Arquitecta ve en la web los morosos y los pagos por cliente — archivos: `web/app/(estudio)/administracion/cobros/`, `web/lib/perfiles.ts` — cubre: spec §3 (H14)
 
 ## Matriz de trazabilidad
 | Requisito | Tareas | Tests |
