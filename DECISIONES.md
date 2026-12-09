@@ -264,3 +264,13 @@ Cambios pedidos, convertidos en tareas:
   - **Commits:** T031 y T032 separados aunque se escribieron juntos; T033 incluye los componentes compartidos de línea de tiempo y cuotas por hito, que usa T034.
 - **Impacto si cambio de opinión:** bajo.
 - **Urgencia:** baja.
+
+### [N-026] Spec 006, verificación: qué se corrige ahora y qué espera a otras specs
+- **Contexto:** `/sdd-verify` de la 006 (`specs/006-cronograma-gantt/verification.md`) dejó 19 hallazgos, sin criterios incumplidos. El usuario aprobó el 09/12 corregir los importantes antes del merge.
+- **Elegí:**
+  - **Ahora (T041–T044):** H1, H2, H4, H5, H7, H8, H11 y H17.
+  - **CA-6.4 (H3):** el desvío se mide entre el plan vigente y la línea base. El desvío contra lo **real** llega con la 007, que da las fechas reales (`EJECUCION_TAREAS.fechasReales`); igual que el % de avance (S8).
+  - **CA-4.2 (H6):** el recálculo cuando una entrega se atrasa lo dispara la 009 (entregas), llamando a `CambiosCronograma.recalcular`. Hoy el motor ya respeta la fecha de entrega.
+  - **Para su spec:** H10 (puerto de disponibilidad, 010), H12 (aviso de feriados del año siguiente, 020), H13 y H15 (avisos al contratista, con la 007), H16 (estados del hito, con la 007). H9, H14, H18 y H19 quedan como mejoras menores.
+- **Impacto si cambio de opinión:** bajo.
+- **Urgencia:** baja.

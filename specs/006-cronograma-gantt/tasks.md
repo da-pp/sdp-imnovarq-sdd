@@ -52,6 +52,11 @@
 
 ## Fase 5 — Pulido
 - [x] T039 [P] Documentación: `.sdd/base/permisos.md` (Diseñador L en etapas e hitos), eventos nuevos y uso de `POST …/generar` para obras previas — archivos: `.sdd/base/permisos.md`, `specs/006-cronograma-gantt/plan.md` — cubre: —
+## Fase 6 — Correcciones de la verificación (09/12/2026)
+- [ ] T041 Hitos y reanudación (H1, H2): `eliminar` rechaza una tarea con hito aprobado o con cuota vinculada; la reanudación corre las pendientes desde el inicio de la línea base vigente, sin sumar sobre lo ya corrido; e2e de ambos casos — archivos: `backend/src/modules/cronograma/cambios/cambios.service.ts`, `backend/src/modules/cronograma/linea-base/linea-base.service.ts`, `backend/test/e2e/cronograma-hitos.e2e-spec.ts`, `backend/test/e2e/cronograma-linea-base.e2e-spec.ts` — cubre: RF-7, RF-9
+- [ ] T042 [P] Hito de etapa en la web (H4): nombre del hito y cuota en el editor de etapa — archivos: `web/app/(estudio)/obras/[id]/cronograma/panel.tsx` — cubre: RF-9
+- [ ] T043 Playwright con puntero (H5): arrastrar una barra, estirarla y crear una dependencia con `page.mouse` — archivos: `web/tests/cronograma.spec.ts` — cubre: RF-3, RF-6
+- [ ] T044 [P] Correcciones menores (H7, H8, H11, H17): auditar líneas base y generación manual; sin `rounded-full`; inicio previsto con la fecha de Argentina; e2e de `obra.iniciada` y títulos con su CA — archivos: `backend/src/modules/cronograma/linea-base/`, `backend/src/modules/cronograma/generacion/`, `backend/test/e2e/cronograma-*.e2e-spec.ts`, `web/app/(estudio)/obras/[id]/cronograma/gantt.tsx`, `web/components/obras/linea-de-tiempo.tsx` — cubre: RF-1, RF-7
 - [ ] T040 Suite completa (unit, e2e, lint, prettier, web, build) y `/sdd-verify` — archivos: — — cubre: todos
 
 ## Matriz de trazabilidad
@@ -76,5 +81,6 @@
 - Tests (T005–T016) antes que su implementación: T005 → T017; T006, T007 → T018; T008 → T019; T009 → T019, T022, T023; T010 → T020, T021; T011 → T020; T012 → T024, T025; T013 → T023; T014 → T026; T015 → T027; T016 → T028.
 - T017 → T018 → T020 → (T021, T023, T024, T025, T026, T027, T028). T019 depende de T020 (usa el recálculo). T022 depende de T020.
 - T029 después de T021–T028. T030 depende de T029. T031 → T032. T033–T037 dependen de T030. T038 depende de T031–T035.
+- T041–T044 después de la verificación; T043 depende de T042 solo por compartir la pantalla.
 - T040 al final.
 - **Camino crítico:** T001 → T005/T006 → T017 → T018 → T020 → T021 → T029 → T030 → T031 → T032 → T038 → T040.
