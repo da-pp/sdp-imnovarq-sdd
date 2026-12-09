@@ -4,6 +4,66 @@
 > Las decisiones ya aprobadas del proyecto están en `.sdd/base/decisiones.md` (D-001…D-026);
 > aquí la numeración es propia (N-001…) para no confundirlas.
 
+## Resumen para las 12:30 (09/12/2026)
+
+Todo está en la rama `night/2026-12-08` de los tres repos, sin push. El detalle de commits por tarea está en `PROGRESO.md`.
+
+**Estado de las verificaciones al cierre**
+- **Backend:** unit 374/374, e2e 778/778 (72 archivos), lint, prettier y OpenAPI regenerado.
+- **Web:** Vitest 144/144, lint, typecheck y build en verde.
+- **Playwright:** no se corrió (ver «Bloqueado»).
+
+### 1. Qué quedó hecho
+- **Spec 004 (cobros):** completa, salvo el Playwright T029 (escrito, sin correr).
+- **Spec 005, backend completo (T001–T020, T028):**
+  - creación automática de la obra al validarse la seña;
+  - ficha técnica con historial y adjuntos;
+  - equipo y diseñador;
+  - checklist del cliente, con recordatorios diarios y el puerto `ChecklistCompletoPort` para la 008;
+  - condiciones de inicio e inicio;
+  - suspender y reanudar;
+  - cancelación con saldo por moneda y confirmación de Administración;
+  - lista, carpeta por perfil y tablero.
+- **Spec 005, web (T021–T025, T027):**
+  - estante de obras y carpeta con pestañas;
+  - ficha editable;
+  - checklist de la Arquitecta y del cliente (mobile-first, con foto);
+  - panel de estado con «deslizar para confirmar»;
+  - tablero;
+  - «Mi obra» para el cliente.
+- **Arreglo de paso (T028):** los cuerpos multipart validados con Zod se publicaban en OpenAPI sin el campo de archivo. Se corrigió también la subida de comprobantes de la 004.
+
+### 2. Decisiones pendientes, por urgencia e impacto
+1. **N-013 (alta):** la base de desarrollo no tiene las migraciones de la 004 ni de la 005. Mientras falten, ni la 004 ni la 005 se pueden probar a mano, y no corren T029 ni T026. Lo tenés que correr vos: `npx prisma migrate deploy` contra `localhost:5432/innovarq`.
+2. **N-017 (media):** liquidación de cancelación.
+   - Confirmar la fórmula (saldo = cobrado − ejecutado − comprometido − gastos), sobre todo el signo de los gastos del cliente.
+   - Decidir cómo registrar la devolución o el cobro final con recibo; hoy solo se propone y se confirma.
+   - Decidir si las cuotas pendientes se anulan al cancelar.
+3. **N-016 (media):** hoy los contactos con permiso Completo no completan el checklist, por la regla de la 001. Probablemente deberían poder; el cambio es de una línea.
+4. **N-015 (media):** confirmar los artefactos que se generan por ambiente y que los encargos también abren una obra.
+5. **N-011 (media):** quién carga las cuentas bancarias del estudio.
+6. **N-004, N-010 (media/baja):** confirmar los 3 días de aviso y el umbral del 15 %.
+7. **N-009:** dejó de ser riesgo. La 005 ya consume `SenaValidada`, así que esos eventos no se van a dead letters.
+8. **N-018, N-012, N-014 (baja):** pestañas por perfil, ruta de pagos por presupuesto y carpetas de documentos hasta la 017.
+
+### 3. Bloqueado por vos
+- **Migrar la base de desarrollo (N-013).** Después:
+  1. Correr `npx playwright test tests/cobros.spec.ts tests/obras.spec.ts`.
+  2. Restaurar las credenciales de desarrollo con el script de siempre.
+  3. Limpiar `limite:*` en Redis.
+
+  Con eso se cierran T029 (004) y T026 (005).
+- **Revisar y mergear las ramas `night/2026-12-08`.** No hice push ni merge.
+
+### 4. Próximos pasos sugeridos
+1. Migrar la base de desarrollo y correr los dos Playwright.
+2. Responder N-017 y N-016; los dos son cambios chicos.
+3. Correr `/sdd-verify` de la 004 y de la 005.
+4. Seguir con la 006 (cronograma): completa los puertos `CRONOGRAMA_ARMADO` y la línea base al recibir `obra.iniciada`.
+5. Después, la 007: tareas, contratistas, avance y ejecutado para la liquidación.
+
+---
+
 ### [N-001] Tests de la Fase 2 junto con su implementación
 - **Contexto:** spec 004. En las specs anteriores los tests de la Fase 2 se commiteaban fallando («primero fallan») y la implementación venía después. La consigna de la noche pide correr tests y linter antes de cada commit y no marcar como hecho lo que no pasa.
 - **Opciones:** A) commitear los tests fallando, como antes / B) escribir el test, comprobar que falla, implementar y commitear juntos el test y su implementación (p. ej. «T005+T017»).

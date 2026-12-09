@@ -10,7 +10,7 @@ La rama nocturna sale de `main` en el SDD y de `003-catalogo-presupuestos` en B 
 - 003 H22 (W `e9eb3ff`), H23 y H24 (SDD `4f769cd`): retoques de texto de la verificación final.
 
 ## En curso
-- Corrida completa de e2e del backend y resumen para las 12:30.
+- Nada. Sesión cerrada; resumen arriba de DECISIONES.md.
 
 ## Próximas
 1. 004: T001 → T031, en el orden de tasks.md.
