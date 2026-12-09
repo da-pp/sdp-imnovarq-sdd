@@ -67,3 +67,10 @@
 - **Impacto si cambio de opinión:** bajo.
 - **Urgencia:** media: **antes de desplegar la 004 sin la 005**, decidir qué hacer con los SenaValidada que caigan en dead letters.
 
+### [N-010] Dónde vive el umbral de ejecutado contra pagado
+- **Contexto:** 004/CA-9.3 pide un umbral configurable; el plan lo pone en `parametros` (base de la spec 020), que todavía no existe.
+- **Opciones:** A) crear ya la tabla de parámetros (modelo de datos de la 020) / B) variable de entorno `COBROS_UMBRAL_ALERTA_PCT` (15 puntos por defecto) detrás de `ParametrosCobros`.
+- **Elegí:** B: no adelanto el modelo de la 020; cambiar de fuente es tocar una clase.
+- **Impacto si cambio de opinión:** bajo.
+- **Urgencia:** baja; **confirmar el 15 %** con el estudio. Además: la alerta se evalúa al registrarse cada pago (avisa una vez por pago que deje la diferencia sobre el umbral); con la 007 habrá que evaluarla también al certificar avance.
+
