@@ -5,12 +5,12 @@ La rama nocturna sale de `main` en el SDD y de `003-catalogo-presupuestos` en B 
 
 ## Completadas
 - 004 T002 (B `e4d38f5`), T003 (B `3534bcc`), T004+T016 (B `e841608`), T005 (B `58a6f43`), T006+T017 (B `3dfa97e`), T007+T020 (B `69cd7d6`), T008+T018 (B `7d29f7f`), T009+T019 (B `9c4c265`), T010+T021 (B `c56c50a`), T011+T022 (B `44c8abb`; más `4dc11e9` y su formato: timeout del e2e de PDF de la 003), T012+T023 (B `585587e`), T013+T024 (B `5ed3d82`), T014+T025 (B `ebcc095`), T015 (B `daab941`). Backend de la 004 completo. T031: sin commit propio, cada ruta se documentó al crearla (openapi.json regenerado en cada commit; 0 rutas de cobros sin summary ni respuesta 2xx; openapi y contrato e2e pasan). T026 (W `82e1457`). T027 (B `b4472a5` disparadorTipo en la cuota, W `981a9a8`). T028 (W `2f990c2`, en /presupuestos/[id]/pagos: N-012). T030: hecha dentro de T027 (Deslizar en validar y en registrar pago). T029: spec escrito (W `5e2bd06`), bloqueado por la migración de la 004 en la base de desarrollo (N-013); sin marcar.
-- 005 T001 (B `084ea27`), T002 (B `7c7cd26`; N-014).
+- 005 T001 (B `084ea27`), T002 (B `7c7cd26`; N-014), T003 (B `72294ff`), T012 (B `7efc9e4`).
 - 004 T001: modelo y migración `20261209010000_cobros` (B `26a5483`).
 - 003 H22 (W `e9eb3ff`), H23 y H24 (SDD `4f769cd`): retoques de texto de la verificación final.
 
 ## En curso
-- 005 T003: unit de la máquina de estados de la obra.
+- 005 T004+T013: creación de la obra por la seña validada.
 
 ## Próximas
 1. 004: T001 → T031, en el orden de tasks.md.
