@@ -167,6 +167,13 @@ Ejecución de tareas (007). Partes diarios (fase 2).
 - ¿Hitos y cuotas? → **Se elige la cuota** al marcar el hito (CA-9.1).
 - ¿Diseñador? → Ve en lectura las etapas y la fecha estimada de sus obras.
 
+### Clarificaciones (2026-12-09, plan)
+- ¿Qué ve el contratista previsto antes de aceptar la tarea (007)? → **Solo sus turnos con nombre de obra y fecha**, sin ficha ni dirección.
+- ¿Qué motivo ve el cliente cuando cambia la fecha de fin (CA-7.3)? → **Un texto por tipo** («Reprogramación por suspensión de la obra», «Adicional aprobado»); el motivo interno queda para el estudio.
+- ¿«El día anterior» (CA-11.2)? → **El día de obra anterior**: el sábado para una tarea del lunes.
+- ¿Hitos antes de la 007? → **La Arquitecta los aprueba a mano**; con la 007, aprobar la tarea hito lo dispara.
+- ¿Encargos sin rubros? → **Una tarea por partida, sin duración** (se carga a mano).
+
 ## Historial de cambios
 | Fecha | Cambio |
 |-------|--------|
@@ -175,3 +182,4 @@ Ejecución de tareas (007). Partes diarios (fase 2).
 | 2026-12-09 | Repaso contra 003-005 y decisiones del usuario (ver `repaso-previo.md`): tareas, ruido, sábados, feriados, armado, suspensión, hitos, diseñador; correcciones de texto |
 | 2026-12-09 | Aprobada por el usuario |
 | 2026-12-09 | Plan: el ejemplo de CA-1.3 aclara que vale de lunes a viernes |
+| 2026-12-09 | Clarificaciones del plan: contratista previsto, motivo para el cliente, aviso del día anterior, hitos manuales, encargos |

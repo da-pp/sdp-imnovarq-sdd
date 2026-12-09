@@ -183,8 +183,8 @@ Una migración aditiva `2026121000xxxx_cronograma`:
 ## 10. Excepciones a la constitución
 - **VIII (configurable):** los turnos (08–12, 14–18, sábado 08–13) son fijos por decisión explícita de la spec (CA-2.2, D-009). Los feriados sí son configurables y los umbrales de alertas van por variables de entorno hasta la 020.
 
-## 11. Supuestos de diseño (a confirmar con el plan)
-Huecos que el diseño necesita cerrar; se aplican estas propuestas salvo que se decida otra cosa:
+## 11. Supuestos de diseño
+S1, S2, S3, S4 y S8 los confirmó el usuario el 09/12 (clarificaciones del plan en la spec); el resto son reglas técnicas del diseño:
 - **S1. Aprobación de hitos antes de la 007:** la Arquitecta aprueba a mano (tarea o etapa); con la 007, aprobar la tarea hito lo dispara solo.
 - **S2. Encargos** (presupuestos sin rubros ni ítems): una tarea por partida, sin rubro y sin duración (se carga a mano).
 - **S3. Contratista previsto:** no le abre la obra; `obrasDeContratista` y la agenda lo muestran recién cuando la 007 registre la aceptación. Hasta entonces la agenda muestra sus turnos previstos solo con nombre de obra y fecha, sin ficha ni dirección.
