@@ -4,3 +4,24 @@
 > Las decisiones ya aprobadas del proyecto están en `.sdd/base/decisiones.md` (D-001…D-026);
 > aquí la numeración es propia (N-001…) para no confundirlas.
 
+### [N-001] Tests de la Fase 2 junto con su implementación
+- **Contexto:** spec 004. En las specs anteriores los tests de la Fase 2 se commiteaban fallando («primero fallan») y la implementación venía después. La consigna de la noche pide correr tests y linter antes de cada commit y no marcar como hecho lo que no pasa.
+- **Opciones:** A) commitear los tests fallando, como antes / B) escribir el test, comprobar que falla, implementar y commitear juntos el test y su implementación (p. ej. «T005+T017»).
+- **Elegí:** B. Mantiene el test primero (se comprueba que falla antes de implementar) y cada commit queda en verde.
+- **Impacto si cambio de opinión:** bajo. Solo cambia cómo se agrupan los commits; el código es el mismo.
+- **Urgencia:** no.
+
+### [N-002] Numeración de recibos en una tabla nueva; los presupuestos no se migran
+- **Contexto:** 004/T001-T002. El plan pide `secuencias_numeracion(tipo, anio, ultimo)` «compartida con presupuestos», pero la 003 ya numera con `numeracion_presupuestos(anio, ultimo)` y hay datos.
+- **Opciones:** A) crear `secuencias_numeracion` solo para los tipos nuevos (REC) / B) crearla y migrar los presupuestos a ella, con migración de datos.
+- **Elegí:** A. No toca datos existentes ni código de la 003; unificar después es una migración chica (copiar filas con `tipo = 'PRE'`).
+- **Impacto si cambio de opinión:** bajo: una migración de datos y cambiar `siguienteNumero` de la 003.
+- **Urgencia:** no.
+
+### [N-003] Cobros por presupuesto hasta que existan las obras (spec 005)
+- **Contexto:** 004. El plan expone `GET /obras/{id}/estado-de-cuenta`, `PUT /obras/{id}/plan-cuotas` y `GET /obras/{id}/ejecutado-vs-pagado`, y suma el plan de la obra con sus adicionales. Las obras llegan con la 005, todavía no implementada.
+- **Opciones:** A) esperar a la 005 / B) colgar cuotas, estado de cuenta, plan en curso e indicador del presupuesto aceptado (`/presupuestos/{id}/…`), con `cuotas.obra_id` nulo hasta la 005 / C) crear una tabla de obras mínima ahora.
+- **Elegí:** B. Es lo que el modelo del plan ya prevé (`cuotas.presupuesto_id` + `obra_id` nullable) y no adelanta decisiones de la 005. Con la 005 se agregan las rutas por obra, que agrupan los presupuestos de la obra (presupuesto + adicionales), y la suma del plan en curso pasa a ser la de la obra.
+- **Impacto si cambio de opinión:** medio: rutas nuevas por obra en la 005 (las de presupuesto pueden quedar) y ajustar la validación de suma del plan en curso.
+- **Urgencia:** no bloquea la 004; la 005 debe retomarlo.
+

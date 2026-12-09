@@ -4,7 +4,7 @@
 - **Leyenda:** `[P]` paralelizable · `cubre:` requisitos trazados · rutas: `backend/`, `web/`
 
 ## Fase 1 — Preparación
-- [ ] T001 Modelo Prisma de cuotas, comprobantes, pagos, recibos, cambios del plan y cuentas bancarias del estudio — archivos: `backend/prisma/schema.prisma` — cubre: RF-1, RF-2, RF-5, RF-7, RF-10
+- [x] T001 Modelo Prisma de cuotas, comprobantes, pagos, recibos, cambios del plan y cuentas bancarias del estudio — archivos: `backend/prisma/schema.prisma` — cubre: RF-1, RF-2, RF-5, RF-7, RF-10
 - [ ] T002 [P] Plantilla HTML de recibo y numeración `REC-AAAA-NNNN` sobre la secuencia común — archivos: `backend/templates/recibo-oscura.hbs`, `backend/src/modules/numeracion/` — cubre: RF-5
 - [ ] T003 [P] Puertos `HitosPort` y `AvanceCertificadoPort` con implementación nula — archivos: `backend/src/modules/cobros/puertos/` — cubre: RF-6, RF-9
 
