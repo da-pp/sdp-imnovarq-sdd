@@ -196,3 +196,9 @@ S1, S2, S3, S4 y S8 los confirmó el usuario el 09/12 (clarificaciones del plan 
 - **S9. Línea base por adicional:** alta manual con motivo, hasta que exista la spec de adicionales.
 - **S10. Feriados que cambian:** se recalcula el plan vigente; las líneas base no se tocan.
 - **Corrección de la spec:** el ejemplo de CA-1.3 vale de lunes a viernes; con sábado en el medio, el día completo usa 5 h ese día.
+
+## 12. Notas de implementación (T039)
+- **Obras previas a la 006:** su `obra.creada` se descartó sin consumidor. Se generan desde la pestaña Cronograma de la carpeta → «Abrir el Gantt» → «Generar desde el presupuesto» (`POST /obras/{id}/cronograma/generar`, devuelve CRONOGRAMA_YA_GENERADO si ya tiene tareas) o, en lote, con `outbox:reprocesar` (N-009).
+- **Eventos nuevos:** `obras.ficha-horarios-cambiados` (clave `ficha-<id>`, lo emite la ficha al cambiar horarios o `franjasRuido`), `cronograma.tareas-movidas`, `cronograma.fin-cambiado`, `cronograma.feriados-cambiados` y `cronograma.hito-aprobado` (lo consume Cobros con `cobros-hitos` para habilitar la cuota). Los cinco `obra.*` tienen consumidor `cronograma`.
+- **Permisos:** el Diseñador lee etapas y fecha estimada (sin hitos) desde la pestaña Cronograma; Administración, además, las cuotas por hito. Feriados: fila nueva en `.sdd/base/permisos.md`.
+- **Web:** el Gantt simula cada cambio (`simular: true`) antes de confirmar; si la versión cambió entre medio (CRONOGRAMA_MODIFICADO), trae la nueva y vuelve a simular una vez. El Contratista entra a `/mi-agenda`; la Arquitecta tiene `/cronograma/semana`.

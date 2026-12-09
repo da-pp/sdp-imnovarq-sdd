@@ -11,10 +11,10 @@ La rama nocturna sale de `main` en el SDD y de `003-catalogo-presupuestos` en B 
 - 003 H22 (W `e9eb3ff`), H23 y H24 (SDD `4f769cd`): retoques de texto de la verificación final.
 
 ## En curso
-- 006 (rama `006-cronograma-gantt` en los tres repos): T001 (B `0e36aa9`; migración `20261210010000_cronograma`, sin aplicar en desarrollo; N-023), T002 (B `2147478`, `5d3353d`), T003 (B `b301441`), T004 (B `8ba492d`), T005+T017 (B `704c81c`), T006+T007+T018 (B `f26495e`), T008 (B `fe74f1d`; reglas puras de T019). T019-T021 (B `9912c83`; e2e T009, T010), T022 (B `c19b13e`), T023 (B `3a96c69`; e2e T013), T024+T025 (B `d6653eb`; e2e T012), T026 (B `228cc82`; e2e T014), T027 (B `fae2487`; e2e T015), T028 (B `5867d4e`; e2e T016), T011 (B `7c72c94`), T029 (B `c5af392`); corrección de T001 (B `352fb94`; N-024). Backend: unit 439, e2e 848 (83 archivos). Siguiente: web (T030-T038).
+- 006 (rama `006-cronograma-gantt` en los tres repos): T001 (B `0e36aa9`; migración `20261210010000_cronograma`, sin aplicar en desarrollo; N-023), T002 (B `2147478`, `5d3353d`), T003 (B `b301441`), T004 (B `8ba492d`), T005+T017 (B `704c81c`), T006+T007+T018 (B `f26495e`), T008 (B `fe74f1d`; reglas puras de T019). T019-T021 (B `9912c83`; e2e T009, T010), T022 (B `c19b13e`), T023 (B `3a96c69`; e2e T013), T024+T025 (B `d6653eb`; e2e T012), T026 (B `228cc82`; e2e T014), T027 (B `fae2487`; e2e T015), T028 (B `5867d4e`; e2e T016), T011 (B `7c72c94`), T029 (B `c5af392`); corrección de T001 (B `352fb94`; N-024). Backend: unit 439, e2e 848 (83 archivos). Migración `20261210010000_cronograma` aplicada en desarrollo el 09/12. Web: T030 (W `74f5e26`), T031 (W `34f10e3`), T032 (W `81b0356`, `23c3def`), T033 (W `e08efad`), T034 (W `76db58a`), T035 (W `9351bc7`), T036 (W `849ed8c`), T037 (W `753ecf2`), T038 (W `7a172fd`; Playwright cronograma 5/5), T039 (documentación, N-025). Siguiente: T040.
 
 ## Próximas
-1. 006: web (T030-T038), documentación (T039) y verificación (T040).
+1. 006: T040 (suite completa y /sdd-verify).
 
 ## Notas para retomar
 - Playwright cambia las credenciales de desarrollo de la Arquitecta: después de correrlo, restaurarlas con

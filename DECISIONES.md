@@ -253,3 +253,14 @@ Cambios pedidos, convertidos en tareas:
   - **Commits:** T019, T020 y T021 comparten servicio y módulo y van en un commit (B `9912c83`); T024 y T025 comparten su e2e (T012) y van juntos (B `d6653eb`). Cada e2e va con la tarea que lo pone en verde.
 - **Impacto si cambio de opinión:** bajo.
 - **Urgencia:** media para la regla de reanudación y la de alertas, que son de negocio.
+
+### [N-025] Spec 006, web (T030-T039): criterios tomados al implementar
+- **Contexto:** la web del cronograma y su e2e pidieron detalles que el plan no fijaba.
+- **Elegí:**
+  - **Versión del cronograma:** si una simulación vuelve con CRONOGRAMA_MODIFICADO (otro cambio o un recálculo externo en el medio), la pantalla trae el cronograma nuevo y vuelve a simular la propuesta una vez; si vuelve a fallar, muestra el aviso. El aviso «Cambios guardados» sale recién después de recargar (W `23c3def`).
+  - **Pestaña Cronograma de la carpeta:** Arquitecta, Diseñador y Administración ven la línea de tiempo; la Arquitecta tiene además el enlace al Gantt, y Arquitecta y Administración las cuotas por hito. Al Contratista su inicio lo lleva a `/mi-agenda`.
+  - **Contratista de prueba:** `tests/e2e/crear-personal.mts` crea en cada corrida un contratista con 2FA por app y nombre único, para elegirlo en el Gantt. Las cuentas de prueba llevan teléfono para no caer en «completar datos».
+  - **API para Playwright:** con `start:dev` (watch), la preparación del e2e hace reiniciar la API y el primer login falla. Para correr Playwright conviene la API sin watch (`npm run start`), que es lo que levanta `playwright.config.ts` si no encuentra una.
+  - **Commits:** T031 y T032 separados aunque se escribieron juntos; T033 incluye los componentes compartidos de línea de tiempo y cuotas por hito, que usa T034.
+- **Impacto si cambio de opinión:** bajo.
+- **Urgencia:** baja.

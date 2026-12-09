@@ -40,18 +40,18 @@
 - [x] T029 Exportar OpenAPI con summary y respuestas de cada ruta nueva — archivos: `backend/openapi.json` — cubre: —
 
 ## Fase 4 — Integración (web)
-- [ ] T030 Tipos y helpers: `npm run api:generar`; `lib/cronograma.ts` (modalidades, turnos, textos, desvíos) con tests — archivos: `web/lib/api/`, `web/lib/cronograma.ts`, `web/tests/unit/cronograma.test.ts` — cubre: RF-6, RF-8
-- [ ] T031 Gantt de la Arquitecta: grilla por día, barras por etapa, contratista y estado, dependencias en SVG, ruta crítica, desvío contra línea base — archivos: `web/app/(estudio)/obras/[id]/cronograma/gantt.tsx` — cubre: RF-6 (CA-6.1, 6.3, 6.4)
-- [ ] T032 Edición del Gantt: arrastrar y estirar con Pointer Events, crear dependencias, teclado, panel lateral (duración, modalidad, ruidosa, contratista, hito con cuota, etapa), `simular` con debounce y conflictos — archivos: `web/app/(estudio)/obras/[id]/cronograma/` — cubre: RF-1, RF-3, RF-5, RF-6 (CA-6.2), RF-8 (CA-8.2), RF-9 (CA-9.1)
-- [ ] T033 [P] Línea base e hitos en la carpeta: historial, alta manual con motivo, aprobar hito; hitos de cobro para Administración; línea de tiempo para el diseñador — archivos: `web/app/(estudio)/obras/[id]/cronograma/` — cubre: RF-7, RF-9 (CA-9.2, 9.3)
-- [ ] T034 [P] Portal del cliente: línea de tiempo por etapas, hitos, fecha estimada y motivo del cambio — archivos: `web/app/(estudio)/mi-obra/cronograma/` — cubre: RF-7 (CA-7.3), RF-8 (CA-8.3)
-- [ ] T035 [P] Agenda del contratista, mobile-first — archivos: `web/app/(estudio)/mi-agenda/` — cubre: RF-10
-- [ ] T036 [P] Semana de la Arquitecta con obras y citas — archivos: `web/app/(estudio)/cronograma/semana/` — cubre: RF-6 (CA-6.5)
-- [ ] T037 [P] Feriados para Sistema y franjas de ruido en la ficha — archivos: `web/app/sistema/feriados/`, `web/app/(estudio)/obras/[id]/ficha/` — cubre: RF-2
-- [ ] T038 e2e Playwright: la Arquitecta mueve una tarea en el Gantt y ve la cascada; el cliente ve su línea de tiempo; el contratista ve su agenda en celular — archivos: `web/tests/cronograma.spec.ts` — cubre: RF-6, RF-8, RF-10
+- [x] T030 Tipos y helpers: `npm run api:generar`; `lib/cronograma.ts` (modalidades, turnos, textos, desvíos) con tests — archivos: `web/lib/api/`, `web/lib/cronograma.ts`, `web/tests/unit/cronograma.test.ts` — cubre: RF-6, RF-8
+- [x] T031 Gantt de la Arquitecta: grilla por día, barras por etapa, contratista y estado, dependencias en SVG, ruta crítica, desvío contra línea base — archivos: `web/app/(estudio)/obras/[id]/cronograma/gantt.tsx` — cubre: RF-6 (CA-6.1, 6.3, 6.4)
+- [x] T032 Edición del Gantt: arrastrar y estirar con Pointer Events, crear dependencias, teclado, panel lateral (duración, modalidad, ruidosa, contratista, hito con cuota, etapa), `simular` con debounce y conflictos — archivos: `web/app/(estudio)/obras/[id]/cronograma/` — cubre: RF-1, RF-3, RF-5, RF-6 (CA-6.2), RF-8 (CA-8.2), RF-9 (CA-9.1)
+- [x] T033 [P] Línea base e hitos en la carpeta: historial, alta manual con motivo, aprobar hito; hitos de cobro para Administración; línea de tiempo para el diseñador — archivos: `web/app/(estudio)/obras/[id]/cronograma/` — cubre: RF-7, RF-9 (CA-9.2, 9.3)
+- [x] T034 [P] Portal del cliente: línea de tiempo por etapas, hitos, fecha estimada y motivo del cambio — archivos: `web/app/(estudio)/mi-obra/cronograma/` — cubre: RF-7 (CA-7.3), RF-8 (CA-8.3)
+- [x] T035 [P] Agenda del contratista, mobile-first — archivos: `web/app/(estudio)/mi-agenda/` — cubre: RF-10
+- [x] T036 [P] Semana de la Arquitecta con obras y citas — archivos: `web/app/(estudio)/cronograma/semana/` — cubre: RF-6 (CA-6.5)
+- [x] T037 [P] Feriados para Sistema y franjas de ruido en la ficha — archivos: `web/app/sistema/feriados/`, `web/app/(estudio)/obras/[id]/ficha/` — cubre: RF-2
+- [x] T038 e2e Playwright: la Arquitecta mueve una tarea en el Gantt y ve la cascada; el cliente ve su línea de tiempo; el contratista ve su agenda en celular — archivos: `web/tests/cronograma.spec.ts` — cubre: RF-6, RF-8, RF-10
 
 ## Fase 5 — Pulido
-- [ ] T039 [P] Documentación: `.sdd/base/permisos.md` (Diseñador L en etapas e hitos), eventos nuevos y uso de `POST …/generar` para obras previas — archivos: `.sdd/base/permisos.md`, `specs/006-cronograma-gantt/plan.md` — cubre: —
+- [x] T039 [P] Documentación: `.sdd/base/permisos.md` (Diseñador L en etapas e hitos), eventos nuevos y uso de `POST …/generar` para obras previas — archivos: `.sdd/base/permisos.md`, `specs/006-cronograma-gantt/plan.md` — cubre: —
 - [ ] T040 Suite completa (unit, e2e, lint, prettier, web, build) y `/sdd-verify` — archivos: — — cubre: todos
 
 ## Matriz de trazabilidad

@@ -26,6 +26,7 @@ Alcance: el Diseñador y el Contratista solo ven obras asignadas; el Cliente sol
 | Checklist de datos del cliente | E | L | E | — | — | — | |
 | Cronograma (Gantt completo) | E | — | — | — | — | — | |
 | Cronograma (etapas e hitos) | E | L | L | P | P | — | Adm ve hitos de cobro; Cont ve agenda de sus tareas; Dis ve etapas y fecha estimada de sus obras, sin hitos (spec 006) |
+| Feriados del cronograma | L | L | — | L | L | E | Sis los edita en Sistema → Feriados (permiso `configuracion`); cada cambio recalcula las obras activas (spec 006) |
 | Tareas | E | — | — | L | P | — | Cont: solo las suyas. Cli nunca ve tareas internas |
 | Evidencias (fotos de tareas) | A | P | P | — | P | — | Dis y Cli ven solo aprobadas; Cont las propias; Adm no ve fotos |
 | Diseño (versiones, marcadores) | A | E | A | — | — | — | Arq libera v1; Cli comenta y aprueba |
