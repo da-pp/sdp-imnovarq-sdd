@@ -73,4 +73,6 @@ Recuento: ✅ 25 · ⚠️ 6 · ❔ 1 (no verificable) · ❌ 0.
 | T035 (H7–H9) | B `ed23ce9` | ✅ e2e `validacion` (vencida y aviso al titular); H8 sin test propio |
 | T036 (H12) | B `c459658` | ✅ e2e `comprobantes` (10 MB, +1 byte, 413) |
 
-**Resultado tras la fase 6:** ✅ cumple en todo lo que depende de esta spec. Lo parcial que queda espera a otras specs (CA-1.3 → 018, CA-3.3 → adicionales, CA-3.4 → 006, CA-5.1 → 020, CA-9.1 → 007). T029 (Playwright): ver PROGRESO.md.
+**Resultado tras la fase 6:** ✅ cumple en todo lo que depende de esta spec. Lo parcial que queda espera a otras specs (CA-1.3 → 018, CA-3.3 → adicionales, CA-3.4 → 006, CA-5.1 → 020, CA-9.1 → 007). T029 (Playwright) pasa con la base de desarrollo migrada (W `07e719b`). Al correrlo aparecieron dos bugs, ya corregidos:
+- Las cuotas no se creaban si el cliente abría el link antes de aceptar (B `fc233e4`, N-022).
+- El panel y morosos mostraban al cliente solo con el nombre de pila (B `a2a83b0`).

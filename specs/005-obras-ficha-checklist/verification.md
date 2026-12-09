@@ -112,4 +112,4 @@ Playwright: no ejecutado (N-013).
 - CA-8.2 y CA-8.4: avance e incidencias (007 y 012).
 - CA-7.2: movimiento final con recibo (N-017).
 
-Queda abierta T026 (Playwright), a la espera de N-013.
+T026 (Playwright) pasa con la base de desarrollo migrada (W `07e719b`).

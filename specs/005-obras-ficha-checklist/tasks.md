@@ -35,7 +35,7 @@
 - [x] T023 [P] Checklist: edición de la Arquitecta y carga mobile-first del cliente — archivos: `web/app/obras/[id]/checklist/`, `web/app/mi-obra/checklist/` — cubre: RF-4
 - [x] T024 Panel de inicio con condiciones y links; suspender, reanudar y cancelar con deslizar para confirmar — archivos: `web/app/obras/[id]/estado/` — cubre: RF-5, RF-6, RF-7
 - [x] T025 [P] Dashboard global de la Arquitecta — archivos: `web/app/dashboard/` — cubre: RF-8
-- [ ] T026 e2e Playwright: seña validada crea la obra y la Arquitecta ve las condiciones de inicio — archivos: `web/tests/obras.spec.ts` — cubre: RF-1, RF-5 — escrita (W `64e0444`), sin correr: falta migrar la base de desarrollo (N-013)
+- [x] T026 e2e Playwright: seña validada crea la obra y la Arquitecta ve las condiciones de inicio — archivos: `web/tests/obras.spec.ts` — cubre: RF-1, RF-5 — escrita (W `64e0444`), sin correr: falta migrar la base de desarrollo (N-013)
 
 ## Fase 5 — Pulido
 - [x] T027 [P] Estados vacíos y lenguaje sin jerga para el cliente en el resumen ("Tu obra va al 62%") — archivos: `web/app/mi-obra/` — cubre: RF-8

@@ -155,6 +155,7 @@ Todo está en la rama `night/2026-12-08` de los tres repos, sin push. El detalle
 - **Para destrabar:** en el backend, `npx prisma migrate deploy`; después `npx playwright test tests/cobros.spec.ts` en la web; al terminar, restaurar las credenciales de la Arquitecta de prueba y limpiar `limite:*` en Redis.
 - **Impacto si cambio de opinión:** ninguno sobre el código.
 - **Urgencia:** alta: sin la migración, la 004 no se puede probar a mano en desarrollo.
+- **Resuelta (2026-12-09):** con la aprobación del usuario se aplicaron `20261209010000_cobros`, `20261209060000_obras` y `20261209120000_checklist_recordatorios` a la base de desarrollo (`prisma migrate deploy`). La suite Playwright pasa entera (55 tests). Hay que correr archivo por archivo, limpiando `limite:*` entre uno y otro: en una sola corrida salta el límite de login.
 
 ### [N-014] Carpetas fijas de documentos de la obra (CA-1.2) hasta la 017
 - **Contexto:** 005/CA-1.2 pide crear las carpetas fijas y archivar presupuesto, constancia y comprobante de la seña; el plan dice "módulo mínimo de documentos" pero no hay modelo de carpetas (llega con la 017) y el PDF del presupuesto no es un `Archivo`.
@@ -237,3 +238,11 @@ Todo está en la rama `night/2026-12-08` de los tres repos, sin push. El detalle
 - **Impacto si cambio de opinión:** bajo en cada punto.
 - **Urgencia:** baja; **H11 y H14 conviene resolverlos antes de dar acceso a contactos o a la Arquitecta en producción.**
 
+
+### [N-022] Eventos del outbox sin consumidor que traban a otros de la misma clave
+- **Contexto:** el Playwright de la 004 (T029) encontró que las cuotas no se creaban si el cliente abría el link antes de aceptar. El relay de `@nestjs/outbox` entrega en orden por clave. `presupuesto.visto` (003) no tenía consumidor y comparte la clave del presupuesto con `presupuesto.aceptado`, así que se reintentaba hasta 20 veces y retenía la aceptación. Los e2e no lo veían porque aceptaban sin abrir el link.
+- **Opciones:** A) cambiar la clave de `visto` / B) un consumidor que dé por recibidos los tópicos de la 003 que todavía nadie usa.
+- **Elegí:** B, en `presupuestos/eventos-sin-consumidor.ts` (B `fc233e4`), para `visto`, `cambios-solicitados` y `vencido`. La clave sigue siendo la del presupuesto: el orden importará cuando la 018 los consuma. Agregué un e2e que abre el link y después acepta.
+- **Regla para las specs siguientes:** todo tópico nuevo tiene consumidor o usa una clave propia (como hacen cobros y obras, N-009). Los de obras (`obra.*`) y `cobros.adicional-validado` tienen clave propia y no traban a nadie, pero terminan en `dead_letters` hasta que alguien los consuma.
+- **Impacto si cambio de opinión:** bajo.
+- **Urgencia:** **alta para revisar**: el bug existía desde la 003; en producción, las cuotas de un cliente que abrió el link habrían tardado horas en aparecer.
