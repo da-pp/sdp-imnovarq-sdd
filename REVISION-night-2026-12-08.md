@@ -16,8 +16,8 @@ En el repo SDD la rama sale de `main` y no depende de las otras.
 | Repo | Commits | Cambios |
 |---|---|---|
 | SDD | 41 | 10 archivos, +659 −60 |
-| Backend | 49 | 138 archivos, +26.740 −4.056 (buena parte es `openapi.json` regenerado) |
-| Web | 21 | 42 archivos, +11.972 −2.870 (buena parte es `lib/api/schema.d.ts` generado) |
+| Backend | 51 | 138 archivos, +26.740 −4.056 (buena parte es `openapi.json` regenerado) |
+| Web | 22 | 42 archivos, +11.972 −2.870 (buena parte es `lib/api/schema.d.ts` generado) |
 
 Hay un commit por tarea, con el ID en el mensaje. El detalle está en `PROGRESO.md`.
 
@@ -29,7 +29,8 @@ Todas agregan sin borrar nada:
 | `20261209010000_cobros` | Cuotas, comprobantes, pagos, recibos, cambios del plan y cuentas del estudio | Sí |
 | `20261209060000_obras` | Obras, ficha, historial, equipo, checklist, cambios de estado y liquidación | Sí |
 | `20261209120000_checklist_recordatorios` | Marcas de recordatorio enviado en los ítems del checklist | Sí |
-| `20261209180000_cuota_anulada` | Estado de cuota `ANULADA` | **No** (pendiente de aprobación) |
+| `20261209180000_cuota_anulada` | Estado de cuota `ANULADA` | Sí (aprobada el 09/12) |
+| `20261209200000_devoluciones` | Liquidación `SALDADA`, cuota de saldo, tabla `devoluciones` y checks de la liquidación ajustados (T036) | **No** (pendiente de aprobación) |
 
 En producción, `npx prisma migrate deploy` y además `npx @nestjs/outbox migrate --url $DATABASE_URL` (D-022).
 
@@ -37,7 +38,8 @@ En producción, `npx prisma migrate deploy` y además `npx @nestjs/outbox migrat
 - **Backend:** unit 378/378; e2e 796/796 en 73 archivos, en la última corrida completa; lint, prettier y OpenAPI en verde.
   - Las suites que tocaron T035 y N-009 se corrieron después de esa corrida y pasan.
   - Antes de mergear conviene una corrida completa: `npx vitest run --config ./vitest.config.e2e.ts`.
-- **Web:** Vitest 146/146; lint, typecheck y build en verde.
+- **Backend, después de T036:** unit 382/382; e2e de T036 y de las suites relacionadas (8 archivos, 65 tests) en verde.
+- **Web:** Vitest 147/147; lint, typecheck y build en verde.
 - **Playwright:** 55/55, archivo por archivo, con los límites de login limpios entre archivos. Si se corren todos juntos salta el límite de intentos de login de desarrollo.
 
 ## 5. Qué revisar a mano (por riesgo)
@@ -47,7 +49,8 @@ En producción, `npx prisma migrate deploy` y además `npx @nestjs/outbox migrat
 2. **Plata:**
    - `cobros/comprobantes/comprobantes.service.ts`: validación, rechazo y anulación.
    - `cobros/pagos/registro.ts`: recibo numerado y cierre de los comprobantes que quedan sin revisar.
-   - `obras/cancelacion/`: saldo y cuotas anuladas.
+   - `obras/cancelacion/`: saldo, cuotas anuladas, cuota de saldo y devolución (T036).
+   - `workers/pdf/plantillas/oscura.ts`: `dia()` arregla la fecha de acreditación del recibo, que salía un día antes.
 3. **Seguridad y visibilidad:**
    - auditoría de cuentas bancarias y CBU (`estado-de-cuenta.ts`);
    - la Arquitecta en cobros, en lectura (`web/lib/perfiles.ts`, `gestionaCobros`);
@@ -56,9 +59,8 @@ En producción, `npx prisma migrate deploy` y además `npx @nestjs/outbox migrat
 4. **Decisiones:** `DECISIONES.md` (N-001 a N-022, todas revisadas el 09/12).
 
 ## 6. Pendiente después del merge
-- 005 T036: devolución y cobro final. Hay una propuesta en `specs/005-obras-ficha-checklist/propuesta-T036.md`, esperando aprobación.
-- Aplicar `20261209180000_cuota_anulada` en desarrollo y correr los Playwright.
-- Spec 006.
+- Aplicar `20261209200000_devoluciones` en desarrollo y correr los Playwright (sin ella, la API de desarrollo falla en la liquidación).
+- Spec 006: spec ajustada con las decisiones del 09/12; falta aprobarla y `/sdd-plan`.
 
 ---
 
@@ -88,7 +90,7 @@ Implementa las specs 004 (cobros, cuotas y recibos) y 005 (obras, ficha técnica
 - Eventos de la 003 sin consumidor que trababan la creación de cuotas (N-022).
 - Aviso y reproceso de eventos descartados del outbox (N-009).
 
-**Migraciones:** 4, todas aditivas (ver §3). Hace falta además la migración del outbox.
+**Migraciones:** 5, todas aditivas (ver §3). Hace falta además la migración del outbox.
 
 **Pruebas:** unit 378, e2e 796 (73 archivos), lint, prettier y OpenAPI.
 
