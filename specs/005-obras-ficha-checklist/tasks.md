@@ -50,7 +50,7 @@
 - [x] T034 Tests faltantes: invocación de los puertos de documentos y tareas al crear la obra, garantía desde las variables del presupuesto, liquidación en USD — archivos: `backend/test/e2e/` — cubre: CA-1.2, CA-1.3, CA-7.2 (B9)
 
 ## Fase 7 — Pedidos de la revisión (N-017, 09/12/2026)
-- [ ] T035 Al cancelar una obra, sus cuotas pendientes se anulan (dejan de recordarse y de figurar en morosos) — archivos: `backend/src/modules/obras/cancelacion/`, `backend/src/modules/cobros/` — cubre: CA-7.2
+- [x] T035 Al cancelar una obra, sus cuotas pendientes se anulan (dejan de recordarse y de figurar en morosos) — archivos: `backend/src/modules/obras/cancelacion/`, `backend/src/modules/cobros/` — cubre: CA-7.2
 - [ ] T036 Registrar la devolución o el cobro final de una liquidación confirmada, con su recibo — archivos: `backend/src/modules/obras/cancelacion/`, `backend/src/modules/cobros/`, `web/app/(estudio)/obras/[id]/estado/` — cubre: CA-7.2
 
 ## Matriz de trazabilidad
