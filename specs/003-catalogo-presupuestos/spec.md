@@ -105,7 +105,7 @@ Como Arquitecta, quiero crear un presupuesto, para un cliente.
 
 **Criterios de aceptación**
 - **CA-5.1** Elijo cliente (o lo creo, spec 002), tipo (`Obra` o `Encargo`), objeto ("Reforma integral baño y cocina"), dirección de la obra y punto de partida: en blanco, plantilla, duplicar un presupuesto anterior o desde un relevamiento.
-- **CA-5.2** Si es un **adicional**, lo creo desde la obra (o desde una incidencia de tipo problema técnico, spec 015, o un pedido de adicional del cliente) y queda vinculado.
+- **CA-5.2** Si es un **adicional**, lo creo desde la obra (o desde una incidencia de tipo problema técnico, spec 015, o un pedido de adicional del cliente) y queda vinculado. (La creación desde incidencia o pedido y la validación de la obra llegan con las specs 004 y 005, D-026.)
 - **CA-5.3** El presupuesto nace en `Borrador`, versión 1, con la vigencia por defecto (parámetro, 7 días; fijo en el código hasta la spec 020, D-026).
 - **CA-5.4** Cada presupuesto recibe un número correlativo por año con la versión al final (por ejemplo, `PRE-2026-0001 v2`); las nuevas versiones conservan el número y suben la versión. Formato configurable (spec 020).
 
@@ -189,7 +189,7 @@ Como Cliente, quiero abrir el link y entender qué incluye y cuánto pago.
 - **CA-15.2** En encargos, antes de aceptar tildo las partidas que acepto; total y plan se recalculan en pantalla. Las no tildadas quedan `Pendiente` con vigencia propia.
 - **CA-15.3** El estado pasa a `Aceptado`, se genera la constancia de aceptación (PDF) en la carpeta del cliente (la subcarpeta Términos y aceptaciones llega con la spec 017, D-026), y se notifica a la arquitecta.
 - **CA-15.4** A continuación creo mi cuenta o inicio sesión (001/RF-2) y paso a subir el comprobante de la seña (spec 004).
-- **CA-15.5** Si el presupuesto es un adicional de una obra existente, no se crea cuenta (ya la tengo) y al validarse el pago correspondiente las tareas se suman a la obra.
+- **CA-15.5** Si el presupuesto es un adicional de una obra existente, no se crea cuenta (ya la tengo) y al validarse el pago correspondiente las tareas se suman a la obra (sumar las tareas llega con las specs 004 y 005, D-026).
 
 ### RF-16: Pedir cambios
 

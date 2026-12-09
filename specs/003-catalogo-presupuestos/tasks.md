@@ -63,6 +63,11 @@
 - [x] T047 [P] Estados del presupuesto (H8): `.sdd/base/estados.md` con Enviado → Aceptado, Enviado → Cambios solicitados, nueva versión desde Enviado o Visto y regenerar desde Aceptado — archivos: `.sdd/base/estados.md` — cubre: Constitución IV
 - [x] T048 Tests que faltan (H14): unit de `dominio/variables.ts`; e2e con IVA activo; Playwright del editor de obra, del seguimiento (anular, regenerar, comparar) y de la vista pública (pedir cambios, vencido, versión más nueva, ficha con cuenta); aviso al guardar como plantilla de lo que se omite (H16) — archivos: `backend/src/modules/presupuestos/dominio/`, `backend/test/e2e/`, `web/tests/` — cubre: RF-3, RF-4, RF-8, RF-13 a RF-18
 
+
+## Fase 7 — Correcciones de la re-verificación
+- [ ] T049 El plan de cuotas solo lo edita y confirma la Arquitecta (H17): `BLOQUEOS` deniega `plan-cuotas` EDITAR a los demás perfiles (guardar y confirmar el plan devuelven la vista con costos y margen); e2e de 409 `PERMISO_NO_EDITABLE` al intentar dárselo a Administración y de 403 con la matriz forzada — archivos: `backend/src/modules/permisos/matriz-base.ts`, `backend/test/` — cubre: RF-9, RF-10, Constitución II y III
+- [ ] T050 [P] Ajustes menores (H18–H21): `.sdd/base/estados.md` con la condición correcta de `VERSION_ANTERIOR_ACEPTADA`, la aceptación de la anterior mientras la nueva está en Borrador y el silencio de recordatorio y vencimiento con una versión nueva en curso; Playwright de duplicar para otro cliente y del filtro por rubro; referencias corregidas en los títulos de `presupuestos-obra.spec.ts` — archivos: `.sdd/base/estados.md`, `web/tests/` — cubre: RF-6, RF-11, Constitución IV
+
 ## Matriz de trazabilidad
 | Requisito | Tareas | Tests |
 |-----------|--------|-------|
@@ -71,12 +76,12 @@
 | RF-3 | T021, T032, T048 | T008 |
 | RF-4 | T003, T021, T032, T048 | T008 |
 | RF-5 | T001, T022, T033 | T009 |
-| RF-6 | T018, T022, T033, T045 | T004, T010 |
+| RF-6 | T018, T022, T033, T045, T050 | T004, T010 |
 | RF-7 | T001, T022, T033 | T010 |
 | RF-8 | T018, T033, T048 | T004 |
-| RF-9 | T018, T023, T033, T037, T040 | T004, T011 |
-| RF-10 | T001, T018, T024, T033, T036, T042 | T005, T012, T014 |
-| RF-11 | T025, T034, T045 | T009, T015 |
+| RF-9 | T018, T023, T033, T037, T040, T049 | T004, T011 |
+| RF-10 | T001, T018, T024, T033, T036, T042, T049 | T005, T012, T014 |
+| RF-11 | T025, T034, T045, T050 | T009, T015 |
 | RF-12 | T039, T002, T026, T036, T043 | T013, T017 |
 | RF-13 | T027, T029, T034, T046, T048 | T013 |
 | RF-14 | T023, T027, T035, T048 | T011, T017 |
@@ -90,4 +95,5 @@
 - Requiere 001 y 002. T002 y T003 dependen de T001; T002 depende de T039 (va antes, con otro número para no renumerar).
 - T018 antes que T022–T024. T023 antes que T026–T027. T028 depende de 001/T028.
 - Fase 4 depende de los endpoints de Fase 3.
+- Fase 7: T049 y T050 son independientes.
 - Fase 6: T040 y T041 primero (defectos); T042 y T044 tocan la vista pública, una después de la otra.
