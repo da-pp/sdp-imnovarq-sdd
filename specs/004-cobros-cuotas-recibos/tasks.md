@@ -10,7 +10,7 @@
 
 ## Fase 2 — Tests (primero deben fallar)
 - [x] T004 [P] Tests de la máquina de estados de la cuota — archivos: `backend/test/unit/cuota-estados.spec.ts` — cubre: RF-1, RF-2, RF-8
-- [ ] T005 [P] e2e subida de comprobantes por cliente y contacto completo; datos bancarios por moneda — archivos: `backend/test/e2e/comprobantes.e2e-spec.ts` — cubre: RF-1
+- [x] T005 [P] e2e subida de comprobantes por cliente y contacto completo; datos bancarios por moneda — archivos: `backend/test/e2e/comprobantes.e2e-spec.ts` — cubre: RF-1
 - [ ] T006 [P] e2e validación: suma suficiente, insuficiente en espera, rechazo con motivo, recibo emitido — archivos: `backend/test/e2e/validacion.e2e-spec.ts` — cubre: RF-2, RF-5
 - [ ] T007 [P] e2e seña completa emite `SenaValidada`; adicional emite `AdicionalValidado`; fechas relativas calculadas — archivos: `backend/test/e2e/sena.e2e-spec.ts` — cubre: RF-3
 - [ ] T008 [P] e2e pago manual en efectivo y transferencia — archivos: `backend/test/e2e/pago-manual.e2e-spec.ts` — cubre: RF-4

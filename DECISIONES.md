@@ -32,3 +32,10 @@
 - **Impacto si cambio de opinión:** bajo: un método (`CuotasService.materializar`).
 - **Urgencia:** no. Pendiente: si el plan nuevo cambia el monto de una cuota ya pagada, hoy no se avisa (caso raro; lo cubriría el plan en curso de RF-7).
 
+### [N-006] Aviso "en la app" a Administración por comprobante subido
+- **Contexto:** 004/CA-1.3 pide aviso "app y email". Todavía no existe el centro de notificaciones en la app (spec 018); hoy solo hay email (notificación mínima).
+- **Opciones:** A) crear ya una tabla de notificaciones en la app / B) solo email a cada usuario activo de Administración; la app llega con la 018.
+- **Elegí:** B. Mismo criterio que las specs 001–003.
+- **Impacto si cambio de opinión:** bajo: el aviso sale del consumidor `cobros.comprobante-subido`; la 018 agrega el canal.
+- **Urgencia:** no.
+
