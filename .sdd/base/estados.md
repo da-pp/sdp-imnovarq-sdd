@@ -44,24 +44,30 @@ stateDiagram-v2
 - `EnCurso → EnRevision`: al menos una foto.
 - El cliente nunca ve `Rechazada` ni `ConCorrecciones`.
 
-## Presupuesto (MVP §2, §14, §16.2)
+## Presupuesto (MVP §2, §14, §16.2; spec 003)
 ```mermaid
 stateDiagram-v2
   [*] --> Borrador
   Borrador --> Enviado: Arquitecta envía link
   Enviado --> Visto: el cliente lo abre
+  Enviado --> Aceptado: Cliente acepta términos
   Visto --> Aceptado: Cliente acepta términos
+  Enviado --> CambiosSolicitados: Cliente (comentario)
   Visto --> CambiosSolicitados: Cliente (comentario)
-  CambiosSolicitados --> Borrador: nueva versión
   Enviado --> Vencido: pasa la vigencia
   Visto --> Vencido: pasa la vigencia
-  Vencido --> Borrador: regenerar a precios actuales (nueva versión)
   Borrador --> Anulado: Arquitecta (motivo)
   Enviado --> Anulado: Arquitecta (motivo)
   Visto --> Anulado: Arquitecta (motivo)
 ```
-- **Aceptación parcial (encargos):** cada partida tiene su estado `Pendiente` / `Aceptada`. El presupuesto pasa a `Aceptado` con al menos una partida aceptada; las pendientes conservan vigencia propia **(propuesta)**.
-- Un `Aceptado` no se edita; cambios posteriores son adicionales.
+**Versiones** (la versión vieja conserva su estado; la nueva nace en `Borrador` y se envía con un link nuevo):
+- **Nueva versión** desde `Enviado`, `Visto` o `Cambios solicitados`, una sola por versión (CA-12.3, CA-16.3). El link viejo avisa que hay una versión más nueva y ya no permite aceptar ni pedir cambios.
+- **Regenerar a precios actuales** desde `Vencido`, o desde `Aceptado` cuando hay partidas pendientes vencidas: la versión nueva lleva solo esas partidas (CA-17.2, CA-19.2).
+- Enviar una versión nueva se rechaza si el cliente ya aceptó la anterior antes de crearla (`VERSION_ANTERIOR_ACEPTADA`); sí se envía la regenerada desde un `Aceptado`.
+- Una versión reemplazada que llega a su vigencia pasa a `Vencido` sin avisar a la Arquitecta.
+
+- **Aceptación parcial (encargos):** cada partida tiene su estado `Pendiente` / `Aceptada`. El presupuesto pasa a `Aceptado` con al menos una partida aceptada; las pendientes conservan la vigencia de la versión y el cliente las acepta después desde su portal o desde el link, con sesión (CA-19.1). Pasada esa vigencia, solo se regeneran.
+- Un `Aceptado` no se edita ni se anula; cambios posteriores son adicionales.
 
 ## Cuota (MVP §4, §14.6, §16.3) (propuesta)
 `Programada` → `Habilitada` (llegó la fecha o se cumplió el hito) → `Comprobante subido` → `Pagada` / `Rechazada` (motivo, vuelve a `Habilitada`) · `Vencida` si pasa la fecha sin pago (entra en morosos).
