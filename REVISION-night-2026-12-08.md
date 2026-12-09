@@ -30,7 +30,7 @@ Todas agregan sin borrar nada:
 | `20261209060000_obras` | Obras, ficha, historial, equipo, checklist, cambios de estado y liquidación | Sí |
 | `20261209120000_checklist_recordatorios` | Marcas de recordatorio enviado en los ítems del checklist | Sí |
 | `20261209180000_cuota_anulada` | Estado de cuota `ANULADA` | Sí (aprobada el 09/12) |
-| `20261209200000_devoluciones` | Liquidación `SALDADA`, cuota de saldo, tabla `devoluciones` y checks de la liquidación ajustados (T036) | **No** (pendiente de aprobación) |
+| `20261209200000_devoluciones` | Liquidación `SALDADA`, cuota de saldo, tabla `devoluciones` y checks de la liquidación ajustados (T036) | Sí (aprobada el 09/12) |
 
 En producción, `npx prisma migrate deploy` y además `npx @nestjs/outbox migrate --url $DATABASE_URL` (D-022).
 
@@ -40,7 +40,7 @@ En producción, `npx prisma migrate deploy` y además `npx @nestjs/outbox migrat
   - Antes de mergear conviene una corrida completa: `npx vitest run --config ./vitest.config.e2e.ts`.
 - **Backend, después de T036:** unit 382/382; e2e de T036 y de las suites relacionadas (8 archivos, 65 tests) en verde.
 - **Web:** Vitest 147/147; lint, typecheck y build en verde.
-- **Playwright:** 55/55, archivo por archivo, con los límites de login limpios entre archivos. Si se corren todos juntos salta el límite de intentos de login de desarrollo.
+- **Playwright:** cobros 5/5 y obras 3/3 el 09/12, con las 5 migraciones aplicadas. Antes, 55/55, archivo por archivo, con los límites de login limpios entre archivos. Si se corren todos juntos salta el límite de intentos de login de desarrollo.
 
 ## 5. Qué revisar a mano (por riesgo)
 1. **Outbox:**
@@ -59,7 +59,6 @@ En producción, `npx prisma migrate deploy` y además `npx @nestjs/outbox migrat
 4. **Decisiones:** `DECISIONES.md` (N-001 a N-022, todas revisadas el 09/12).
 
 ## 6. Pendiente después del merge
-- Aplicar `20261209200000_devoluciones` en desarrollo y correr los Playwright (sin ella, la API de desarrollo falla en la liquidación).
 - Spec 006: spec ajustada con las decisiones del 09/12; falta aprobarla y `/sdd-plan`.
 
 ---
