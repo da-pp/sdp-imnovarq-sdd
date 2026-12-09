@@ -35,7 +35,7 @@
 - [x] T025 Estado de cuenta por moneda y cuentas bancarias del estudio — archivos: `backend/src/modules/cobros/estado-de-cuenta/` — cubre: RF-10, RF-11
 
 ## Fase 4 — Integración (web)
-- [ ] T026 [P] Portal del cliente: plan de cuotas, datos para transferir, subir comprobante, recibos — archivos: `web/app/mi-obra/pagos/` — cubre: RF-1, RF-10, RF-11
+- [x] T026 [P] Portal del cliente: plan de cuotas, datos para transferir, subir comprobante, recibos — archivos: `web/app/mi-obra/pagos/` — cubre: RF-1, RF-10, RF-11
 - [ ] T027 [P] Administración: comprobantes por validar con visor, pagos manuales, recibos, hitos de evento, morosos — archivos: `web/app/administracion/cobros/` — cubre: RF-2, RF-4, RF-5, RF-6, RF-8
 - [ ] T028 [P] Arquitecta: edición del plan en curso e indicador ejecutado contra pagado — archivos: `web/app/obras/[id]/pagos/` — cubre: RF-7, RF-9
 - [ ] T029 e2e Playwright: subir comprobante de la seña y validarlo — archivos: `web/tests/cobros.spec.ts` — cubre: RF-1, RF-2, RF-3
