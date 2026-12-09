@@ -231,3 +231,12 @@ Cambios pedidos, convertidos en tareas:
 - **Urgencia:** **alta para revisar**: el bug existía desde la 003; en producción, las cuotas de un cliente que abrió el link habrían tardado horas en aparecer.
 - **Revisión del usuario (09/12/2026):** aprobada, con la regla para las specs siguientes.
 
+
+### [N-023] Spec 006, T001: feriados precargados y permiso del diseñador
+- **Contexto:** la spec pide los feriados nacionales cargados (CA-2.1). Los trasladables dependen del decreto de cada año. Además, la matriz de base daba «—» al diseñador en etapas e hitos, y la spec le da lectura.
+- **Elegí:**
+  - La migración `20261210010000_cronograma` precarga 2026 y 2027: inamovibles, Carnaval y Viernes Santo calculados desde la Pascua, y trasladables según la ley 27.399 (Güemes 2026 al 15/6 y 2027 al 21/6; San Martín 2027 al 16/8; Diversidad 2027 al 11/10; Soberanía 2026 al 23/11). Sin días no laborables con fines turísticos. **Sistema tiene que revisarlos contra el decreto anual** desde la pantalla de feriados (T037).
+  - La misma migración pone `permitido = true` en la fila DISENADOR / `cronograma-etapas-hitos` / LEER. No distingue si Sistema la había editado: todavía no hay producción.
+- **Corrección de N-022:** los cinco tópicos `obra.*` **comparten** la clave `obra-<id>`, así que uno sin consumidor retiene a los siguientes de la misma obra. La 006 los consume a todos (plan §6).
+- **Impacto si cambio de opinión:** bajo (datos editables).
+- **Urgencia:** baja; revisar las fechas antes de producción.
