@@ -202,3 +202,25 @@ Todo está en la rama `night/2026-12-08` de los tres repos, sin push. El detalle
 - **Impacto si cambio de opinión:** bajo: una tabla y su test de visibilidad.
 - **Urgencia:** baja.
 
+### [N-019] Vista de Sis: qué es «el total del presupuesto de obras iniciadas»
+- **Contexto:** 005 §3 y `permisos.md` (fila 21) dan a Sis «solo el total del presupuesto de obras iniciadas», sin precisar el cálculo.
+- **Opciones:** A) recalcular el total desde las partidas aceptadas / B) sumar el plan de cuotas del presupuesto aceptado (en la 004 suma el total aceptado), por moneda.
+- **Elegí:** B, en `GET /totales-obras-iniciadas`:
+  - «Iniciada» = tiene fecha de inicio, aunque después se haya cancelado.
+  - Lo ven Sis y la Arquitecta. Administración no, aunque la matriz le da L a la versión cliente.
+  - Sis sigue sin acceso a las obras.
+- **Impacto si cambio de opinión:** bajo: una consulta en `obras/consultas/consultas.service.ts`.
+- **Urgencia:** baja: **confirmar si las canceladas después de iniciar cuentan y si Administración también debería verlo.**
+
+### [N-020] Desvíos menores del plan 005 que quedan como están
+- **Contexto:** la verificación de la 005 (B3, B6, B7) encontró diferencias con el plan que no estaban documentadas.
+- **Elegí:**
+  - **Error de transición:** se usa `TRANSICION_INVALIDA`, el estándar del proyecto, en lugar de `TRANSICION_NO_PERMITIDA`.
+  - **Reintento de la seña:** no hay `OBRA_YA_CREADA`; el reintento del evento se ignora (es idempotente y no hay a quién responderle).
+  - **Orden de la lista:** `GET /obras` ordena siempre por fin estimado, que es lo que pide CA-8.3; no tiene `?orden`.
+  - **Carpeta del módulo:** se llama `estado/` en lugar de `suspension/`.
+  - **Puertos de documentos y tareas:** se llaman después de crear la obra, sin reintento propio. Cuando la 017 y la 007 los implementen, conviene que escuchen `obra.creada` (outbox, con reintentos) en vez de esta llamada directa.
+  - **Cobrado de la liquidación y del resumen:** suma solo las cuotas del presupuesto. Las de adicionales (`Cuota.obraId`) se sumarán con la spec de adicionales.
+- **Impacto si cambio de opinión:** bajo en cada punto.
+- **Urgencia:** baja, salvo los puertos: **revisarlo al planificar la 007 y la 017.**
+

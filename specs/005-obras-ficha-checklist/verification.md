@@ -90,3 +90,26 @@ web: npx vitest run tests/unit/obras.test.ts → 12/12
 Suites completas del mismo día (sin repetir): backend unit 374/374, e2e 778/778 (72 archivos); web 144/144, lint, typecheck y build ok.
 Playwright: no ejecutado (N-013).
 ```
+
+## Re-verificación tras la fase 6 (2026-12-09)
+
+| Hallazgo | Tarea | Commits | Estado |
+|---|---|---|---|
+| M1: el cliente no ve los motivos visibles | T029 | B `c7f6988`, W `78ea15c` | ✅ `GET /obras/{id}/cambios-estado`; e2e `obra-suspension` (historial) |
+| M2: Administración ve las fotos del relevamiento | T030 | B `6130905` | ✅ e2e `ficha-tecnica` (fotos vacías y descarga 404) |
+| M3: falta la vista de Sis | T031 | B `48e7958` | ✅ `GET /totales-obras-iniciadas` (N-019); e2e `obras-sistema` |
+| B1, B2, B8 | T032 | B `5f5a1ed`, W `3c1d475` | ✅ e2e en `ficha-tecnica`, `obra-equipo` y `checklist` |
+| B4, B5 | T033 | B `3c8ad48` (migración aditiva), W `a2b3dc3` | ✅ e2e `checklist` (barrido repetido) |
+| B9 | T034 | B `0849720` | ✅ puertos invocados, garantía del presupuesto, liquidación en USD |
+| B3, B6, B7 | — | — | Documentados en N-020 |
+
+**Resultado tras la fase 6:** ✅ cumple en todo lo que depende de esta spec. Los criterios parciales que quedan dependen de specs posteriores, porque esta spec solo deja el puerto:
+- CA-1.2: carpetas de documentos (017).
+- CA-1.3: propuesta de tareas (006 y 007).
+- CA-2.3: recorte de turnos y entregas (006 y 009).
+- CA-4.4: regla de la v1 del diseño (008).
+- CA-6.3: recálculo del cronograma (006).
+- CA-8.2 y CA-8.4: avance e incidencias (007 y 012).
+- CA-7.2: movimiento final con recibo (N-017).
+
+Queda abierta T026 (Playwright), a la espera de N-013.

@@ -41,6 +41,14 @@
 - [x] T027 [P] Estados vacíos y lenguaje sin jerga para el cliente en el resumen ("Tu obra va al 62%") — archivos: `web/app/mi-obra/` — cubre: RF-8
 - [x] T028 [P] Documentar endpoints en OpenAPI — archivos: `backend/src/modules/obras/` — cubre: —
 
+## Fase 6 — Correcciones de la verificación (verification.md del 2026-12-09)
+- [x] T029 Historial de estados de la obra: `GET /obras/{id}/cambios-estado` (el cliente ve solo los cambios con motivo visible; el resto, todos) y su vista en la carpeta y en «Mi obra» — archivos: `backend/src/modules/obras/estado/`, `web/app/(estudio)/obras/[id]/`, `web/app/(estudio)/mi-obra/` — cubre: CA-6.1, Constitución IV (M1)
+- [x] T030 Administración no ve ni descarga las fotos del relevamiento en la ficha técnica — archivos: `backend/src/modules/obras/ficha/` — cubre: Constitución II, permisos.md (M2)
+- [x] T031 Vista de Sis: total por moneda de los presupuestos de obras iniciadas — archivos: `backend/src/modules/obras/consultas/` — cubre: spec §3, permisos.md (M3)
+- [x] T032 Trazabilidad y concurrencia: adjunto de la ficha en el historial; ficha no editable con la obra cancelada o cerrada; `PATCH /obras/{id}` incrementa `version`; quitar un ítem completado por el cliente se rechaza — archivos: `backend/src/modules/obras/` — cubre: CA-2.4, Constitución IV (B1, B2, B8)
+- [x] T033 Recordatorios del checklist idempotentes por ítem y momento; «el cliente ve el motivo» desmarcado por defecto — archivos: `backend/src/modules/obras/checklist/`, `web/app/(estudio)/obras/[id]/estado/` — cubre: CA-4.3, Constitución II (B4, B5)
+- [x] T034 Tests faltantes: invocación de los puertos de documentos y tareas al crear la obra, garantía desde las variables del presupuesto, liquidación en USD — archivos: `backend/test/e2e/` — cubre: CA-1.2, CA-1.3, CA-7.2 (B9)
+
 ## Matriz de trazabilidad
 | Requisito | Tareas | Tests |
 |-----------|--------|-------|

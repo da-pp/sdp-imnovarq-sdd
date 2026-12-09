@@ -25,3 +25,35 @@ En C:\Users\Daniel Andres Perez\innovarq\retomar.ps1: 61 Carácter: 1
  
 You've hit your 5-hour limit ┬À resets 2:30am (America/Argentina/Buenos_Aires) ┬À out of usage credits
 Fin: 02:30 (codigo 1)
+
+===== Ejecucion 2026-12-09 07:30 =====
+claude : Permission allow rule (..\..\.claude\settings.json): Bash(grep -bo 'data-screen-label=\\\\"[^\\\\]*\\\\"' 
+toolu_01A6NapKLbMkAgkoUp8BVBrP.txt) has a wildcard before the rest of the command, so it also matches any options 
+inserted at that position and approves them without a prompt. Replace that * with the exact value you mean, or only 
+use * after the subcommand.
+En C:\Users\Daniel Andres Perez\innovarq\retomar.ps1: 61 Carácter: 1
++ claude -c -p $prompt `
++ ~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Permission allo...the subcommand.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+No avanc├® con nada nuevo: seg├║n las reglas de SDD, no queda trabajo que pueda hacer sin vos.
+
+**D├│nde qued├│ la sesi├│n nocturna** (seg├║n `PROGRESO.md` y `DECISIONES.md`):
+- **004 (cobros):** completa, salvo el Playwright T029, que est├í escrito pero sin correr.
+- **005 (obras):** backend y web completos, salvo el Playwright T026, que est├í escrito pero sin correr.
+- **Verificaciones al cierre:** en verde. El backend pas├│ 374 unit y 778 e2e; la web pas├│ 144 tests de Vitest, lint, typecheck y build.
+- Todo est├í en la rama `night/2026-12-08` de los tres repos, sin push ni merge.
+
+**Por qu├® no segu├¡:**
+- **006 (cronograma):** era el pr├│ximo paso sugerido, pero su spec est├í en estado ┬½En revisi├│n┬╗, no aprobada. Sin spec aprobada no puedo armar `plan.md`, y sin `tasks.md` no puedo implementar. La 007, la 008 y la 009 tienen solo `spec.md`, sin plan ni tareas.
+- **T029 y T026:** a la base de desarrollo le faltan las migraciones de la 004 y la 005 (N-013). La regla de la noche me proh├¡be migrar bases reales.
+- **Estado de git:** no pude confirmarlo en esta sesi├│n, porque los comandos de git ped├¡an una aprobaci├│n que nadie iba a dar.
+- **Reglas de autonom├¡a:** en esta conversaci├│n no tengo el texto de las reglas que me diste. Me gui├® por lo que dej├│ escrito la sesi├│n anterior: no hacer push, no migrar bases reales y correr tests y linter antes de cada commit.
+
+**Lo que necesito de vos, en orden:**
+1. **Migrar la base de desarrollo:** `npx prisma migrate deploy` en el backend. Despu├®s corro `npx playwright test tests/cobros.spec.ts tests/obras.spec.ts`, restauro las credenciales de la Arquitecta y limpio `limite:*` en Redis. Con eso se cierran T029 y T026.
+2. **Aprobar la spec 006**, o la que quieras que siga. Con eso arranco con `/sdd-plan` y `/sdd-tasks` sin preguntar.
+3. **Responder N-017 y N-016:** el detalle est├í en `DECISIONES.md`, y los dos son cambios chicos.
+4. **Revisar y mergear las ramas `night/2026-12-08`.**
+Fin: 07:30 (codigo 0)
