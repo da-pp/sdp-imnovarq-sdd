@@ -1,6 +1,6 @@
 # Spec 006: Cronograma (Gantt)
 
-- **Estado:** En revisión
+- **Estado:** Aprobado (09/12/2026)
 - **Fecha:** 2026-12-07
 - **Rama sugerida:** `006-cronograma-gantt`
 
@@ -173,3 +173,4 @@ Ejecución de tareas (007). Partes diarios (fase 2).
 | 2026-12-07 | Creación (a partir de los documentos MVP y maestro) |
 | 2026-12-07 | Clarificación ronda 2 (asistente): sin tareas partidas, sábados 08 a 13 |
 | 2026-12-09 | Repaso contra 003-005 y decisiones del usuario (ver `repaso-previo.md`): tareas, ruido, sábados, feriados, armado, suspensión, hitos, diseñador; correcciones de texto |
+| 2026-12-09 | Aprobada por el usuario |
