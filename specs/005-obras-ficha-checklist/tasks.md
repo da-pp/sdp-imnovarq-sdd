@@ -30,16 +30,16 @@
 - [x] T020 Consultas de carpeta de obra, lista y dashboard por perfil — archivos: `backend/src/modules/obras/consultas/` — cubre: RF-8
 
 ## Fase 4 — Integración (web)
-- [ ] T021 [P] Lista de obras como carpetas en un estante y carpeta de obra con pestañas por perfil — archivos: `web/app/obras/` — cubre: RF-8
-- [ ] T022 [P] Ficha técnica editable con historial — archivos: `web/app/obras/[id]/ficha/` — cubre: RF-2
-- [ ] T023 [P] Checklist: edición de la Arquitecta y carga mobile-first del cliente — archivos: `web/app/obras/[id]/checklist/`, `web/app/mi-obra/checklist/` — cubre: RF-4
-- [ ] T024 Panel de inicio con condiciones y links; suspender, reanudar y cancelar con deslizar para confirmar — archivos: `web/app/obras/[id]/estado/` — cubre: RF-5, RF-6, RF-7
-- [ ] T025 [P] Dashboard global de la Arquitecta — archivos: `web/app/dashboard/` — cubre: RF-8
-- [ ] T026 e2e Playwright: seña validada crea la obra y la Arquitecta ve las condiciones de inicio — archivos: `web/tests/obras.spec.ts` — cubre: RF-1, RF-5
+- [x] T021 [P] Lista de obras como carpetas en un estante y carpeta de obra con pestañas por perfil — archivos: `web/app/obras/` — cubre: RF-8
+- [x] T022 [P] Ficha técnica editable con historial — archivos: `web/app/obras/[id]/ficha/` — cubre: RF-2
+- [x] T023 [P] Checklist: edición de la Arquitecta y carga mobile-first del cliente — archivos: `web/app/obras/[id]/checklist/`, `web/app/mi-obra/checklist/` — cubre: RF-4
+- [x] T024 Panel de inicio con condiciones y links; suspender, reanudar y cancelar con deslizar para confirmar — archivos: `web/app/obras/[id]/estado/` — cubre: RF-5, RF-6, RF-7
+- [x] T025 [P] Dashboard global de la Arquitecta — archivos: `web/app/dashboard/` — cubre: RF-8
+- [ ] T026 e2e Playwright: seña validada crea la obra y la Arquitecta ve las condiciones de inicio — archivos: `web/tests/obras.spec.ts` — cubre: RF-1, RF-5 — escrita (W `64e0444`), sin correr: falta migrar la base de desarrollo (N-013)
 
 ## Fase 5 — Pulido
-- [ ] T027 [P] Estados vacíos y lenguaje sin jerga para el cliente en el resumen ("Tu obra va al 62%") — archivos: `web/app/mi-obra/` — cubre: RF-8
-- [ ] T028 [P] Documentar endpoints en OpenAPI — archivos: `backend/src/modules/obras/` — cubre: —
+- [x] T027 [P] Estados vacíos y lenguaje sin jerga para el cliente en el resumen ("Tu obra va al 62%") — archivos: `web/app/mi-obra/` — cubre: RF-8
+- [x] T028 [P] Documentar endpoints en OpenAPI — archivos: `backend/src/modules/obras/` — cubre: —
 
 ## Matriz de trazabilidad
 | Requisito | Tareas | Tests |
