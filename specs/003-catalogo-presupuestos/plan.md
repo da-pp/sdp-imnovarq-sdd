@@ -29,7 +29,7 @@ La 003 **reemplaza los puertos nulos** que dejaron la 001 y la 002 (§4.1): con 
 | V. API primero | Sí | Endpoints documentados en OpenAPI; la vista pública también |
 | VI. Mobile-first e id del cliente | Sí | Vista pública mobile-first; altas idempotentes con id generado en la app (`api.md`) y `actualizadoEn` |
 | VII. Contexto argentino | Sí | ARS a precio fijo en obra; ARS o USD en encargos; IVA apagado por parámetro (D-004) |
-| VIII. Configurable | Sí | Vigencia, plantilla de PDF y discriminación de IVA por parámetro; los cambios no alteran presupuestos ya enviados |
+| VIII. Configurable | Parcial (D-026) | Vigencia, plantilla de PDF y discriminación de IVA con valores por defecto en el código hasta la spec 020; cada presupuesto guarda los suyos, así que los cambios no alteran los ya enviados |
 | X. Simple, con identidad | Sí | Plantilla *Oscura* con la paleta y tipografías de la marca |
 | XI. Calidad | Sí | Cálculos con tests tabulados; visibilidad y estados con tests |
 
@@ -184,3 +184,4 @@ Dentro de la transacción y sin datos personales en el detalle: `PRESUPUESTO_CRE
 | 2026-12-08 | Revisión tras cerrar la 002 (D-023, D-024, T039 nueva): integración con los puertos de la 001 y la 002 (§4.1), aceptación según la ficha tenga cuenta (§4.2) y fichas inactivas (§4.3) decididas con Dani, visibilidad por perfil (§4.4), concurrencia (§4.5), auditoría (§4.6), link público con límite de intentos (§4.7), numeración con contador anual, outbox, altas idempotentes, migraciones nuevas, elección de librerías en T003 |
 | 2026-12-08 | Revisión aprobada por Dani |
 | 2026-12-08 | §6.1: contrato detallado fijado por los tests de la Fase 2 (margen sobre el precio, PUT de plan, orden y cláusulas, variables, token cifrado, vencimiento por reloj, aceptación posterior de partidas sin índice único por versión) |
+| 2026-12-08 | Verificación: §3 VIII pasa a Parcial con D-026 |

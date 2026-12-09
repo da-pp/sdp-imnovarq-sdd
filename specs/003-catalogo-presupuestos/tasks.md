@@ -31,7 +31,7 @@
 - [x] T020 Aumentos masivos con vista previa y actualización de borradores seleccionados — archivos: `backend/src/modules/catalogo/aumentos/` — cubre: RF-2
 - [x] T021 Plantillas y cláusulas con motor de variables — archivos: `backend/src/modules/catalogo/plantillas/` — cubre: RF-3, RF-4
 - [x] T022 Módulo `presupuestos`: creación por origen, numeración, ambientes, ítems, partidas, máquina de estados; reemplaza el índice único de aceptaciones por versión (plan §6.1, migración nueva) y ajusta el test de modelo de T001 — archivos: `backend/src/modules/presupuestos/` — cubre: RF-5, RF-6, RF-7
-- [x] T023 Serializadores por perfil (Arquitecta, Cliente, Contratista, Sis solo total) — archivos: `backend/src/modules/presupuestos/vistas/` — cubre: RF-9, RF-14
+- [x] T023 Serializadores por perfil (Arquitecta y Cliente; Contratista y Sis llegan con la 005/007 y hoy reciben 403, D-026) — archivos: `backend/src/modules/presupuestos/vistas/` — cubre: RF-9, RF-14
 - [x] T024 Plan de cuotas con disparadores y validación de suma; confirmación tras aceptación parcial — archivos: `backend/src/modules/presupuestos/plan/` — cubre: RF-10
 - [x] T025 Duplicar, guardar como plantilla y comparar versiones — archivos: `backend/src/modules/presupuestos/versiones/` — cubre: RF-11
 - [x] T026 Envío: congelado de versión, PDF en worker, token, email, archivado — archivos: `backend/src/modules/presupuestos/envio/` — cubre: RF-12
@@ -51,6 +51,17 @@
 ## Fase 5 — Pulido
 - [x] T037 [P] Regla de arquitectura (oxlint o test, D-015) que prohíbe devolver entidades de presupuesto sin serializador — archivos: `backend/test/arquitectura/` — cubre: RF-9
 - [x] T038 [P] Rendimiento: PDF en menos de 5 s p95 con concurrencia limitada — archivos: `backend/src/workers/pdf/` — cubre: RNF
+
+## Fase 6 — Correcciones de la verificación
+- [ ] T040 Costos y márgenes solo para la Arquitecta aunque cambie la matriz (H1): `BLOQUEOS` deniega `presupuesto-costos` y `catalogo-trabajos-plantillas` a todo perfil que no sea Arquitecta, y la vista de la Arquitecta exige ese perfil; e2e que da EDITAR a Administración y no ve costos — archivos: `backend/src/modules/permisos/matriz-base.ts`, `backend/src/modules/presupuestos/`, `backend/test/e2e/presupuestos-visibilidad.e2e-spec.ts` — cubre: RF-9
+- [ ] T041 Una sola aceptación por número (H2): no se acepta una versión que ya tiene otra más nueva, aunque esté en Borrador, ni se envía una versión cuya anterior fue aceptada (salvo la regeneración de partidas, CA-19.2); e2e del caso — archivos: `backend/src/modules/publico/presupuestos/`, `backend/src/modules/presupuestos/envio/` — cubre: RF-15, RF-16
+- [ ] T042 La seña espera la confirmación del plan (H5): con aceptación parcial, `siguiente` avisa que falta la confirmación y el evento `presupuesto.aceptado` lleva `planPendiente`; la vista pública lo explica — archivos: `backend/src/modules/publico/presupuestos/aceptacion.service.ts`, `web/app/p/[token]/vista.tsx` — cubre: RF-10, RF-15
+- [ ] T043 Firma digitalizada en el PDF (H4): la imagen `firmaKey` de la Arquitecta embebida; sin imagen, el nombre; snapshot actualizado — archivos: `backend/src/modules/presupuestos/envio/documento.service.ts`, `backend/src/workers/pdf/plantillas/` — cubre: RF-12
+- [ ] T044 Aceptar partidas pendientes desde la web (H6): con sesión de cliente, la vista del presupuesto aceptado lista las partidas pendientes vigentes y las acepta; Playwright — archivos: `web/app/p/[token]/`, `web/tests/presupuestos.spec.ts` — cubre: RF-19
+- [ ] T045 [P] Web: duplicar para otro cliente y filtrar el buscador de ítems por rubro (H10) — archivos: `web/app/(estudio)/presupuestos/`, `web/components/presupuestos/buscador-items.tsx` — cubre: RF-6, RF-11
+- [ ] T046 [P] Vencimientos y límite del link (H12, H13): una versión ya reemplazada no avisa al vencer; límite de intentos propio para `/publico/presupuestos` con e2e de 429 — archivos: `backend/src/modules/presupuestos/jobs/vigencia.service.ts`, `backend/src/common/limite/` — cubre: RF-13, RF-17, RNF
+- [ ] T047 [P] Estados del presupuesto (H8): `.sdd/base/estados.md` con Enviado → Aceptado, Enviado → Cambios solicitados, nueva versión desde Enviado o Visto y regenerar desde Aceptado — archivos: `.sdd/base/estados.md` — cubre: Constitución IV
+- [ ] T048 Tests que faltan (H14): unit de `dominio/variables.ts`; e2e con IVA activo; Playwright del editor de obra, del seguimiento (anular, regenerar, comparar) y de la vista pública (pedir cambios, vencido, versión más nueva, ficha con cuenta); aviso al guardar como plantilla de lo que se omite (H16) — archivos: `backend/src/modules/presupuestos/dominio/`, `backend/test/e2e/`, `web/tests/` — cubre: RF-3, RF-4, RF-8, RF-13 a RF-18
 
 ## Matriz de trazabilidad
 | Requisito | Tareas | Tests |

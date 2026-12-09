@@ -106,7 +106,7 @@ Como Arquitecta, quiero crear un presupuesto, para un cliente.
 **Criterios de aceptación**
 - **CA-5.1** Elijo cliente (o lo creo, spec 002), tipo (`Obra` o `Encargo`), objeto ("Reforma integral baño y cocina"), dirección de la obra y punto de partida: en blanco, plantilla, duplicar un presupuesto anterior o desde un relevamiento.
 - **CA-5.2** Si es un **adicional**, lo creo desde la obra (o desde una incidencia de tipo problema técnico, spec 015, o un pedido de adicional del cliente) y queda vinculado.
-- **CA-5.3** El presupuesto nace en `Borrador`, versión 1, con la vigencia por defecto (parámetro, 7 días).
+- **CA-5.3** El presupuesto nace en `Borrador`, versión 1, con la vigencia por defecto (parámetro, 7 días; fijo en el código hasta la spec 020, D-026).
 - **CA-5.4** Cada presupuesto recibe un número correlativo por año con la versión al final (por ejemplo, `PRE-2026-0001 v2`); las nuevas versiones conservan el número y suben la versión. Formato configurable (spec 020).
 
 ### RF-6: Ítems del presupuesto de obra
@@ -121,9 +121,9 @@ Como Arquitecta, quiero crear un presupuesto, para un cliente.
 ### RF-7: Partidas del presupuesto de encargo
 
 **Criterios de aceptación**
-- **CA-7.1** Cada partida tiene número, título, viñetas de especificación, bloque Incluye / No incluye, plano de referencia adjunto, costo, precio global y moneda del presupuesto (ARS o USD).
+- **CA-7.1** Cada partida tiene número, título, viñetas de especificación, bloque Incluye / No incluye, plano de referencia adjunto (llega con la spec 014, D-026), costo, precio global y moneda del presupuesto (ARS o USD).
 - **CA-7.2** La instalación puede cargarse como partida separada.
-- **CA-7.3** Si el encargo es de un tercero, cargo el proveedor (spec 014).
+- **CA-7.3** Si el encargo es de un tercero, cargo el proveedor (spec 014; diferido, D-026).
 
 ### RF-8: Renglones de cierre
 
@@ -164,7 +164,7 @@ Como Arquitecta, quiero enviar el presupuesto por link, para que el cliente lo v
 - **CA-12.1** Al enviar, se genera el PDF con la plantilla de documento elegida (spec 020, por defecto la *Oscura* del MVP §16.5) con la firma digitalizada de la arquitecta.
 - **CA-12.2** Se envía al cliente un email con un link único (token no adivinable) y el estado pasa a `Enviado`. También puedo copiar el link para mandarlo por WhatsApp.
 - **CA-12.3** Un presupuesto enviado no se edita: para cambiarlo genero una nueva versión.
-- **CA-12.4** El PDF queda archivado en la carpeta Presupuestos.
+- **CA-12.4** El PDF queda archivado en la carpeta del cliente (la subcarpeta Presupuestos llega con la spec 017, D-026).
 
 ### RF-13: Seguimiento del envío
 
@@ -187,7 +187,7 @@ Como Cliente, quiero abrir el link y entender qué incluye y cuánto pago.
 **Criterios de aceptación**
 - **CA-15.1** Toco Aceptar, leo los términos y confirmo (con "deslizar para confirmar" o firma con el dedo, spec de UX). Se registran fecha, hora, IP y User-Agent (regla 10).
 - **CA-15.2** En encargos, antes de aceptar tildo las partidas que acepto; total y plan se recalculan en pantalla. Las no tildadas quedan `Pendiente` con vigencia propia.
-- **CA-15.3** El estado pasa a `Aceptado`, se genera la constancia de aceptación (PDF) en Términos y aceptaciones, y se notifica a la arquitecta.
+- **CA-15.3** El estado pasa a `Aceptado`, se genera la constancia de aceptación (PDF) en la carpeta del cliente (la subcarpeta Términos y aceptaciones llega con la spec 017, D-026), y se notifica a la arquitecta.
 - **CA-15.4** A continuación creo mi cuenta o inicio sesión (001/RF-2) y paso a subir el comprobante de la seña (spec 004).
 - **CA-15.5** Si el presupuesto es un adicional de una obra existente, no se crea cuenta (ya la tengo) y al validarse el pago correspondiente las tareas se suman a la obra.
 
@@ -263,3 +263,4 @@ Simulador o cotizador público (eliminado). Pago de la seña y validación (spec
 | 2026-12-07 | Creación (a partir de los documentos MVP y maestro) |
 | 2026-12-07 | Clarificación ronda 2 (asistente): numeración, plan con aceptación parcial, aumentos y borradores |
 | 2026-12-07 | Aprobada por Dani |
+| 2026-12-08 | Verificación: proveedor y plano de la partida, parámetros (vigencia, IVA, plantilla) y subcarpetas diferidos (D-026) |
