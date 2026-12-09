@@ -1,6 +1,6 @@
 # Plan técnico 006: Cronograma (Gantt)
 
-- **Estado:** En revisión
+- **Estado:** Aprobado (09/12/2026)
 - **Spec:** [spec.md](./spec.md) (aprobada el 09/12/2026)
 - **Fecha:** 2026-12-09
 
