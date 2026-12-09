@@ -96,3 +96,10 @@
 - **Impacto si cambio de opinión:** ninguno sobre el código.
 - **Urgencia:** alta: sin la migración, la 004 no se puede probar a mano en desarrollo.
 
+### [N-014] Carpetas fijas de documentos de la obra (CA-1.2) hasta la 017
+- **Contexto:** 005/CA-1.2 pide crear las carpetas fijas y archivar presupuesto, constancia y comprobante de la seña; el plan dice "módulo mínimo de documentos" pero no hay modelo de carpetas (llega con la 017) y el PDF del presupuesto no es un `Archivo`.
+- **Opciones:** A) inventar ya una tabla de carpetas que la 017 tendría que adoptar / B) `DocumentosPort` con implementación nula: la obra guarda el presupuesto y la cuota de la seña (de donde salen PDF, aceptación y comprobantes), y la 017 los archiva.
+- **Elegí:** B. Nada se pierde: todo sigue enlazado desde la obra.
+- **Impacto si cambio de opinión:** medio: una tabla y la implementación del puerto.
+- **Urgencia:** baja.
+

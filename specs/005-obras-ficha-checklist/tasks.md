@@ -4,8 +4,8 @@
 - **Leyenda:** `[P]` paralelizable · `cubre:` requisitos trazados · rutas: `backend/`, `web/`
 
 ## Fase 1 — Preparación
-- [ ] T001 Modelo Prisma de obras, fichas técnicas, historial, checklist, cambios de estado y liquidaciones de cancelación — archivos: `backend/prisma/schema.prisma` — cubre: RF-1, RF-2, RF-4, RF-6, RF-7
-- [ ] T002 [P] Puertos con implementación segura por defecto: `DocumentosPort`, `GeneradorTareasPort`, `CronogramaArmadoPort`, `TareasAsignadasPort`, `DisenoCerradoPort`, `ComprometidoPort` — archivos: `backend/src/modules/obras/puertos/` — cubre: RF-1, RF-5, RF-7
+- [x] T001 Modelo Prisma de obras, fichas técnicas, historial, checklist, cambios de estado y liquidaciones de cancelación — archivos: `backend/prisma/schema.prisma` — cubre: RF-1, RF-2, RF-4, RF-6, RF-7
+- [x] T002 [P] Puertos con implementación segura por defecto: `DocumentosPort`, `GeneradorTareasPort`, `CronogramaArmadoPort`, `TareasAsignadasPort`, `DisenoCerradoPort`, `ComprometidoPort` — archivos: `backend/src/modules/obras/puertos/` — cubre: RF-1, RF-5, RF-7
 
 ## Fase 2 — Tests (primero deben fallar)
 - [ ] T003 [P] Tests de la máquina de estados de la obra, incluidas todas las transiciones prohibidas — archivos: `backend/test/unit/obra-estados.spec.ts` — cubre: RF-5, RF-6, RF-7
