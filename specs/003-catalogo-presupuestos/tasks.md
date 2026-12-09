@@ -65,8 +65,8 @@
 
 
 ## Fase 7 — Correcciones de la re-verificación
-- [ ] T049 El plan de cuotas solo lo edita y confirma la Arquitecta (H17): `BLOQUEOS` deniega `plan-cuotas` EDITAR a los demás perfiles (guardar y confirmar el plan devuelven la vista con costos y margen); e2e de 409 `PERMISO_NO_EDITABLE` al intentar dárselo a Administración y de 403 con la matriz forzada — archivos: `backend/src/modules/permisos/matriz-base.ts`, `backend/test/` — cubre: RF-9, RF-10, Constitución II y III
-- [ ] T050 [P] Ajustes menores (H18–H21): `.sdd/base/estados.md` con la condición correcta de `VERSION_ANTERIOR_ACEPTADA`, la aceptación de la anterior mientras la nueva está en Borrador y el silencio de recordatorio y vencimiento con una versión nueva en curso; Playwright de duplicar para otro cliente y del filtro por rubro; referencias corregidas en los títulos de `presupuestos-obra.spec.ts` — archivos: `.sdd/base/estados.md`, `web/tests/` — cubre: RF-6, RF-11, Constitución IV
+- [x] T049 El plan de cuotas solo lo edita y confirma la Arquitecta (H17): `BLOQUEOS` deniega `plan-cuotas` EDITAR a los demás perfiles (guardar y confirmar el plan devuelven la vista con costos y margen); e2e de 409 `PERMISO_NO_EDITABLE` al intentar dárselo a Administración y de 403 con la matriz forzada — archivos: `backend/src/modules/permisos/matriz-base.ts`, `backend/test/` — cubre: RF-9, RF-10, Constitución II y III
+- [x] T050 [P] Ajustes menores (H18–H21): `.sdd/base/estados.md` con la condición correcta de `VERSION_ANTERIOR_ACEPTADA`, la aceptación de la anterior mientras la nueva está en Borrador y el silencio de recordatorio y vencimiento con una versión nueva en curso; Playwright de duplicar para otro cliente y del filtro por rubro; referencias corregidas en los títulos de `presupuestos-obra.spec.ts` — archivos: `.sdd/base/estados.md`, `web/tests/` — cubre: RF-6, RF-11, Constitución IV
 
 ## Matriz de trazabilidad
 | Requisito | Tareas | Tests |

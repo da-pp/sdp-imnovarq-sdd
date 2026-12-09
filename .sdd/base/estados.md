@@ -61,10 +61,10 @@ stateDiagram-v2
   Visto --> Anulado: Arquitecta (motivo)
 ```
 **Versiones** (la versión vieja conserva su estado; la nueva nace en `Borrador` y se envía con un link nuevo):
-- **Nueva versión** desde `Enviado`, `Visto` o `Cambios solicitados`, una sola por versión (CA-12.3, CA-16.3). El link viejo avisa que hay una versión más nueva y ya no permite aceptar ni pedir cambios.
+- **Nueva versión** desde `Enviado`, `Visto` o `Cambios solicitados`, una sola por versión (CA-12.3, CA-16.3). Mientras la nueva está en `Borrador`, la anterior sigue abierta y el cliente puede aceptarla; desde que la nueva se envía, el link viejo avisa que hay una versión más nueva y ya no permite aceptar ni pedir cambios.
 - **Regenerar a precios actuales** desde `Vencido`, o desde `Aceptado` cuando hay partidas pendientes vencidas: la versión nueva lleva solo esas partidas (CA-17.2, CA-19.2).
-- Enviar una versión nueva se rechaza si el cliente ya aceptó la anterior antes de crearla (`VERSION_ANTERIOR_ACEPTADA`); sí se envía la regenerada desde un `Aceptado`.
-- Una versión reemplazada que llega a su vigencia pasa a `Vencido` sin avisar a la Arquitecta.
+- Enviar una versión nueva se rechaza (`VERSION_ANTERIOR_ACEPTADA`) si el cliente aceptó la anterior **después** de crearse la nueva: hay una sola aceptación por número. Si la aceptación es anterior a la nueva versión, es una regeneración desde un `Aceptado` y sí se envía.
+- Con una versión nueva ya creada (aunque esté en `Borrador`), la anterior no manda el recordatorio al cliente y, al llegar a su vigencia, pasa a `Vencido` sin avisar a la Arquitecta: ella ya está trabajando en la nueva.
 
 - **Aceptación parcial (encargos):** cada partida tiene su estado `Pendiente` / `Aceptada`. El presupuesto pasa a `Aceptado` con al menos una partida aceptada; las pendientes conservan la vigencia de la versión y el cliente las acepta después desde su portal o desde el link, con sesión (CA-19.1). Pasada esa vigencia, solo se regeneran.
 - Un `Aceptado` no se edita ni se anula; cambios posteriores son adicionales.
