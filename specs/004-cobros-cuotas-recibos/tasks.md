@@ -5,11 +5,11 @@
 
 ## Fase 1 — Preparación
 - [x] T001 Modelo Prisma de cuotas, comprobantes, pagos, recibos, cambios del plan y cuentas bancarias del estudio — archivos: `backend/prisma/schema.prisma` — cubre: RF-1, RF-2, RF-5, RF-7, RF-10
-- [ ] T002 [P] Plantilla HTML de recibo y numeración `REC-AAAA-NNNN` sobre la secuencia común — archivos: `backend/templates/recibo-oscura.hbs`, `backend/src/modules/numeracion/` — cubre: RF-5
-- [ ] T003 [P] Puertos `HitosPort` y `AvanceCertificadoPort` con implementación nula — archivos: `backend/src/modules/cobros/puertos/` — cubre: RF-6, RF-9
+- [x] T002 [P] Plantilla HTML de recibo y numeración `REC-AAAA-NNNN` sobre la secuencia común — archivos: `backend/templates/recibo-oscura.hbs`, `backend/src/modules/numeracion/` — cubre: RF-5
+- [x] T003 [P] Puertos `HitosPort` y `AvanceCertificadoPort` con implementación nula — archivos: `backend/src/modules/cobros/puertos/` — cubre: RF-6, RF-9
 
 ## Fase 2 — Tests (primero deben fallar)
-- [ ] T004 [P] Tests de la máquina de estados de la cuota — archivos: `backend/test/unit/cuota-estados.spec.ts` — cubre: RF-1, RF-2, RF-8
+- [x] T004 [P] Tests de la máquina de estados de la cuota — archivos: `backend/test/unit/cuota-estados.spec.ts` — cubre: RF-1, RF-2, RF-8
 - [ ] T005 [P] e2e subida de comprobantes por cliente y contacto completo; datos bancarios por moneda — archivos: `backend/test/e2e/comprobantes.e2e-spec.ts` — cubre: RF-1
 - [ ] T006 [P] e2e validación: suma suficiente, insuficiente en espera, rechazo con motivo, recibo emitido — archivos: `backend/test/e2e/validacion.e2e-spec.ts` — cubre: RF-2, RF-5
 - [ ] T007 [P] e2e seña completa emite `SenaValidada`; adicional emite `AdicionalValidado`; fechas relativas calculadas — archivos: `backend/test/e2e/sena.e2e-spec.ts` — cubre: RF-3
@@ -23,7 +23,7 @@
 - [ ] T015 [P] Tests de visibilidad: Sis, diseñador y contratista sin acceso; cliente solo lo suyo — archivos: `backend/test/visibilidad/cobros.spec.ts` — cubre: RF-1, RF-11
 
 ## Fase 3 — Implementación núcleo
-- [ ] T016 Materialización de cuotas desde `PresupuestoAceptado` y `PlanConfirmado`; máquina de estados — archivos: `backend/src/modules/cobros/cuotas/` — cubre: RF-1, RF-3
+- [x] T016 Materialización de cuotas desde `PresupuestoAceptado` y `PlanConfirmado`; máquina de estados — archivos: `backend/src/modules/cobros/cuotas/` — cubre: RF-1, RF-3
 - [ ] T017 Comprobantes: subida, rechazo, validación por suma con bloqueo optimista e idempotencia — archivos: `backend/src/modules/cobros/comprobantes/` — cubre: RF-1, RF-2
 - [ ] T018 Pagos manuales — archivos: `backend/src/modules/cobros/pagos/` — cubre: RF-4
 - [ ] T019 Recibos: emisión en worker, anulación y reemisión — archivos: `backend/src/modules/cobros/recibos/` — cubre: RF-5

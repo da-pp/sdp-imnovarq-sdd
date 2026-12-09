@@ -25,3 +25,10 @@
 - **Impacto si cambio de opinión:** medio: rutas nuevas por obra en la 005 (las de presupuesto pueden quedar) y ajustar la validación de suma del plan en curso.
 - **Urgencia:** no bloquea la 004; la 005 debe retomarlo.
 
+### [N-005] Plan confirmado otra vez con cuotas ya creadas
+- **Contexto:** 004/T016. Si el cliente acepta después partidas pendientes (003, CA-19.1), la Arquitecta vuelve a confirmar el plan y llega otro `presupuesto.plan-confirmado` con cuotas ya materializadas (quizá con la seña pagada).
+- **Opciones:** A) ignorarlo y dejar que la Arquitecta edite el plan en curso a mano / B) alinear con el plan nuevo las cuotas que todavía se pueden editar (programadas, habilitadas, vencidas), crear las que falten y borrar las que sobren sin pagar; las pagadas y en validación no se tocan.
+- **Elegí:** B. Mantiene las cuotas iguales al plan que el cliente ve, sin tocar dinero ya cobrado.
+- **Impacto si cambio de opinión:** bajo: un método (`CuotasService.materializar`).
+- **Urgencia:** no. Pendiente: si el plan nuevo cambia el monto de una cuota ya pagada, hoy no se avisa (caso raro; lo cubriría el plan en curso de RF-7).
+
