@@ -10,7 +10,7 @@
 ## Fase 2 — Tests (primero deben fallar)
 - [x] T003 [P] Tests de la máquina de estados de la obra, incluidas todas las transiciones prohibidas — archivos: `backend/test/unit/obra-estados.spec.ts` — cubre: RF-5, RF-6, RF-7
 - [x] T004 [P] e2e creación por `SenaValidada`: obra, ficha prellenada, carpetas, checklist; idempotencia — archivos: `backend/test/e2e/obra-creacion.e2e-spec.ts` — cubre: RF-1, RF-2
-- [ ] T005 [P] e2e ficha técnica: edición e historial — archivos: `backend/test/e2e/ficha-tecnica.e2e-spec.ts` — cubre: RF-2
+- [x] T005 [P] e2e ficha técnica: edición e historial — archivos: `backend/test/e2e/ficha-tecnica.e2e-spec.ts` — cubre: RF-2
 - [ ] T006 [P] e2e equipo: diseñador opcional y obra sin diseño — archivos: `backend/test/e2e/obra-equipo.e2e-spec.ts` — cubre: RF-3
 - [ ] T007 [P] e2e checklist: carga, completado por el cliente, recordatorios — archivos: `backend/test/e2e/checklist.e2e-spec.ts` — cubre: RF-4
 - [ ] T008 [P] Tests de condiciones de inicio con puertos simulados; e2e inicio bloqueado y exitoso con evento `ObraIniciada` — archivos: `backend/test/e2e/obra-inicio.e2e-spec.ts` — cubre: RF-5
@@ -21,7 +21,7 @@
 ## Fase 3 — Implementación núcleo
 - [x] T012 Módulo `obras`: máquina de estados y registro de cambios — archivos: `backend/src/modules/obras/` — cubre: RF-5, RF-6, RF-7
 - [x] T013 Suscriptor de `SenaValidada`: creación idempotente, ficha prellenada, carpetas fijas mínimas y checklist — archivos: `backend/src/modules/obras/creacion/` — cubre: RF-1
-- [ ] T014 Ficha técnica con historial y exposición de horarios y reglamento — archivos: `backend/src/modules/obras/ficha/` — cubre: RF-2
+- [x] T014 Ficha técnica con historial y exposición de horarios y reglamento — archivos: `backend/src/modules/obras/ficha/` — cubre: RF-2
 - [ ] T015 Equipo de la obra y notificaciones de asignación — archivos: `backend/src/modules/obras/equipo/` — cubre: RF-3
 - [ ] T016 Checklist con recordatorios y `ChecklistCompletoPort` — archivos: `backend/src/modules/obras/checklist/` — cubre: RF-4
 - [ ] T017 `CondicionesInicio` e inicio con evento `ObraIniciada` — archivos: `backend/src/modules/obras/inicio/` — cubre: RF-5
