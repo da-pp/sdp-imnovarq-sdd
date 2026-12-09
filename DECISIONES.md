@@ -39,3 +39,10 @@
 - **Impacto si cambio de opinión:** bajo: el aviso sale del consumidor `cobros.comprobante-subido`; la 018 agrega el canal.
 - **Urgencia:** no.
 
+### [N-004] Cuándo se habilitan y vencen las cuotas con fecha
+- **Contexto:** 004/RF-6, RF-8, CA-3.4. La spec no fija con cuánta anticipación se habilita una cuota con fecha ni qué fecha tiene una cuota "a N días del anticipo".
+- **Opciones:** A) habilitar el mismo día del vencimiento / B) habilitar 3 días antes (lo mismo que el recordatorio previo de RF-8) y vencer al día siguiente sin pago.
+- **Elegí:** B. FECHA: fecha prevista = la del plan. RELATIVO: fecha prevista = acreditación de la seña + días (sea cual sea el texto de "desde"; hoy solo se usa ANTICIPO). Las de hito no tienen fecha y nunca vencen solas.
+- **Impacto si cambio de opinión:** bajo: una constante del barrido diario (T023) y `Sena.fijarRelativas`.
+- **Urgencia:** media: confirmar los 3 días con el estudio antes de producción.
+

@@ -12,7 +12,7 @@
 - [x] T004 [P] Tests de la máquina de estados de la cuota — archivos: `backend/test/unit/cuota-estados.spec.ts` — cubre: RF-1, RF-2, RF-8
 - [x] T005 [P] e2e subida de comprobantes por cliente y contacto completo; datos bancarios por moneda — archivos: `backend/test/e2e/comprobantes.e2e-spec.ts` — cubre: RF-1
 - [x] T006 [P] e2e validación: suma suficiente, insuficiente en espera, rechazo con motivo, recibo emitido — archivos: `backend/test/e2e/validacion.e2e-spec.ts` — cubre: RF-2, RF-5
-- [ ] T007 [P] e2e seña completa emite `SenaValidada`; adicional emite `AdicionalValidado`; fechas relativas calculadas — archivos: `backend/test/e2e/sena.e2e-spec.ts` — cubre: RF-3
+- [x] T007 [P] e2e seña completa emite `SenaValidada`; adicional emite `AdicionalValidado`; fechas relativas calculadas — archivos: `backend/test/e2e/sena.e2e-spec.ts` — cubre: RF-3
 - [ ] T008 [P] e2e pago manual en efectivo y transferencia — archivos: `backend/test/e2e/pago-manual.e2e-spec.ts` — cubre: RF-4
 - [ ] T009 [P] e2e numeración correlativa, anulación con motivo y reemisión; snapshot del recibo — archivos: `backend/test/e2e/recibos.e2e-spec.ts` — cubre: RF-5
 - [ ] T010 [P] e2e cuotas por hito de evento y por fecha; unit con `HitosPort` simulado — archivos: `backend/test/e2e/cuotas-hito.e2e-spec.ts` — cubre: RF-6
@@ -27,7 +27,7 @@
 - [x] T017 Comprobantes: subida, rechazo, validación por suma con bloqueo optimista e idempotencia — archivos: `backend/src/modules/cobros/comprobantes/` — cubre: RF-1, RF-2
 - [ ] T018 Pagos manuales — archivos: `backend/src/modules/cobros/pagos/` — cubre: RF-4
 - [ ] T019 Recibos: emisión en worker, anulación y reemisión — archivos: `backend/src/modules/cobros/recibos/` — cubre: RF-5
-- [ ] T020 Evento `SenaValidada` / `AdicionalValidado` y cálculo de fechas relativas — archivos: `backend/src/modules/cobros/sena/` — cubre: RF-3
+- [x] T020 Evento `SenaValidada` / `AdicionalValidado` y cálculo de fechas relativas — archivos: `backend/src/modules/cobros/sena/` — cubre: RF-3
 - [ ] T021 Disparadores por fecha, hito de evento y hito de cronograma (vía puerto) — archivos: `backend/src/modules/cobros/disparadores/` — cubre: RF-6
 - [ ] T022 Edición del plan en curso con historial y notificaciones — archivos: `backend/src/modules/cobros/plan/` — cubre: RF-7
 - [ ] T023 Jobs de recordatorio, vencimiento y lista de morosos — archivos: `backend/src/modules/cobros/jobs/` — cubre: RF-8
