@@ -41,7 +41,7 @@
 - [ ] T029 e2e Playwright: subir comprobante de la seña y validarlo — archivos: `web/tests/cobros.spec.ts` — cubre: RF-1, RF-2, RF-3
 
 ## Fase 5 — Pulido
-- [ ] T030 [P] Deslizar para confirmar en validar y registrar pago — archivos: `web/components/` — cubre: —
+- [x] T030 [P] Deslizar para confirmar en validar y registrar pago — archivos: `web/components/` — cubre: —
 - [x] T031 [P] Documentar endpoints en OpenAPI — archivos: `backend/src/modules/cobros/` — cubre: —
 
 ## Matriz de trazabilidad
