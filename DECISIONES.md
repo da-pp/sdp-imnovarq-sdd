@@ -88,3 +88,11 @@
 - **Impacto si cambio de opinión:** bajo: mover una carpeta de la web y un enlace.
 - **Urgencia:** baja.
 
+### [N-013] T029 (Playwright de cobros) bloqueada: falta la migración en la base de desarrollo
+- **Contexto:** el e2e de la web corre contra la base de desarrollo (`localhost:5432/innovarq`), que no tiene aplicada `20261209010000_cobros` (`prisma migrate status`). Sin esas tablas, `/estado-de-cuenta` da 500 (P2021). La regla de la noche prohíbe migraciones contra bases reales.
+- **Opciones:** A) aplicar la migración igual / B) armar un entorno aislado (Postgres, Redis, backend y web en otros puertos) / C) dejar el spec escrito y pedir la migración.
+- **Elegí:** C. El spec está en W `5e2bd06` (`tests/cobros.spec.ts`); sus dos primeros pasos (enviar y aceptar) pasaron. B duplicaba servidores y el `.next` de la web en uso. T029 queda sin marcar.
+- **Para destrabar:** en el backend, `npx prisma migrate deploy`; después `npx playwright test tests/cobros.spec.ts` en la web; al terminar, restaurar las credenciales de la Arquitecta de prueba y limpiar `limite:*` en Redis.
+- **Impacto si cambio de opinión:** ninguno sobre el código.
+- **Urgencia:** alta: sin la migración, la 004 no se puede probar a mano en desarrollo.
+
