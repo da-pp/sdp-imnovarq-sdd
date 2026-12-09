@@ -19,7 +19,7 @@
 - [x] T011 [P] e2e edición del plan en curso: suma, historial, notificación — archivos: `backend/test/e2e/plan-en-curso.e2e-spec.ts` — cubre: RF-7
 - [x] T012 [P] Tests de recordatorios y morosos con reloj simulado — archivos: `backend/test/unit/recordatorios-cuotas.spec.ts` — cubre: RF-8
 - [x] T013 [P] Tests de ejecutado contra pagado con avance simulado y alerta por umbral — archivos: `backend/test/unit/ejecutado-pagado.spec.ts` — cubre: RF-9
-- [ ] T014 [P] e2e cuotas y pagos en USD con saldos separados; estado de cuenta del cliente — archivos: `backend/test/e2e/estado-de-cuenta.e2e-spec.ts` — cubre: RF-10, RF-11
+- [x] T014 [P] e2e cuotas y pagos en USD con saldos separados; estado de cuenta del cliente — archivos: `backend/test/e2e/estado-de-cuenta.e2e-spec.ts` — cubre: RF-10, RF-11
 - [ ] T015 [P] Tests de visibilidad: Sis, diseñador y contratista sin acceso; cliente solo lo suyo — archivos: `backend/test/visibilidad/cobros.spec.ts` — cubre: RF-1, RF-11
 
 ## Fase 3 — Implementación núcleo
@@ -32,7 +32,7 @@
 - [x] T022 Edición del plan en curso con historial y notificaciones — archivos: `backend/src/modules/cobros/plan/` — cubre: RF-7
 - [x] T023 Jobs de recordatorio, vencimiento y lista de morosos — archivos: `backend/src/modules/cobros/jobs/` — cubre: RF-8
 - [x] T024 Indicador de ejecutado contra pagado con alerta — archivos: `backend/src/modules/cobros/avance/` — cubre: RF-9
-- [ ] T025 Estado de cuenta por moneda y cuentas bancarias del estudio — archivos: `backend/src/modules/cobros/estado-de-cuenta/` — cubre: RF-10, RF-11
+- [x] T025 Estado de cuenta por moneda y cuentas bancarias del estudio — archivos: `backend/src/modules/cobros/estado-de-cuenta/` — cubre: RF-10, RF-11
 
 ## Fase 4 — Integración (web)
 - [ ] T026 [P] Portal del cliente: plan de cuotas, datos para transferir, subir comprobante, recibos — archivos: `web/app/mi-obra/pagos/` — cubre: RF-1, RF-10, RF-11

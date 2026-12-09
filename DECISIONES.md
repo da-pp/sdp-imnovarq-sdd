@@ -74,3 +74,10 @@
 - **Impacto si cambio de opinión:** bajo.
 - **Urgencia:** baja; **confirmar el 15 %** con el estudio. Además: la alerta se evalúa al registrarse cada pago (avisa una vez por pago que deje la diferencia sobre el umbral); con la 007 habrá que evaluarla también al certificar avance.
 
+### [N-011] Quién administra las cuentas bancarias del estudio
+- **Contexto:** 004/CA-1.1. Las cuentas son parámetros del estudio; en la matriz, `configuracion` es L para la Arquitecta y E solo para Sistema; Administración no tiene acceso.
+- **Opciones:** A) dárselas a Administración (cambia la matriz: es de seguridad) / B) respetar la matriz: Sistema edita, la Arquitecta lee.
+- **Elegí:** B. El estado de cuenta es por cliente (`GET /estado-de-cuenta`), no por obra, hasta la 005 (N-003).
+- **Impacto si cambio de opinión:** bajo: el recurso del `@Requiere` de 3 rutas, o una fila de la matriz.
+- **Urgencia:** media: **confirmar si Administración debería cargar las cuentas** (es lo más natural en el día a día).
+
