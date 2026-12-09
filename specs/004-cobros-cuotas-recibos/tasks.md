@@ -20,7 +20,7 @@
 - [x] T012 [P] Tests de recordatorios y morosos con reloj simulado — archivos: `backend/test/unit/recordatorios-cuotas.spec.ts` — cubre: RF-8
 - [x] T013 [P] Tests de ejecutado contra pagado con avance simulado y alerta por umbral — archivos: `backend/test/unit/ejecutado-pagado.spec.ts` — cubre: RF-9
 - [x] T014 [P] e2e cuotas y pagos en USD con saldos separados; estado de cuenta del cliente — archivos: `backend/test/e2e/estado-de-cuenta.e2e-spec.ts` — cubre: RF-10, RF-11
-- [ ] T015 [P] Tests de visibilidad: Sis, diseñador y contratista sin acceso; cliente solo lo suyo — archivos: `backend/test/visibilidad/cobros.spec.ts` — cubre: RF-1, RF-11
+- [x] T015 [P] Tests de visibilidad: Sis, diseñador y contratista sin acceso; cliente solo lo suyo — archivos: `backend/test/visibilidad/cobros.spec.ts` — cubre: RF-1, RF-11
 
 ## Fase 3 — Implementación núcleo
 - [x] T016 Materialización de cuotas desde `PresupuestoAceptado` y `PlanConfirmado`; máquina de estados — archivos: `backend/src/modules/cobros/cuotas/` — cubre: RF-1, RF-3
