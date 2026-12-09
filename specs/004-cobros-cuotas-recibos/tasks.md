@@ -42,7 +42,7 @@
 
 ## Fase 5 — Pulido
 - [ ] T030 [P] Deslizar para confirmar en validar y registrar pago — archivos: `web/components/` — cubre: —
-- [ ] T031 [P] Documentar endpoints en OpenAPI — archivos: `backend/src/modules/cobros/` — cubre: —
+- [x] T031 [P] Documentar endpoints en OpenAPI — archivos: `backend/src/modules/cobros/` — cubre: —
 
 ## Matriz de trazabilidad
 | Requisito | Tareas | Tests |
