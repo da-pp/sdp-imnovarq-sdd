@@ -114,3 +114,10 @@
 - **Impacto si cambio de opinión:** bajo: funciones puras (`creacion/reglas.ts`) y dos variables de entorno.
 - **Urgencia:** media: **confirmar la lista de artefactos por ambiente y si los encargos generan obra.**
 
+### [N-016] Los contactos adicionales no completan el checklist
+- **Contexto:** 005/CA-4.2 dice que «el cliente» completa el checklist. La matriz tiene `checklist-cliente` en E para el cliente, pero la regla de la 001/RF-8 (`permisoEfectivoDeContacto`) solo deja editar a un contacto «Completo» en `comprobantes-recibos`.
+- **Opciones:** A) ampliar la regla del contacto a `checklist-cliente` (cambia una regla de seguridad) / B) respetarla: los contactos leen el checklist, lo completa el titular.
+- **Elegí:** B.
+- **Impacto si cambio de opinión:** bajo: una línea en `permisos/alcance/contacto.ts` y un test.
+- **Urgencia:** media: **confirmar si un contacto con permiso Completo debería poder cargar estos datos** (es probable que sí: suele ser la pareja del titular).
+
