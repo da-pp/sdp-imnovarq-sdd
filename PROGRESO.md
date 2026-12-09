@@ -11,10 +11,10 @@ La rama nocturna sale de `main` en el SDD y de `003-catalogo-presupuestos` en B 
 - 003 H22 (W `e9eb3ff`), H23 y H24 (SDD `4f769cd`): retoques de texto de la verificación final.
 
 ## En curso
-- 006: spec y plan aprobados el 09/12; `tasks.md` con 40 tareas (rama `006-cronograma-gantt`). Siguiente: `/sdd-implement`.
+- 006 (rama `006-cronograma-gantt` en los tres repos): T001 (B `0e36aa9`; migración `20261210010000_cronograma`, sin aplicar en desarrollo; N-023), T002 (B `2147478`, `5d3353d`), T003 (B `b301441`), T004 (B `8ba492d`), T005+T017 (B `704c81c`), T006+T007+T018 (B `f26495e`), T008 (B `fe74f1d`; reglas puras de T019). Siguiente: T009-T016 (e2e) y T019-T028.
 
 ## Próximas
-1. 006: implementar (empezando por T001 y los tests del motor).
+1. 006: tests e2e (T009-T016) y núcleo del backend (T019-T029); después la web.
 
 ## Notas para retomar
 - Playwright cambia las credenciales de desarrollo de la Arquitecta: después de correrlo, restaurarlas con
