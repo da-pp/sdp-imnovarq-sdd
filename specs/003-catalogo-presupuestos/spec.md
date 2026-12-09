@@ -264,3 +264,4 @@ Simulador o cotizador público (eliminado). Pago de la seña y validación (spec
 | 2026-12-07 | Clarificación ronda 2 (asistente): numeración, plan con aceptación parcial, aumentos y borradores |
 | 2026-12-07 | Aprobada por Dani |
 | 2026-12-08 | Verificación: proveedor y plano de la partida, parámetros (vigencia, IVA, plantilla) y subcarpetas diferidos (D-026) |
+| 2026-12-08 | Re-verificación: adicionales (crear desde incidencia o pedido, validar la obra, sumar tareas) diferidos a las specs 004 y 005 (D-026; CA-5.2, CA-15.5) |
