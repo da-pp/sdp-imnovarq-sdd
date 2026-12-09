@@ -49,8 +49,8 @@
 - [x] T036 e2e Playwright: armar, enviar, aceptar parcialmente y confirmar plan — archivos: `web/tests/presupuestos.spec.ts` — cubre: RF-10, RF-12, RF-15
 
 ## Fase 5 — Pulido
-- [ ] T037 [P] Regla de arquitectura (oxlint o test, D-015) que prohíbe devolver entidades de presupuesto sin serializador — archivos: `backend/test/arquitectura/` — cubre: RF-9
-- [ ] T038 [P] Rendimiento: PDF en menos de 5 s p95 con concurrencia limitada — archivos: `backend/src/workers/pdf/` — cubre: RNF
+- [x] T037 [P] Regla de arquitectura (oxlint o test, D-015) que prohíbe devolver entidades de presupuesto sin serializador — archivos: `backend/test/arquitectura/` — cubre: RF-9
+- [x] T038 [P] Rendimiento: PDF en menos de 5 s p95 con concurrencia limitada — archivos: `backend/src/workers/pdf/` — cubre: RNF
 
 ## Matriz de trazabilidad
 | Requisito | Tareas | Tests |
