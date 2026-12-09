@@ -4,12 +4,12 @@ Repos: `sdp-imnovarq-sdd` (SDD), `sdp-imnovarq-backend` (B), `sdp-imnovarq-web` 
 La rama nocturna sale de `main` en el SDD y de `003-catalogo-presupuestos` en B y W. Nada se sube.
 
 ## Completadas
-- 004 T002 (B `e4d38f5`), T003 (B `3534bcc`), T004+T016 (B `e841608`), T005 (B `58a6f43`), T006+T017 (B `3dfa97e`), T007+T020 (B `69cd7d6`), T008+T018 (B `7d29f7f`), T009+T019 (B `9c4c265`), T010+T021 (B `c56c50a`), T011+T022 (B `44c8abb`; más `4dc11e9` y su formato: timeout del e2e de PDF de la 003).
+- 004 T002 (B `e4d38f5`), T003 (B `3534bcc`), T004+T016 (B `e841608`), T005 (B `58a6f43`), T006+T017 (B `3dfa97e`), T007+T020 (B `69cd7d6`), T008+T018 (B `7d29f7f`), T009+T019 (B `9c4c265`), T010+T021 (B `c56c50a`), T011+T022 (B `44c8abb`; más `4dc11e9` y su formato: timeout del e2e de PDF de la 003), T012+T023 (B `585587e`).
 - 004 T001: modelo y migración `20261209010000_cobros` (B `26a5483`).
 - 003 H22 (W `e9eb3ff`), H23 y H24 (SDD `4f769cd`): retoques de texto de la verificación final.
 
 ## En curso
-- 004 T012+T023: jobs diarios (habilitar, recordatorios 3 días antes y el día, vencer y avisar), morosos y recordatorio manual.
+- 004 T013+T024: ejecutado contra pagado (AvanceCertificadoPort nulo) con alerta por umbral.
 
 ## Próximas
 1. 004: T001 → T031, en el orden de tasks.md.
