@@ -51,7 +51,7 @@
 
 ## Fase 7 — Pedidos de la revisión (N-017, 09/12/2026)
 - [x] T035 Al cancelar una obra, sus cuotas pendientes se anulan (dejan de recordarse y de figurar en morosos) — archivos: `backend/src/modules/obras/cancelacion/`, `backend/src/modules/cobros/` — cubre: CA-7.2
-- [ ] T036 Registrar la devolución o el cobro final de una liquidación confirmada, con su recibo — archivos: `backend/src/modules/obras/cancelacion/`, `backend/src/modules/cobros/`, `web/app/(estudio)/obras/[id]/estado/` — cubre: CA-7.2
+- [ ] T036 Cobro final como cuota «Saldo por cancelación» y devolución con constancia numerada; liquidación Saldada (plan §cancelar) — archivos: `backend/src/modules/obras/cancelacion/`, `backend/src/modules/cobros/`, `web/app/(estudio)/obras/[id]/estado/` — cubre: CA-7.2
 
 ## Matriz de trazabilidad
 | Requisito | Tareas | Tests |

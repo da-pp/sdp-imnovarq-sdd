@@ -88,7 +88,7 @@ Qué ve y qué hace cada perfil en este módulo (detalle global en `.sdd/base/pe
 
 **Criterios de aceptación**
 - **CA-7.1** Puedo cancelar una obra en cualquier estado previo a `Finalizada`, con motivo obligatorio y confirmación reforzada (deslizar para confirmar).
-- **CA-7.2** Las tareas abiertas se cierran como canceladas, se notifica a todos y el sistema calcula el saldo con el cliente, por moneda: lo cobrado contra lo ejecutado (tareas aprobadas valuadas a precio de presupuesto), las compras y encargos ya comprometidos y los gastos del cliente. Administración revisa el saldo propuesto, lo confirma y registra la devolución o el cobro final, con recibo.
+- **CA-7.2** Las tareas abiertas se cierran como canceladas, se notifica a todos y el sistema calcula el saldo con el cliente, por moneda: lo cobrado contra lo ejecutado (tareas aprobadas valuadas a precio de presupuesto), las compras y encargos ya comprometidos y los gastos del cliente. Administración revisa el saldo propuesto y lo confirma. Al cancelar, las cuotas pendientes se anulan (las que están en validación esperan a Administración). Si el cliente debe, al confirmar se genera una cuota «Saldo por cancelación», ya habilitada, que el cliente paga como cualquier otra (comprobante, validación y recibo). Si el estudio devuelve, Administración registra la devolución (monto, medio, fecha y comprobante de su transferencia) y se emite una **constancia de devolución** numerada, que el cliente recibe por email y ve en Mis pagos. Al pagarse esa cuota o registrarse la devolución, la liquidación queda **saldada**; con saldo cero, queda saldada al confirmarla (N-017).
 
 ### RF-8: Carpeta de obra y lista de obras
 
