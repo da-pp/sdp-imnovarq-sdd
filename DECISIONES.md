@@ -53,3 +53,17 @@
 - **Impacto si cambio de opinión:** bajo: el filtro `conSenaPagada` de `Disparadores`.
 - **Urgencia:** baja.
 
+### [N-008] Plan en curso: total fijo por presupuesto; estado de las cuotas editadas
+- **Contexto:** 004/RF-7 pide que la suma iguale "presupuesto + adicionales aceptados". Con N-003 las cuotas cuelgan del presupuesto y la obra recién existe con la 005.
+- **Opciones:** A) sumar por obra ya / B) por presupuesto: la suma nueva = la suma actual de sus cuotas; cada adicional tiene su propio plan.
+- **Elegí:** B, con `PUT /presupuestos/{id}/plan-en-curso` (no se toca el `PUT .../cuotas` de la 003). Editar una cuota no cambia su estado: una Habilitada con fecha nueva sigue habilitada y una Vencida con fecha futura sigue vencida hasta que la paguen. Una cuota con comprobantes (rechazados) no se puede quitar, solo cambiar.
+- **Impacto si cambio de opinión:** medio: al llegar la 005 hace falta la vista por obra (sumar sus presupuestos); el estado tras editar es un `if` en `PlanEnCursoService.guardar`.
+- **Urgencia:** media (revisar con la 005).
+
+### [N-009] Keys del outbox por evento de cobros
+- **Contexto:** el outbox retiene los mensajes de una key mientras uno anterior de esa key reintenta. `cobros.sena-validada` no tiene consumidor hasta la 005 y reintentaba con key = presupuestoId, bloqueando `cobros.plan-modificado`.
+- **Opciones:** A) consumidor provisorio que descarte SenaValidada / B) keys propias por evento (`sena-…`, `adicional-…`, `plan-…`).
+- **Elegí:** B: no se pierde ningún SenaValidada; la 005 los consume al llegar (los más viejos pueden haber ido a dead letters: revisar al desplegar la 005).
+- **Impacto si cambio de opinión:** bajo.
+- **Urgencia:** media: **antes de desplegar la 004 sin la 005**, decidir qué hacer con los SenaValidada que caigan en dead letters.
+

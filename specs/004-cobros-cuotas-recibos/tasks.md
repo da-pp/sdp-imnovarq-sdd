@@ -16,7 +16,7 @@
 - [x] T008 [P] e2e pago manual en efectivo y transferencia — archivos: `backend/test/e2e/pago-manual.e2e-spec.ts` — cubre: RF-4
 - [x] T009 [P] e2e numeración correlativa, anulación con motivo y reemisión; snapshot del recibo — archivos: `backend/test/e2e/recibos.e2e-spec.ts` — cubre: RF-5
 - [x] T010 [P] e2e cuotas por hito de evento y por fecha; unit con `HitosPort` simulado — archivos: `backend/test/e2e/cuotas-hito.e2e-spec.ts` — cubre: RF-6
-- [ ] T011 [P] e2e edición del plan en curso: suma, historial, notificación — archivos: `backend/test/e2e/plan-en-curso.e2e-spec.ts` — cubre: RF-7
+- [x] T011 [P] e2e edición del plan en curso: suma, historial, notificación — archivos: `backend/test/e2e/plan-en-curso.e2e-spec.ts` — cubre: RF-7
 - [ ] T012 [P] Tests de recordatorios y morosos con reloj simulado — archivos: `backend/test/unit/recordatorios-cuotas.spec.ts` — cubre: RF-8
 - [ ] T013 [P] Tests de ejecutado contra pagado con avance simulado y alerta por umbral — archivos: `backend/test/unit/ejecutado-pagado.spec.ts` — cubre: RF-9
 - [ ] T014 [P] e2e cuotas y pagos en USD con saldos separados; estado de cuenta del cliente — archivos: `backend/test/e2e/estado-de-cuenta.e2e-spec.ts` — cubre: RF-10, RF-11
@@ -29,7 +29,7 @@
 - [x] T019 Recibos: emisión en worker, anulación y reemisión — archivos: `backend/src/modules/cobros/recibos/` — cubre: RF-5
 - [x] T020 Evento `SenaValidada` / `AdicionalValidado` y cálculo de fechas relativas — archivos: `backend/src/modules/cobros/sena/` — cubre: RF-3
 - [x] T021 Disparadores por fecha, hito de evento y hito de cronograma (vía puerto) — archivos: `backend/src/modules/cobros/disparadores/` — cubre: RF-6
-- [ ] T022 Edición del plan en curso con historial y notificaciones — archivos: `backend/src/modules/cobros/plan/` — cubre: RF-7
+- [x] T022 Edición del plan en curso con historial y notificaciones — archivos: `backend/src/modules/cobros/plan/` — cubre: RF-7
 - [ ] T023 Jobs de recordatorio, vencimiento y lista de morosos — archivos: `backend/src/modules/cobros/jobs/` — cubre: RF-8
 - [ ] T024 Indicador de ejecutado contra pagado con alerta — archivos: `backend/src/modules/cobros/avance/` — cubre: RF-9
 - [ ] T025 Estado de cuenta por moneda y cuentas bancarias del estudio — archivos: `backend/src/modules/cobros/estado-de-cuenta/` — cubre: RF-10, RF-11
