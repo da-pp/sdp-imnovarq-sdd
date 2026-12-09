@@ -81,3 +81,10 @@
 - **Impacto si cambio de opinión:** bajo: el recurso del `@Requiere` de 3 rutas, o una fila de la matriz.
 - **Urgencia:** media: **confirmar si Administración debería cargar las cuentas** (es lo más natural en el día a día).
 
+### [N-012] Dónde vive la pantalla de pagos de la Arquitecta
+- **Contexto:** 004/T028 pide `web/app/obras/[id]/pagos/`. Las obras llegan con la 005 y el plan en curso y el ejecutado vs pagado son por presupuesto (N-003, N-008).
+- **Opciones:** A) crear ya `/obras/[id]` con el id del presupuesto (una URL que después cambia de significado) / B) `/presupuestos/[id]/pagos`, enlazada desde el seguimiento del presupuesto aceptado.
+- **Elegí:** B. Al llegar la 005, la ficha de la obra enlaza a esta pantalla o la absorbe.
+- **Impacto si cambio de opinión:** bajo: mover una carpeta de la web y un enlace.
+- **Urgencia:** baja.
+
