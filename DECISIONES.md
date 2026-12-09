@@ -103,3 +103,14 @@
 - **Impacto si cambio de opinión:** medio: una tabla y la implementación del puerto.
 - **Urgencia:** baja.
 
+### [N-015] Valores por defecto al crear la obra
+- **Contexto:** 005/CA-1.1, CA-2.1 y CA-4.1 dejan abiertos el armado del nombre, el parámetro de garantía, qué artefactos lleva cada ambiente y la fecha límite del checklist. Tampoco distinguen obra de encargo.
+- **Opciones / Elegí:**
+  - Nombre: «Casa Belgrano» = tipo de inmueble del relevamiento (o «Obra») + lo que sigue a la última coma de la dirección (barrio), o la calle sin altura. Editable.
+  - Garantía: `meses_garantia` del presupuesto si está; si no, `OBRAS_GARANTIA_MESES` (12).
+  - Checklist: cocina → heladera, horno, microondas, extractor; lavadero → lavarropas y calefón (sin lavadero, van a la cocina). Otros ambientes, nada: la Arquitecta agrega. Fecha límite: hoy + `OBRAS_CHECKLIST_DIAS` (14).
+  - Encargos: también crean obra (la spec no distingue; es lo reversible: se puede filtrar después).
+  - `Cuota.obraId` no se completa para las cuotas propias del presupuesto: la seña lo usa para reconocer adicionales; la obra llega a sus cuotas por el presupuesto.
+- **Impacto si cambio de opinión:** bajo: funciones puras (`creacion/reglas.ts`) y dos variables de entorno.
+- **Urgencia:** media: **confirmar la lista de artefactos por ambiente y si los encargos generan obra.**
+
