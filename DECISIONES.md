@@ -240,3 +240,16 @@ Cambios pedidos, convertidos en tareas:
 - **Corrección de N-022:** los cinco tópicos `obra.*` **comparten** la clave `obra-<id>`, así que uno sin consumidor retiene a los siguientes de la misma obra. La 006 los consume a todos (plan §6).
 - **Impacto si cambio de opinión:** bajo (datos editables).
 - **Urgencia:** baja; revisar las fechas antes de producción.
+
+### [N-024] Spec 006, backend (T009-T029): criterios tomados al implementar
+- **Contexto:** al hacer el núcleo del backend aparecieron detalles que el plan no fijaba.
+- **Elegí:**
+  - **Corrección de T001:** `franjas_ruido` había quedado en `relevamientos`; va en `fichas_tecnicas` (B `352fb94`). La migración, sin aplicar en ninguna base, se corrigió en el mismo archivo.
+  - **Reanudación (CA-7.2):** son «pendientes» las tareas con inicio en el día de la suspensión o después. Se corren N días de obra (N = días de obra entre la suspensión y la reanudación) con una restricción «no antes de»; las que estaban en curso solo saltan el tramo bloqueado. Cuando la 007 dé estados reales, se puede afinar.
+  - **Alertas (CA-11.2):** se avisa al contratista previsto solo en obras **En curso**, en la mañana del día de obra anterior (o del primero que corra el job, sin repetir). En Pendiente de inicio no se avisa, porque la fecha de inicio todavía no es firme. CA-11.1 (atrasadas y por vencer) usa la misma marca de aviso y queda sin efecto hasta que la 007 dé estados.
+  - **Recálculos externos con conflictos** (feriados, ficha): se guardan igual y avisan a la Arquitecta (`CONFLICTO_CRONOGRAMA`). Si una tarea ya no entra (sin turnos), la obra queda como estaba y se registra un warning.
+  - **Permisos sin fila propia en la matriz:** `GET /feriados` (todo el personal, no el cliente), `GET /mi-agenda` (solo contratistas) y `GET …/hitos-cobro` (Arquitecta y Administración) validan el perfil en el servicio.
+  - **`GENERADOR_TAREAS`** queda definido con su implementación nula para la 007, pero la creación de la obra ya no lo llama: la 006 genera con `obra.creada`.
+  - **Commits:** T019, T020 y T021 comparten servicio y módulo y van en un commit (B `9912c83`); T024 y T025 comparten su e2e (T012) y van juntos (B `d6653eb`). Cada e2e va con la tarea que lo pone en verde.
+- **Impacto si cambio de opinión:** bajo.
+- **Urgencia:** media para la regla de reanudación y la de alertas, que son de negocio.
