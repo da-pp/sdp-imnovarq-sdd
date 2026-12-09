@@ -40,3 +40,5 @@ La spec está «En revisión», con 35 criterios y sin preguntas abiertas. No la
 
 ## Siguiente paso propuesto
 Resolver los puntos 1 a 4 y 12 con el usuario, ajustar la spec y aprobarla. Después, `/sdd-plan`.
+
+**Resultado (09/12/2026):** el usuario decidió todos los puntos (A, B y C). Están volcados en `spec.md`, en las clarificaciones del 2026-12-09.
