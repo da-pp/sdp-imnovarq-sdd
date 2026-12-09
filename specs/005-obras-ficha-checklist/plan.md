@@ -40,7 +40,7 @@ stateDiagram-v2
 - **checklist:** ítems por ambiente con fecha límite; el cliente completa; job de recordatorios; expone `ChecklistCompletoPort` para la liberación de v1 por ambiente (008).
 - **inicio:** servicio `CondicionesInicio` que devuelve la lista de condiciones con estado y link: seña validada, cronograma armado (006), tareas asignadas y aceptadas (007), diseño cerrado si la obra tiene diseño (008). Al iniciar emite `ObraIniciada` (006 congela la línea base).
 - **suspender / reanudar:** con motivo y flag de visibilidad para el cliente; emite eventos para pausar tareas y recalcular el cronograma.
-- **cancelar:** confirmación reforzada; cierra tareas abiertas (puerto) y calcula el saldo por moneda: cobrado − (tareas aprobadas a precio de presupuesto + compras y encargos comprometidos + gastos del cliente). Los sumandos de módulos aún no implementados se consultan por puertos que devuelven cero. Administración confirma y registra la devolución o el cobro final con recibo (004).
+- **cancelar:** confirmación reforzada; cierra tareas abiertas (puerto) y calcula el saldo por moneda: cobrado − (tareas aprobadas a precio de presupuesto + compras y encargos comprometidos + gastos del cliente). Los sumandos de módulos aún no implementados se consultan por puertos que devuelven cero. Las cuotas Programadas, Habilitadas y Vencidas pasan a `ANULADA` (T035). Administración confirma: si el cliente debe, se crea en la misma transacción la cuota «Saldo por cancelación» (con `obraId`, habilitada; si se rechazan sus comprobantes vuelve a Habilitada, no se anula); si el estudio devuelve, queda Confirmada hasta registrar la devolución; con saldo cero, Saldada. El consumidor de `cobros.cuota-pagada` salda la liquidación de esa cuota. La devolución (`POST …/liquidacion-cancelacion/devolucion`, multipart, Administración) se numera `DEV-AAAA-NNNN`, deja la liquidación Saldada, audita `DEVOLUCION_REGISTRADA` y emite `obras.devolucion-registrada` (clave propia); su consumidor archiva la constancia en PDF (plantilla del recibo) y la manda al titular (T036, N-017).
 - **carpeta y dashboard:** consultas de lectura por perfil (resumen, lista filtrada, dashboard global).
 
 ## 5. Modelo de datos
@@ -49,14 +49,15 @@ stateDiagram-v2
 - `historial_ficha`(obra_id, campo, antes, despues, usuario_id, fecha).
 - `items_checklist`(id, obra_id, ambiente, concepto, medidas, modelo, foto_key, fecha_limite, estado `PENDIENTE|COMPLETO`).
 - `cambios_estado_obra`(id, obra_id, de, a, motivo, visible_cliente bool, usuario_id, fecha).
-- `liquidaciones_cancelacion`(id, obra_id, moneda, cobrado, ejecutado, comprometido, gastos, saldo, estado `PROPUESTA|CONFIRMADA`, confirmado_por).
+- `liquidaciones_cancelacion`(id, obra_id, moneda, cobrado, ejecutado, comprometido, gastos, saldo, estado `PROPUESTA|CONFIRMADA|SALDADA`, confirmado_por, cuota_id, saldada_en).
+- `devoluciones`(id, liquidacion_id único, monto, moneda, medio, fecha, adjunto_id, numero `DEV-AAAA-NNNN`, pdf_key, registrada_por, created_at).
 
 ## 6. Contratos / interfaces
 - `GET /obras?estado&orden` · `GET /obras/{id}` (vista por perfil) · `PATCH /obras/{id}` (nombre, diseñador, garantía).
 - `GET/PATCH /obras/{id}/ficha-tecnica` · `GET /obras/{id}/ficha-tecnica/historial`.
 - `GET /obras/{id}/checklist` · `POST|PATCH|DELETE /obras/{id}/checklist/{item}` (Arquitecta) · `PATCH /obras/{id}/checklist/{item}/completar` (Cliente).
 - `GET /obras/{id}/condiciones-inicio` · `POST /obras/{id}/iniciar` · `/suspender {motivo, visibleCliente}` · `/reanudar {motivo}` · `/cancelar {motivo}`.
-- `GET /obras/{id}/liquidacion-cancelacion` · `POST /obras/{id}/liquidacion-cancelacion/confirmar` (Administración).
+- `GET /obras/{id}/liquidacion-cancelacion` · `POST /obras/{id}/liquidacion-cancelacion/confirmar` · `POST /obras/{id}/liquidacion-cancelacion/devolucion` (Administración) · `GET /devoluciones/{id}/pdf` (estudio y cliente dueño); `GET /estado-de-cuenta` suma `devoluciones`.
 - `GET /dashboard` (Arquitecta).
 - Eventos: `ObraCreada`, `ObraIniciada`, `ObraSuspendida`, `ObraReanudada`, `ObraCancelada`.
 - Errores: `CONDICIONES_INICIO_INCUMPLIDAS {condiciones[]}`, `TRANSICION_NO_PERMITIDA`, `OBRA_YA_CREADA`.
