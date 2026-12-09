@@ -1,66 +1,29 @@
 # Decisiones de la sesión nocturna
 
-> Estas decisiones son de la sesión autónoma del 08-09/12/2026 y esperan revisión.
+> Decisiones de la sesión autónoma del 08-09/12/2026, revisadas por el usuario el 09/12/2026.
 > Las decisiones ya aprobadas del proyecto están en `.sdd/base/decisiones.md` (D-001…D-026);
 > aquí la numeración es propia (N-001…) para no confundirlas.
 
-## Resumen para las 12:30 (09/12/2026)
+## Resumen final (09/12/2026, después de la revisión)
+Todo está en la rama `night/2026-12-08` de los tres repos, sin push ni merge. El detalle de commits está en `PROGRESO.md`.
 
-Todo está en la rama `night/2026-12-08` de los tres repos, sin push. El detalle de commits por tarea está en `PROGRESO.md`.
+**Estado**
+- **Specs 004 y 005:** completas y verificadas (`specs/00X/verification.md`), con las fases 6 de correcciones hechas.
+- **Pruebas:**
+  - backend: unit 374/374 y e2e 796/796 (73 archivos);
+  - web: Vitest 144/144, lint, typecheck y build;
+  - Playwright: 55/55, archivo por archivo.
+- **Base de desarrollo:** migrada con las 3 migraciones nuevas, con la aprobación del usuario (N-013).
+- **Bug de la 003 corregido:** abrir el link antes de aceptar trababa la creación de las cuotas (N-022).
 
-**Estado de las verificaciones al cierre**
-- **Backend:** unit 374/374, e2e 778/778 (72 archivos), lint, prettier y OpenAPI regenerado.
-- **Web:** Vitest 144/144, lint, typecheck y build en verde.
-- **Playwright:** no se corrió (ver «Bloqueado»).
+**Decisiones revisadas por el usuario:** todas, de N-001 a N-022 (cada una lleva su «Revisión del usuario»).
 
-### 1. Qué quedó hecho
-- **Spec 004 (cobros):** completa, salvo el Playwright T029 (escrito, sin correr).
-- **Spec 005, backend completo (T001–T020, T028):**
-  - creación automática de la obra al validarse la seña;
-  - ficha técnica con historial y adjuntos;
-  - equipo y diseñador;
-  - checklist del cliente, con recordatorios diarios y el puerto `ChecklistCompletoPort` para la 008;
-  - condiciones de inicio e inicio;
-  - suspender y reanudar;
-  - cancelación con saldo por moneda y confirmación de Administración;
-  - lista, carpeta por perfil y tablero.
-- **Spec 005, web (T021–T025, T027):**
-  - estante de obras y carpeta con pestañas;
-  - ficha editable;
-  - checklist de la Arquitecta y del cliente (mobile-first, con foto);
-  - panel de estado con «deslizar para confirmar»;
-  - tablero;
-  - «Mi obra» para el cliente.
-- **Arreglo de paso (T028):** los cuerpos multipart validados con Zod se publicaban en OpenAPI sin el campo de archivo. Se corrigió también la subida de comprobantes de la 004.
+Cambios pedidos, convertidos en tareas:
+- **004 T037 y T038 (N-021):** Mis pagos para un contacto de varios clientes; morosos y pagos por cliente para la Arquitecta.
+- **005, fase 7 (N-017):** anular las cuotas pendientes al cancelar una obra; registrar la devolución o el cobro final con recibo.
+- **N-009:** alerta a Sistema y comando de reproceso cuando un `cobros.sena-validada` agota los reintentos.
 
-### 2. Decisiones pendientes, por urgencia e impacto
-1. **N-013 (alta):** la base de desarrollo no tiene las migraciones de la 004 ni de la 005. Mientras falten, ni la 004 ni la 005 se pueden probar a mano, y no corren T029 ni T026. Lo tenés que correr vos: `npx prisma migrate deploy` contra `localhost:5432/innovarq`.
-2. **N-017 (media):** liquidación de cancelación.
-   - Confirmar la fórmula (saldo = cobrado − ejecutado − comprometido − gastos), sobre todo el signo de los gastos del cliente.
-   - Decidir cómo registrar la devolución o el cobro final con recibo; hoy solo se propone y se confirma.
-   - Decidir si las cuotas pendientes se anulan al cancelar.
-3. **N-016 (media):** hoy los contactos con permiso Completo no completan el checklist, por la regla de la 001. Probablemente deberían poder; el cambio es de una línea.
-4. **N-015 (media):** confirmar los artefactos que se generan por ambiente y que los encargos también abren una obra.
-5. **N-011 (media):** quién carga las cuentas bancarias del estudio.
-6. **N-004, N-010 (media/baja):** confirmar los 3 días de aviso y el umbral del 15 %.
-7. **N-009:** dejó de ser riesgo. La 005 ya consume `SenaValidada`, así que esos eventos no se van a dead letters.
-8. **N-018, N-012, N-014 (baja):** pestañas por perfil, ruta de pagos por presupuesto y carpetas de documentos hasta la 017.
-
-### 3. Bloqueado por vos
-- **Migrar la base de desarrollo (N-013).** Después:
-  1. Correr `npx playwright test tests/cobros.spec.ts tests/obras.spec.ts`.
-  2. Restaurar las credenciales de desarrollo con el script de siempre.
-  3. Limpiar `limite:*` en Redis.
-
-  Con eso se cierran T029 (004) y T026 (005).
-- **Revisar y mergear las ramas `night/2026-12-08`.** No hice push ni merge.
-
-### 4. Próximos pasos sugeridos
-1. Migrar la base de desarrollo y correr los dos Playwright.
-2. Responder N-017 y N-016; los dos son cambios chicos.
-3. Correr `/sdd-verify` de la 004 y de la 005.
-4. Seguir con la 006 (cronograma): completa los puertos `CRONOGRAMA_ARMADO` y la línea base al recibir `obra.iniciada`.
-5. Después, la 007: tareas, contratistas, avance y ejecutado para la liquidación.
+**Sigue pendiente:** revisar y mergear las ramas `night/2026-12-08`.
 
 ---
 
@@ -70,6 +33,7 @@ Todo está en la rama `night/2026-12-08` de los tres repos, sin push. El detalle
 - **Elegí:** B. Mantiene el test primero (se comprueba que falla antes de implementar) y cada commit queda en verde.
 - **Impacto si cambio de opinión:** bajo. Solo cambia cómo se agrupan los commits; el código es el mismo.
 - **Urgencia:** no.
+- **Revisión del usuario (09/12/2026):** aprobada.
 
 ### [N-002] Numeración de recibos en una tabla nueva; los presupuestos no se migran
 - **Contexto:** 004/T001-T002. El plan pide `secuencias_numeracion(tipo, anio, ultimo)` «compartida con presupuestos», pero la 003 ya numera con `numeracion_presupuestos(anio, ultimo)` y hay datos.
@@ -77,6 +41,7 @@ Todo está en la rama `night/2026-12-08` de los tres repos, sin push. El detalle
 - **Elegí:** A. No toca datos existentes ni código de la 003; unificar después es una migración chica (copiar filas con `tipo = 'PRE'`).
 - **Impacto si cambio de opinión:** bajo: una migración de datos y cambiar `siguienteNumero` de la 003.
 - **Urgencia:** no.
+- **Revisión del usuario (09/12/2026):** aprobada.
 
 ### [N-003] Cobros por presupuesto hasta que existan las obras (spec 005)
 - **Contexto:** 004. El plan expone `GET /obras/{id}/estado-de-cuenta`, `PUT /obras/{id}/plan-cuotas` y `GET /obras/{id}/ejecutado-vs-pagado`, y suma el plan de la obra con sus adicionales. Las obras llegan con la 005, todavía no implementada.
@@ -84,6 +49,7 @@ Todo está en la rama `night/2026-12-08` de los tres repos, sin push. El detalle
 - **Elegí:** B. Es lo que el modelo del plan ya prevé (`cuotas.presupuesto_id` + `obra_id` nullable) y no adelanta decisiones de la 005. Con la 005 se agregan las rutas por obra, que agrupan los presupuestos de la obra (presupuesto + adicionales), y la suma del plan en curso pasa a ser la de la obra.
 - **Impacto si cambio de opinión:** medio: rutas nuevas por obra en la 005 (las de presupuesto pueden quedar) y ajustar la validación de suma del plan en curso.
 - **Urgencia:** no bloquea la 004; la 005 debe retomarlo.
+- **Revisión del usuario (09/12/2026):** aprobada.
 
 ### [N-005] Plan confirmado otra vez con cuotas ya creadas
 - **Contexto:** 004/T016. Si el cliente acepta después partidas pendientes (003, CA-19.1), la Arquitecta vuelve a confirmar el plan y llega otro `presupuesto.plan-confirmado` con cuotas ya materializadas (quizá con la seña pagada).
@@ -91,6 +57,7 @@ Todo está en la rama `night/2026-12-08` de los tres repos, sin push. El detalle
 - **Elegí:** B. Mantiene las cuotas iguales al plan que el cliente ve, sin tocar dinero ya cobrado.
 - **Impacto si cambio de opinión:** bajo: un método (`CuotasService.materializar`).
 - **Urgencia:** no. Pendiente: si el plan nuevo cambia el monto de una cuota ya pagada, hoy no se avisa (caso raro; lo cubriría el plan en curso de RF-7).
+- **Revisión del usuario (09/12/2026):** aprobada.
 
 ### [N-006] Aviso "en la app" a Administración por comprobante subido
 - **Contexto:** 004/CA-1.3 pide aviso "app y email". Todavía no existe el centro de notificaciones en la app (spec 018); hoy solo hay email (notificación mínima).
@@ -98,6 +65,7 @@ Todo está en la rama `night/2026-12-08` de los tres repos, sin push. El detalle
 - **Elegí:** B. Mismo criterio que las specs 001–003.
 - **Impacto si cambio de opinión:** bajo: el aviso sale del consumidor `cobros.comprobante-subido`; la 018 agrega el canal.
 - **Urgencia:** no.
+- **Revisión del usuario (09/12/2026):** aprobada.
 
 ### [N-004] Cuándo se habilitan y vencen las cuotas con fecha
 - **Contexto:** 004/RF-6, RF-8, CA-3.4. La spec no fija con cuánta anticipación se habilita una cuota con fecha ni qué fecha tiene una cuota "a N días del anticipo".
@@ -105,6 +73,7 @@ Todo está en la rama `night/2026-12-08` de los tres repos, sin push. El detalle
 - **Elegí:** B. FECHA: fecha prevista = la del plan. RELATIVO: fecha prevista = acreditación de la seña + días (sea cual sea el texto de "desde"; hoy solo se usa ANTICIPO). Las de hito no tienen fecha y nunca vencen solas.
 - **Impacto si cambio de opinión:** bajo: una constante del barrido diario (T023) y `Sena.fijarRelativas`.
 - **Urgencia:** media: confirmar los 3 días con el estudio antes de producción.
+- **Revisión del usuario (09/12/2026):** aprobada: 3 días antes.
 
 ### [N-007] Ninguna cuota se habilita antes de pagar la seña
 - **Contexto:** 004/RF-6. La spec no dice qué pasa si llega la fecha o el hito de una cuota cuando la seña todavía no se pagó (la obra no existe).
@@ -112,6 +81,7 @@ Todo está en la rama `night/2026-12-08` de los tres repos, sin push. El detalle
 - **Elegí:** B. No se le pide plata al cliente por una obra que aún no arrancó.
 - **Impacto si cambio de opinión:** bajo: el filtro `conSenaPagada` de `Disparadores`.
 - **Urgencia:** baja.
+- **Revisión del usuario (09/12/2026):** aprobada.
 
 ### [N-008] Plan en curso: total fijo por presupuesto; estado de las cuotas editadas
 - **Contexto:** 004/RF-7 pide que la suma iguale "presupuesto + adicionales aceptados". Con N-003 las cuotas cuelgan del presupuesto y la obra recién existe con la 005.
@@ -119,6 +89,7 @@ Todo está en la rama `night/2026-12-08` de los tres repos, sin push. El detalle
 - **Elegí:** B, con `PUT /presupuestos/{id}/plan-en-curso` (no se toca el `PUT .../cuotas` de la 003). Editar una cuota no cambia su estado: una Habilitada con fecha nueva sigue habilitada y una Vencida con fecha futura sigue vencida hasta que la paguen. Una cuota con comprobantes (rechazados) no se puede quitar, solo cambiar.
 - **Impacto si cambio de opinión:** medio: al llegar la 005 hace falta la vista por obra (sumar sus presupuestos); el estado tras editar es un `if` en `PlanEnCursoService.guardar`.
 - **Urgencia:** media (revisar con la 005).
+- **Revisión del usuario (09/12/2026):** aprobada: el total del plan en curso sigue siendo por presupuesto.
 
 ### [N-009] Keys del outbox por evento de cobros
 - **Contexto:** el outbox retiene los mensajes de una key mientras uno anterior de esa key reintenta. `cobros.sena-validada` no tiene consumidor hasta la 005 y reintentaba con key = presupuestoId, bloqueando `cobros.plan-modificado`.
@@ -126,6 +97,7 @@ Todo está en la rama `night/2026-12-08` de los tres repos, sin push. El detalle
 - **Elegí:** B: no se pierde ningún SenaValidada; la 005 los consume al llegar (los más viejos pueden haber ido a dead letters: revisar al desplegar la 005).
 - **Impacto si cambio de opinión:** bajo.
 - **Urgencia:** media: **antes de desplegar la 004 sin la 005**, decidir qué hacer con los SenaValidada que caigan en dead letters.
+- **Revisión del usuario (09/12/2026):** aprobada con un agregado: si un `cobros.sena-validada` agota los reintentos, se avisa a Sistema y hay un comando para reprocesarlo (tarea nueva, ver PROGRESO).
 
 ### [N-010] Dónde vive el umbral de ejecutado contra pagado
 - **Contexto:** 004/CA-9.3 pide un umbral configurable; el plan lo pone en `parametros` (base de la spec 020), que todavía no existe.
@@ -133,6 +105,7 @@ Todo está en la rama `night/2026-12-08` de los tres repos, sin push. El detalle
 - **Elegí:** B: no adelanto el modelo de la 020; cambiar de fuente es tocar una clase.
 - **Impacto si cambio de opinión:** bajo.
 - **Urgencia:** baja; **confirmar el 15 %** con el estudio. Además: la alerta se evalúa al registrarse cada pago (avisa una vez por pago que deje la diferencia sobre el umbral); con la 007 habrá que evaluarla también al certificar avance.
+- **Revisión del usuario (09/12/2026):** aprobada: umbral de 15 puntos.
 
 ### [N-011] Quién administra las cuentas bancarias del estudio
 - **Contexto:** 004/CA-1.1. Las cuentas son parámetros del estudio; en la matriz, `configuracion` es L para la Arquitecta y E solo para Sistema; Administración no tiene acceso.
@@ -140,6 +113,7 @@ Todo está en la rama `night/2026-12-08` de los tres repos, sin push. El detalle
 - **Elegí:** B. El estado de cuenta es por cliente (`GET /estado-de-cuenta`), no por obra, hasta la 005 (N-003).
 - **Impacto si cambio de opinión:** bajo: el recurso del `@Requiere` de 3 rutas, o una fila de la matriz.
 - **Urgencia:** media: **confirmar si Administración debería cargar las cuentas** (es lo más natural en el día a día).
+- **Revisión del usuario (09/12/2026):** aprobada: solo Sistema carga las cuentas bancarias (cada cambio queda auditado, T032 de la 004).
 
 ### [N-012] Dónde vive la pantalla de pagos de la Arquitecta
 - **Contexto:** 004/T028 pide `web/app/obras/[id]/pagos/`. Las obras llegan con la 005 y el plan en curso y el ejecutado vs pagado son por presupuesto (N-003, N-008).
@@ -147,6 +121,7 @@ Todo está en la rama `night/2026-12-08` de los tres repos, sin push. El detalle
 - **Elegí:** B. Al llegar la 005, la ficha de la obra enlaza a esta pantalla o la absorbe.
 - **Impacto si cambio de opinión:** bajo: mover una carpeta de la web y un enlace.
 - **Urgencia:** baja.
+- **Revisión del usuario (09/12/2026):** aprobada.
 
 ### [N-013] T029 (Playwright de cobros) bloqueada: falta la migración en la base de desarrollo
 - **Contexto:** el e2e de la web corre contra la base de desarrollo (`localhost:5432/innovarq`), que no tiene aplicada `20261209010000_cobros` (`prisma migrate status`). Sin esas tablas, `/estado-de-cuenta` da 500 (P2021). La regla de la noche prohíbe migraciones contra bases reales.
@@ -156,6 +131,7 @@ Todo está en la rama `night/2026-12-08` de los tres repos, sin push. El detalle
 - **Impacto si cambio de opinión:** ninguno sobre el código.
 - **Urgencia:** alta: sin la migración, la 004 no se puede probar a mano en desarrollo.
 - **Resuelta (2026-12-09):** con la aprobación del usuario se aplicaron `20261209010000_cobros`, `20261209060000_obras` y `20261209120000_checklist_recordatorios` a la base de desarrollo (`prisma migrate deploy`). La suite Playwright pasa entera (55 tests). Hay que correr archivo por archivo, limpiando `limite:*` entre uno y otro: en una sola corrida salta el límite de login.
+- **Revisión del usuario (09/12/2026):** resuelta con la migración aprobada.
 
 ### [N-014] Carpetas fijas de documentos de la obra (CA-1.2) hasta la 017
 - **Contexto:** 005/CA-1.2 pide crear las carpetas fijas y archivar presupuesto, constancia y comprobante de la seña; el plan dice "módulo mínimo de documentos" pero no hay modelo de carpetas (llega con la 017) y el PDF del presupuesto no es un `Archivo`.
@@ -163,6 +139,7 @@ Todo está en la rama `night/2026-12-08` de los tres repos, sin push. El detalle
 - **Elegí:** B. Nada se pierde: todo sigue enlazado desde la obra.
 - **Impacto si cambio de opinión:** medio: una tabla y la implementación del puerto.
 - **Urgencia:** baja.
+- **Revisión del usuario (09/12/2026):** aprobada.
 
 ### [N-015] Valores por defecto al crear la obra
 - **Contexto:** 005/CA-1.1, CA-2.1 y CA-4.1 dejan abiertos el armado del nombre, el parámetro de garantía, qué artefactos lleva cada ambiente y la fecha límite del checklist. Tampoco distinguen obra de encargo.
@@ -174,6 +151,7 @@ Todo está en la rama `night/2026-12-08` de los tres repos, sin push. El detalle
   - `Cuota.obraId` no se completa para las cuotas propias del presupuesto: la seña lo usa para reconocer adicionales; la obra llega a sus cuotas por el presupuesto.
 - **Impacto si cambio de opinión:** bajo: funciones puras (`creacion/reglas.ts`) y dos variables de entorno.
 - **Urgencia:** media: **confirmar la lista de artefactos por ambiente y si los encargos generan obra.**
+- **Revisión del usuario (09/12/2026):** aprobada: la lista de artefactos queda como está y los encargos también generan obra.
 
 ### [N-016] Los contactos adicionales no completan el checklist
 - **Contexto:** 005/CA-4.2 dice que «el cliente» completa el checklist. La matriz tiene `checklist-cliente` en E para el cliente, pero la regla de la 001/RF-8 (`permisoEfectivoDeContacto`) solo deja editar a un contacto «Completo» en `comprobantes-recibos`.
@@ -181,6 +159,7 @@ Todo está en la rama `night/2026-12-08` de los tres repos, sin push. El detalle
 - **Elegí:** B.
 - **Impacto si cambio de opinión:** bajo: una línea en `permisos/alcance/contacto.ts` y un test.
 - **Urgencia:** media: **confirmar si un contacto con permiso Completo debería poder cargar estos datos** (es probable que sí: suele ser la pareja del titular).
+- **Revisión del usuario (09/12/2026):** aprobada: los contactos no completan el checklist; solo el titular.
 
 ### [N-017] Liquidación de cancelación: fórmula y movimiento final
 - **Contexto:** 005/CA-7.2 pide calcular el saldo por moneda y que Administración «registre la devolución o el cobro final, con recibo». La 004 no tiene un modelo de devolución, y un cobro final necesitaría una cuota nueva en un plan que la obra cancelada ya no sigue.
@@ -188,6 +167,7 @@ Todo está en la rama `night/2026-12-08` de los tres repos, sin push. El detalle
 - **Elegí:** B. Fórmula: saldo = cobrado (pagos validados de las cuotas del presupuesto, en esa moneda) − ejecutado − comprometido − gastos. Positivo: el estudio devuelve; negativo: cobro final. Las monedas salen del presupuesto y de su plan. Las cuotas pendientes de la obra cancelada no se tocan.
 - **Impacto si cambio de opinión:** medio: el movimiento final es un endpoint más sobre la liquidación confirmada; la fórmula vive en `cancelacion/saldo.ts`.
 - **Urgencia:** media: **confirmar la fórmula (sobre todo el signo de «gastos del cliente») y cómo registrar la devolución o el cobro final con recibo**; también si las cuotas pendientes deberían anularse al cancelar.
+- **Revisión del usuario (09/12/2026):** fórmula aprobada. **Cambios:** al cancelar, las cuotas pendientes se anulan; y se agrega una tarea para registrar la devolución o el cobro final, con recibo, sobre la liquidación confirmada (005, fase 7).
 
 ### [N-018] Pestañas de la carpeta por perfil y datos del resumen
 - **Contexto:** 005/CA-8.1 enumera las pestañas «según el perfil» sin decir cuáles ve cada uno. CA-8.2 y CA-8.4 piden avance e incidencias, que dependen de la 007 y la 012.
@@ -202,6 +182,7 @@ Todo está en la rama `night/2026-12-08` de los tres repos, sin push. El detalle
   - **Para todos:** Diseño aparece solo si la obra tiene diseño. Avance e incidencias vuelven en `null` hasta sus specs. Los «próximos hitos» son, por ahora, las próximas tres cuotas impagas.
 - **Impacto si cambio de opinión:** bajo: una tabla y su test de visibilidad.
 - **Urgencia:** baja.
+- **Revisión del usuario (09/12/2026):** aprobada.
 
 ### [N-019] Vista de Sis: qué es «el total del presupuesto de obras iniciadas»
 - **Contexto:** 005 §3 y `permisos.md` (fila 21) dan a Sis «solo el total del presupuesto de obras iniciadas», sin precisar el cálculo.
@@ -212,6 +193,7 @@ Todo está en la rama `night/2026-12-08` de los tres repos, sin push. El detalle
   - Sis sigue sin acceso a las obras.
 - **Impacto si cambio de opinión:** bajo: una consulta en `obras/consultas/consultas.service.ts`.
 - **Urgencia:** baja: **confirmar si las canceladas después de iniciar cuentan y si Administración también debería verlo.**
+- **Revisión del usuario (09/12/2026):** aprobada: las obras canceladas después de iniciar siguen contando; Administración no lo ve.
 
 ### [N-020] Desvíos menores del plan 005 que quedan como están
 - **Contexto:** la verificación de la 005 (B3, B6, B7) encontró diferencias con el plan que no estaban documentadas.
@@ -224,6 +206,7 @@ Todo está en la rama `night/2026-12-08` de los tres repos, sin push. El detalle
   - **Cobrado de la liquidación y del resumen:** suma solo las cuotas del presupuesto. Las de adicionales (`Cuota.obraId`) se sumarán con la spec de adicionales.
 - **Impacto si cambio de opinión:** bajo en cada punto.
 - **Urgencia:** baja, salvo los puertos: **revisarlo al planificar la 007 y la 017.**
+- **Revisión del usuario (09/12/2026):** aprobada; los puertos se revisan al planificar la 007 y la 017.
 
 ### [N-021] Pendientes menores de la verificación de la 004
 - **Contexto:** la verificación de la 004 dejó hallazgos bajos que no se corrigieron en la fase 6.
@@ -237,7 +220,7 @@ Todo está en la rama `night/2026-12-08` de los tres repos, sin push. El detalle
   - El cliente recibe ids internos de quien revisó o registró un pago (no son datos personales; se pueden quitar de la vista del cliente).
 - **Impacto si cambio de opinión:** bajo en cada punto.
 - **Urgencia:** baja; **H11 y H14 conviene resolverlos antes de dar acceso a contactos o a la Arquitecta en producción.**
-
+- **Revisión del usuario (09/12/2026):** aprobada, con un cambio: H11 (Mis pagos de un contacto con varios clientes) y H14 (vista de morosos y pagos de la Arquitecta) se hacen ahora como tareas de la 004 (T037, T038).
 
 ### [N-022] Eventos del outbox sin consumidor que traban a otros de la misma clave
 - **Contexto:** el Playwright de la 004 (T029) encontró que las cuotas no se creaban si el cliente abría el link antes de aceptar. El relay de `@nestjs/outbox` entrega en orden por clave. `presupuesto.visto` (003) no tenía consumidor y comparte la clave del presupuesto con `presupuesto.aceptado`, así que se reintentaba hasta 20 veces y retenía la aceptación. Los e2e no lo veían porque aceptaban sin abrir el link.
@@ -246,3 +229,5 @@ Todo está en la rama `night/2026-12-08` de los tres repos, sin push. El detalle
 - **Regla para las specs siguientes:** todo tópico nuevo tiene consumidor o usa una clave propia (como hacen cobros y obras, N-009). Los de obras (`obra.*`) y `cobros.adicional-validado` tienen clave propia y no traban a nadie, pero terminan en `dead_letters` hasta que alguien los consuma.
 - **Impacto si cambio de opinión:** bajo.
 - **Urgencia:** **alta para revisar**: el bug existía desde la 003; en producción, las cuotas de un cliente que abrió el link habrían tardado horas en aparecer.
+- **Revisión del usuario (09/12/2026):** aprobada, con la regla para las specs siguientes.
+

@@ -13,7 +13,10 @@ La rama nocturna sale de `main` en el SDD y de `003-catalogo-presupuestos` en B 
 - Nada: la 004 y la 005 están completas y verificadas.
 
 ## Próximas
-- Revisar N-019, N-021 y N-022 con el usuario. Siguiente spec: 006.
+1. 004 T037 y T038 (N-021).
+2. 005 T035 y T036 (N-017).
+3. Alerta y reproceso de `cobros.sena-validada` en dead letters (N-009).
+4. Spec 006.
 
 ## Notas para retomar
 - Playwright cambia las credenciales de desarrollo de la Arquitecta: después de correrlo, restaurarlas con
