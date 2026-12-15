@@ -61,6 +61,12 @@
 - [x] T044 Web: la subida de fotos se retoma después de recargar (`findPreviousUploads`); Playwright del visor con teclado y del sello con movimiento reducido — archivos: `web/app/(estudio)/mis-tareas/[id]/fotos.ts`, `web/tests/tareas.spec.ts` — cubre: RF-5 (CA-5.1), RF-6 (CA-6.1, CA-6.2)
 - [x] T045 Documentación: tests y plan §6 dicen 400 VALIDACION donde decían 422; matriz de trazabilidad con los archivos reales; N-027 con las decisiones de T040 y de la base del ejecutado — archivos: `test/e2e/tareas-*.e2e-spec.ts`, `specs/007-tareas-evidencias/plan.md`, `tasks.md`, `DECISIONES.md` — cubre: —
 
+## Fase 7 — Ajustes de la segunda verificación (15/12)
+- [x] T046 Obra cancelada: las tareas canceladas cuentan en el denominador del avance (como dice CA-11.1; plan §5.5 corregido) y la base del ejecutado excluye la cuota «Saldo por cancelación» de la liquidación. e2e sin dobles: cancelar con una tarea aprobada de dos, confirmar la liquidación con saldo a cobrar y verificar avance y ejecutado — archivos: `tar/dominio/avance.ts`, `tar/dominio/avance.spec.ts`, `tar/puertos/implementaciones.ts`, `test/e2e/tareas-avance.e2e-spec.ts` — cubre: RF-11 (CA-11.1, CA-11.4)
+- [x] T047 Web: el selector de etapas de la galería sale de las etapas de la obra y el filtro usa `?etapaId` del backend, reiniciando el cursor — archivos: `web/components/obras/galeria.tsx` — cubre: RF-10 (CA-10.1)
+- [x] T048 Documentación: la foto de perfil del contratista (CA-10.2) como dependencia de la 010 en spec §9 y nota en N-027 — archivos: `specs/007-tareas-evidencias/spec.md`, `DECISIONES.md` — cubre: RF-10 (CA-10.2)
+- [x] T049 Menores: e2e de CA-2.5 con cambio de turno afirma que el estado no cambia; e2e real de CA-11.4 con una fracción parcial; galería paginada con orden y corte en SQL — archivos: `test/e2e/cronograma-alertas.e2e-spec.ts`, `test/e2e/tareas-avance.e2e-spec.ts`, `tar/galeria/galeria.service.ts` — cubre: RF-2, RF-10, RF-11
+
 ## Matriz de trazabilidad
 | Requisito | Tareas | Tests |
 |-----------|--------|-------|
@@ -73,8 +79,8 @@
 | RF-7 (CA-7.1, 7.2) | T008, T013, T023, T024, T033 | `metricas.spec.ts`, `tareas-revision.e2e-spec.ts` |
 | RF-8 (CA-8.1–8.4) | T002, T008, T014, T021, T026, T028, T033, T034 | `tar/bloqueos.spec.ts`, `metricas.spec.ts`, `tareas-bloqueo-reasignacion.e2e-spec.ts`, `cronograma-alertas.e2e-spec.ts` |
 | RF-9 (CA-9.1, 9.2) | T005, T014, T020, T029, T032, T034 | `estados.spec.ts`, `tareas-bloqueo-reasignacion.e2e-spec.ts` |
-| RF-10 (CA-10.1–10.3) | T015, T025, T035, T037 | `tareas-visibilidad.e2e-spec.ts`, `web/tests/tareas.spec.ts` |
-| RF-11 (CA-11.1–11.4) | T006, T016, T027, T028, T029, T035 | `avance.spec.ts`, `tareas-avance.e2e-spec.ts` |
+| RF-10 (CA-10.1–10.3) | T015, T025, T035, T037, T042, T047, T048, T049 | `tareas-visibilidad.e2e-spec.ts`, `web/tests/tareas.spec.ts` |
+| RF-11 (CA-11.1–11.4) | T006, T016, T027, T028, T029, T035, T043, T046, T049 | `avance.spec.ts`, `tareas-avance.e2e-spec.ts` |
 
 ## Dependencias
 - T001 antes de todo lo demás; T002, T003 y T004 después de T001 (T004 depende de T002).
@@ -84,5 +90,5 @@
 - T026 depende de T020, T021, T023 y T024. T027 depende de T017 y T021. T028 depende de T027. T029 depende de T027.
 - Cierre de e2e: T010 ← T020+T026+T028; T011 ← T021+T026+T027; T012 ← T021–T023; T013 ← T024–T026; T014 ← T021, T020, T028, T029; T015 ← T025 (+ todas las rutas); T016 ← T027–T029.
 - T030 después de T018–T029. Fase 4 depende de T030 (tipos generados); T032–T036 son paralelas entre sí; T037 al final de la fase 4.
-- T040–T045 después de la verificación; T039 se cierra al final, con la suite completa de nuevo.
+- T040–T045 después de la verificación; T046–T049 después de la segunda; T039 se cierra al final, con la suite completa de nuevo.
 - **Camino crítico:** T001 → T004 → T017 → T018 → T020/T021 → T022 → T023 → T024 → T026 → T027 → T028 → T030 → T031 → T033/T034 → T037 → T039.

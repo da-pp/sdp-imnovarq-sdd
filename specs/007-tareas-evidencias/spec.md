@@ -137,7 +137,7 @@ Qué ve y qué hace cada perfil en este módulo (detalle global en `.sdd/base/pe
 - Lo listado en la sección 6 del documento MVP.
 
 ## 9. Dependencias y supuestos
-- **Depende de:** 005, 006. De la 009 (pedidos y entregas), la 010 (ART, seguro, gremio y disponibilidad) y la 015 (incidencias) se usa un puerto con implementación nula hasta que existan (CA-2.1, CA-2.2, CA-3.2, CA-4.1, CA-8.3).
+- **Depende de:** 005, 006. De la 009 (pedidos y entregas), la 010 (ART, seguro, gremio, disponibilidad y la foto de perfil del contratista) y la 015 (incidencias) se usa un puerto con implementación nula hasta que existan (CA-2.1, CA-2.2, CA-3.2, CA-4.1, CA-8.3, CA-10.2: hasta la 010, la galería muestra las iniciales del contratista).
 - **La usan:** 004 (avance), 009, 010 (pagos), 015, 019
 
 **Entidades clave (conceptuales; el modelo físico va en el plan)**
@@ -172,4 +172,5 @@ Qué ve y qué hace cada perfil en este módulo (detalle global en `.sdd/base/pe
 | 2026-12-07 | Clarificación ronda 2 (asistente): curaduría de fotos, metadatos sin estampar |
 | 2026-12-15 | Clarificación ronda 3 (/sdd-clarify): envío de asignaciones y estado `Planificada`, cambios de plan sin reaceptar, puertos a la 009 y la 015, bloqueo manual, RF-11 (% de avance y fechas reales), CA-1.1 alineado con la 006 |
 | 2026-12-15 | Aprobada por el usuario |
+| 2026-12-15 | Segunda verificación: la foto de perfil del contratista (CA-10.2) pasa a §9 como dependencia de la 010 (T048) |
 | 2026-12-15 | Huecos encontrados al planificar: habilitación sin la 010, encargos, base del ejecutado, qué ve el contratista antes de aceptar, galería y ubicación, calificación, métricas, bloqueo, reasignación, límites de fotos; RF-11 movido después de RF-10 |

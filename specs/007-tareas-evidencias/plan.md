@@ -212,7 +212,8 @@ Solo sobre tareas Planificada de la misma obra.
 - **Peso de cada tarea** (CA-11.1, CA-11.3): Σ `precioDeItem(ítem) × cantidad asignada / cantidad del ítem`.
   - En las tareas de encargo, el precio de su partida.
   - Los ítems con material a cargo del cliente pesan solo por la mano de obra (como `precioDeItem`).
-- **% de avance:** Σ peso de las tareas Aprobada y Pagada / Σ peso de todas las tareas no canceladas. Se redondea a 2 decimales; es `null` si no hay peso.
+- **% de avance:** Σ peso de las tareas Aprobada y Pagada / Σ peso de todas las tareas, canceladas incluidas (CA-11.1: así no salta a 100 % al cancelar la obra; T046). Se redondea a 2 decimales; es `null` si no hay peso.
+- **Base del ejecutado:** suma de las cuotas de la moneda sin la cuota «Saldo por cancelación» de la liquidación (T046).
 - **Ejecutado** (CA-11.4): total aceptado del presupuesto, con imprevistos e IVA, × la fracción de avance, en centavos exactos con `decimal.ts`. Así queda en la misma base que el pagado.
 - No se guarda en una columna: se calcula al leer.
 
@@ -245,7 +246,7 @@ Todos los endpoints van bajo el prefijo `/api/v1`.
 | `POST /tareas/{id}/pedir-correcciones` `{version, comentario}` | Arq | CA-6.4. | VALIDACION |
 | `POST /tareas/{id}/bloquear` `{version, motivo}` | Cont (su tarea) o Arq | CA-8.3 y 8.4. | VALIDACION, TRANSICION_INVALIDA |
 | `POST /tareas/{id}/desbloquear` `{version, comentario?}` | Solo Arq | CA-8.3. | SIN_PERMISO |
-| `GET /obras/{id}/galeria?etapaId` · `GET …/galeria/{fotoId}[/miniatura]` · `GET …/galeria/contratistas/{usuarioId}/foto` | Cli, contacto, Dis, Arq | RF-10. | NO_ENCONTRADO |
+| `GET /obras/{id}/galeria?etapaId&limite&antesDe` · `GET …/galeria/etapas` · `GET …/galeria/{fotoId}[/miniatura]` · `GET …/galeria/contratistas/{usuarioId}/foto` | Cli, contacto, Dis, Arq | RF-10. | NO_ENCONTRADO |
 | `GET /tareas/a-pagar?contratistaId` | Adm, Arq | Tareas Aprobada con monto, obra, contratista y fecha de aprobación; sin fotos. | |
 
 **Errores nuevos:**
@@ -352,4 +353,5 @@ Todos los endpoints van bajo el prefijo `/api/v1`.
 - **Fotos:** suben por tus (`entidad = tarea`); la web genera el `fotoId`, lee fecha y GPS del original antes de comprimir y los manda como metadatos. El servidor reencoda sin EXIF y guarda una miniatura. La ubicación no va a logs.
 - **Web:** el contratista entra por `/mis-tareas`; la Arquitecta revisa en `/obras/{id}/tareas` y opera envíos, reasignación, monto, planos, unir y dividir desde el panel del Gantt; el cliente ve `/mi-obra/galeria` (Dis y Arq, la pestaña Fotos de la carpeta); Administración, `/administracion/a-pagar`.
 - **Ajustes de la verificación (T040–T044):** monto e ítems solo se editan en Planificada o Rechazada (los planos, hasta Aprobada); `GET /obras/{id}/tareas` alimenta la lista de la web; la galería se pagina con `?limite` (60 por defecto, hasta 200) y `?antesDe=<fotoId>`; la web retoma una subida a medias con una huella del original (tarea, nombre, tamaño y fecha del archivo) y el mismo `fotoId`.
+- **Ajustes de la segunda verificación (T046–T049):** las tareas canceladas cuentan en el denominador del avance y la base del ejecutado excluye la cuota «Saldo por cancelación» (§5.5); `GET /obras/{id}/galeria/etapas` da las etapas con fotos publicadas y la web filtra con `?etapaId`; el orden y el corte de la galería van en SQL.
 - **Playwright:** la suite completa supera el límite de 20 ingresos por ventana de `THROTTLE_LIMITE_AUTH`; correrla por lotes limpiando `limite:*` en Redis.
