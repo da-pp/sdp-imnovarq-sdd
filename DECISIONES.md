@@ -274,3 +274,18 @@ Cambios pedidos, convertidos en tareas:
   - **Para su spec:** H10 (puerto de disponibilidad, 010), H12 (aviso de feriados del año siguiente, 020), H13 y H15 (avisos al contratista, con la 007), H16 (estados del hito, con la 007). H9, H14, H18 y H19 quedan como mejoras menores.
 - **Impacto si cambio de opinión:** bajo.
 - **Urgencia:** baja.
+
+### [N-027] Spec 007, sesión nocturna del 15/12: decisiones tomadas sin consultar
+- **Contexto:** implementé la 007 de noche, sin poder preguntar. Estas reglas no estaban fijadas en la spec ni en el plan; todas se pueden revisar.
+- **Elegí:**
+  - **Armado (T018):** al unir, la duración es la suma (null si alguna es null), queda `ajustada` si alguna lo estaba y el contratista previsto se conserva solo si todas coinciden. No se dividen tareas de encargo ni se unen tareas de partidas distintas (422). Mover un ítem entero se rechaza si parte del ítem está en una tarea aprobada.
+  - **Obra y tarea:** entregar exige la obra en curso, igual que iniciar y bloquear (con la obra suspendida no se entrega).
+  - **Bloqueo (CA-8.4):** un día cuenta cuando termina bloqueado: abierto, hasta ayer; cerrado, hasta el día anterior al desbloqueo. Bloquear y desbloquear el mismo día no suma horas. Solo cuentan las horas que la tarea tenía planificadas ese día (ocupaciones); el texto al cliente del recálculo es genérico («Reprogramación por un imprevisto en la obra»).
+  - **Permisos por recurso de la matriz:** subir fotos y entregar, `evidencias/EDITAR` (el contratista, por su parcial); ver fotos, `evidencias/LEER` (Administración queda afuera); aprobar y pedir correcciones, `evidencias/APROBAR`; candidatos (con calificación), `calificacion-contratistas/LEER`; "a pagar", `pagos-contratistas/LEER`; galería, `evidencias/LEER` (cliente, contacto, Diseñador y Arquitecta; al contratista se le niega en el servicio). La subida tus deja de exigir `clientes-citas-relevamiento` en la ruta: cada entidad del `RegistroEntidadesArchivo` declara su permiso, y el relevamiento mantiene el suyo.
+  - **Foto de perfil del contratista (CA-10.2):** no existe todavía (llega con los legajos de la 010). La galería devuelve `tieneFoto: false` y la ruta de la foto responde 404.
+  - **Fotos:** el cliente genera el `fotoId` y lo manda en los metadatos tus (Constitución VI), así la entrega puede listar las fotos. Los metadatos que no se entienden se descartan sin rechazar la foto (fecha futura u origen desconocido: cuenta la del servidor; sin las dos coordenadas, no hay ubicación). Hasta 20 fotos pendientes por contratista y tarea.
+  - **Galería:** las más recientes primero (fecha de la foto o, si no tiene, de recepción).
+  - **Hito (S12):** la aprobación manual de la 006 de un hito de tarea da 409 mientras la tarea no esté aprobada; el e2e de la 006 se ajustó. Eliminar una tarea aprobada da TRANSICION_INVALIDA antes que HITO_YA_APROBADO.
+  - **Errores de forma:** en este proyecto VALIDACION es 400 (no 422 como dice el plan en algunos casos); FOTO_REQUERIDA sí es 422 y la entrega sin fotos lo devuelve.
+- **Impacto si cambio de opinión:** bajo; cada punto es local a un servicio.
+- **Urgencia:** baja; revisar en la verificación de la 007.
