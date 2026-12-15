@@ -43,14 +43,14 @@
 ## Fase 4 — Integración (web)
 - [x] T031 Tipos y helpers: `npm run api:generar`; `lib/tareas.ts` (estados, textos, colores) y `lib/exif.ts` (fecha y GPS de JPEG) con tests — archivos: `web/lib/api/`, `web/lib/tareas.ts`, `web/lib/exif.ts`, `web/tests/unit/tareas.test.ts`, `web/tests/unit/exif.test.ts` — cubre: RF-5 (CA-5.3)
 - [x] T032 Gantt: unir y dividir desde el panel con reparto de cantidades, monto editable, planos, "Enviar asignaciones" (una y todas, con no enviadas y motivo), "Reasignar" con candidatos y métricas, aviso "Habilitación sin verificar", estado real en las barras — archivos: `web/app/(estudio)/obras/[id]/cronograma/` — cubre: RF-1, RF-2, RF-9
-- [ ] T033 [P] Contratista, mobile-first: Mis tareas, detalle, aceptar (pedidos o "No necesito materiales"), rechazar, iniciar, bloquear, entregar y corregir con fotos (compresión, cola tus, metadatos), comentarios de la revisión — archivos: `web/app/(estudio)/mis-tareas/` — cubre: RF-3, RF-4, RF-5, RF-7, RF-8
-- [ ] T034 [P] Revisión de la Arquitecta: lista por obra, visor con teclado, aprobar con fotos tildadas, calificación, Deslizar y sello (reduced motion), pedir correcciones, desbloquear, historial de rondas — archivos: `web/app/(estudio)/obras/[id]/tareas/` — cubre: RF-6, RF-8 (CA-8.3), RF-9 (CA-9.2)
-- [ ] T035 [P] Galería del cliente (y contacto, Diseñador) con filtro por etapa; % de avance en el resumen y la línea de tiempo — archivos: `web/app/(estudio)/mi-obra/galeria/`, `web/components/obras/` — cubre: RF-10, RF-11
-- [ ] T036 [P] "A pagar" para Administración — archivos: `web/app/(estudio)/administracion/a-pagar/` — cubre: RF-6 (CA-6.2)
-- [ ] T037 Playwright: contratista en celular (aceptar con "no necesito", iniciar, subir y entregar); Arquitecta revisa, destilda una foto y aprueba; el cliente ve la galería — archivos: `web/tests/tareas-contratista.spec.ts`, `web/tests/tareas-revision.spec.ts`, `web/tests/galeria.spec.ts` — cubre: RF-3, RF-5, RF-6, RF-10
+- [x] T033 [P] Contratista, mobile-first: Mis tareas, detalle, aceptar (pedidos o "No necesito materiales"), rechazar, iniciar, bloquear, entregar y corregir con fotos (compresión, cola tus, metadatos), comentarios de la revisión — archivos: `web/app/(estudio)/mis-tareas/` — cubre: RF-3, RF-4, RF-5, RF-7, RF-8
+- [x] T034 [P] Revisión de la Arquitecta: lista por obra, visor con teclado, aprobar con fotos tildadas, calificación, Deslizar y sello (reduced motion), pedir correcciones, desbloquear, historial de rondas — archivos: `web/app/(estudio)/obras/[id]/tareas/` — cubre: RF-6, RF-8 (CA-8.3), RF-9 (CA-9.2)
+- [x] T035 [P] Galería del cliente (y contacto, Diseñador) con filtro por etapa; % de avance en el resumen y la línea de tiempo — archivos: `web/app/(estudio)/mi-obra/galeria/`, `web/components/obras/` — cubre: RF-10, RF-11
+- [x] T036 [P] "A pagar" para Administración — archivos: `web/app/(estudio)/administracion/a-pagar/` — cubre: RF-6 (CA-6.2)
+- [x] T037 Playwright: contratista en celular (aceptar con "no necesito", iniciar, subir y entregar); Arquitecta revisa, destilda una foto y aprueba; el cliente ve la galería — archivos: `web/tests/tareas-contratista.spec.ts`, `web/tests/tareas-revision.spec.ts`, `web/tests/galeria.spec.ts` — cubre: RF-3, RF-5, RF-6, RF-10
 
 ## Fase 5 — Pulido
-- [ ] T038 [P] Documentación: `.sdd/base/permisos.md` (contratista EDITAR parcial, galería), eventos y variables de entorno nuevas en el plan (§12, notas de implementación) — archivos: `.sdd/base/permisos.md`, `specs/007-tareas-evidencias/plan.md` — cubre: —
+- [x] T038 [P] Documentación: `.sdd/base/permisos.md` (contratista EDITAR parcial, galería), eventos y variables de entorno nuevas en el plan (§12, notas de implementación) — archivos: `.sdd/base/permisos.md`, `specs/007-tareas-evidencias/plan.md` — cubre: —
 - [ ] T039 Suite completa (unit, e2e, lint, prettier, web, build, Playwright) y `/sdd-verify` — archivos: — — cubre: todos
 
 ## Matriz de trazabilidad
