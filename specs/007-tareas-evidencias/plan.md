@@ -343,3 +343,12 @@ Todos los endpoints van bajo el prefijo `/api/v1`.
 - **S11. De Aprobada a Pagada.** Lo hace la 010; la 007 solo lista "a pagar" y exporta `marcarPagadas`.
 - **S12. Hitos.** Al aprobar la tarea se aprueba su hito. La aprobación manual de la 006 sigue para los hitos de etapa.
 - **S13. Avance sin peso.** El avance cuenta solo ítems vinculados a alguna tarea; si no hay peso, es `null`.
+
+## 12. Notas de implementación (T038)
+- **Eventos nuevos:** `tareas.asignaciones-enviadas`, `tareas.aceptada`, `tareas.rechazada`, `tareas.bloqueada`, `tareas.desbloqueada`, `tareas.entregada`, `tareas.aprobada`, `tareas.con-correcciones` y `tareas.reasignada`. Los consume `tareas-avisos` (emails). Además: `cronograma` consume `tareas.bloqueada` y `tareas.desbloqueada` para recalcular; `cobros-avance` consume `tareas.aprobada` para revisar la alerta de ejecutado; `tareas` consume `obra.cancelada` y pasa las abiertas a Cancelada (la cancelación ya no llama al puerto, N-020).
+- **Cola y barrido:** cola BullMQ `tareas` con un repetible `5 * * * *` que manda los recordatorios sin respuesta (CA-3.4) y suma las horas de los días bloqueados (CA-8.4).
+- **Variables de entorno:** `TAREAS_HORAS_RECORDATORIO` (24), `TAREAS_FOTOS_POR_ENTREGA` (20) y `TAREAS_FOTO_MAX_BYTES` (10 MB). Pasan a parámetros del estudio con la 020.
+- **Puertos:** `TareasPuertosModule` (solo Prisma) da EJECUCION_TAREAS, AVANCE_CERTIFICADO y COMPROMETIDO; TAREAS_ASIGNADAS sigue en CronogramaPuertosModule y TAREAS_ABIERTAS en la infraestructura. Se quitó GENERADOR_TAREAS.
+- **Fotos:** suben por tus (`entidad = tarea`); la web genera el `fotoId`, lee fecha y GPS del original antes de comprimir y los manda como metadatos. El servidor reencoda sin EXIF y guarda una miniatura. La ubicación no va a logs.
+- **Web:** el contratista entra por `/mis-tareas`; la Arquitecta revisa en `/obras/{id}/tareas` y opera envíos, reasignación, monto, planos, unir y dividir desde el panel del Gantt; el cliente ve `/mi-obra/galeria` (Dis y Arq, la pestaña Fotos de la carpeta); Administración, `/administracion/a-pagar`.
+- **Playwright:** la suite completa supera el límite de 20 ingresos por ventana de `THROTTLE_LIMITE_AUTH`; correrla por lotes limpiando `limite:*` en Redis.
