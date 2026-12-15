@@ -287,5 +287,7 @@ Cambios pedidos, convertidos en tareas:
   - **Galería:** las más recientes primero (fecha de la foto o, si no tiene, de recepción).
   - **Hito (S12):** la aprobación manual de la 006 de un hito de tarea da 409 mientras la tarea no esté aprobada; el e2e de la 006 se ajustó. Eliminar una tarea aprobada da TRANSICION_INVALIDA antes que HITO_YA_APROBADO.
   - **Errores de forma:** en este proyecto VALIDACION es 400 (no 422 como dice el plan en algunos casos); FOTO_REQUERIDA sí es 422 y la entrega sin fotos lo devuelve.
+  - **Integración (T027–T029):** las alertas de la 006 usan los estados reales: sin iniciar = Planificada, Asignada, Aceptada o Rechazada (atrasada si su inicio pasó); por vencer = además En curso, Bloqueada o Con correcciones (En revisión ya entregó). El aviso "por iniciar" y los de reprogramación al contratista solo van a tareas ya enviadas (el previsto es un borrador, CA-2.0). El `ejecutado` de la liquidación y de la carpeta usa la base del total de cuotas de esa moneda. `todasAsignadasYAceptadas` es falso sin tareas.
+  - **`/mis-tareas` con otro perfil:** quien tenga `tareas/LEER` (la Arquitecta) recibe una lista vacía; no es un 403.
 - **Impacto si cambio de opinión:** bajo; cada punto es local a un servicio.
 - **Urgencia:** baja; revisar en la verificación de la 007.
