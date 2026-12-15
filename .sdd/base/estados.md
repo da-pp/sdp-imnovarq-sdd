@@ -25,24 +25,44 @@ stateDiagram-v2
 ## Tarea (MVP §2, §8.2)
 ```mermaid
 stateDiagram-v2
-  [*] --> Asignada
+  [*] --> Planificada: la 006 la crea (contratista previsto opcional)
+  Planificada --> Asignada: Arquitecta envía la asignación (spec 007)
   Asignada --> Aceptada: Contratista (con pedidos de material o "no necesito")
   Asignada --> Rechazada: Contratista (motivo)
   Rechazada --> Asignada: Arquitecta reasigna
+  Asignada --> Asignada: Arquitecta reasigna (otro contratista)
+  Aceptada --> Asignada: Arquitecta reasigna (otro contratista)
+  EnCurso --> Asignada: Arquitecta reasigna (otro contratista)
+  ConCorrecciones --> Asignada: Arquitecta reasigna (otro contratista)
   Aceptada --> EnCurso: Contratista marca inicio
-  EnCurso --> Bloqueada: incidencia de bloqueo
-  Bloqueada --> EnCurso: incidencia resuelta
+  EnCurso --> Bloqueada: incidencia de bloqueo (o bloqueo manual hasta la 015)
+  Bloqueada --> EnCurso: incidencia resuelta (o la Arquitecta desbloquea hasta la 015)
   EnCurso --> EnRevision: Contratista sube fotos + comentario
   EnRevision --> Aprobada: Arquitecta
   EnRevision --> ConCorrecciones: Arquitecta (comentario)
   ConCorrecciones --> EnRevision: Contratista corrige
+  Bloqueada --> Asignada: Arquitecta reasigna (otro contratista)
+  EnRevision --> Asignada: Arquitecta reasigna (otro contratista)
   Aprobada --> Pagada: Administración registra pago
+  Planificada --> [*]: Arquitecta la elimina (sin asignaciones)
+  Planificada --> Cancelada: la obra se cancela
+  Asignada --> Cancelada: la obra se cancela
+  Aceptada --> Cancelada: la obra se cancela
+  EnCurso --> Cancelada: la obra se cancela
+  Bloqueada --> Cancelada: la obra se cancela
+  EnRevision --> Cancelada: la obra se cancela
+  ConCorrecciones --> Cancelada: la obra se cancela
+  Rechazada --> Cancelada: la obra se cancela
 ```
 **Guardas:**
 - `→ Asignada`: el contratista tiene ART y seguro vigentes y no viola la regla de turnos.
-- `Aceptada → EnCurso`: obra `EnCurso`, materiales entregados.
+- Un cambio de fechas o de turno de una tarea `Aceptada` no cambia su estado: se avisa al contratista (spec 007, CA-2.5).
+- `Aceptada → EnCurso`: obra `EnCurso`, materiales entregados (por el puerto de la 009; hasta que exista, no se exige).
 - `EnCurso → EnRevision`: al menos una foto.
 - El cliente nunca ve `Rechazada` ni `ConCorrecciones`.
+- `→ Bloqueada`: solo desde `EnCurso`. `Bloqueada → EnCurso` (desbloqueo manual): solo la Arquitecta.
+- Reasignar: desde cualquier estado entre `Asignada` y `ConCorrecciones`, con la obra `PendienteDeInicio`, `EnCurso` o `Suspendida`.
+- `Cancelada` es final. Las `Aprobada` y `Pagada` no se cancelan.
 
 ## Presupuesto (MVP §2, §14, §16.2; spec 003)
 ```mermaid
