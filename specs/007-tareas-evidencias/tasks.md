@@ -53,6 +53,14 @@
 - [x] T038 [P] Documentación: `.sdd/base/permisos.md` (contratista EDITAR parcial, galería), eventos y variables de entorno nuevas en el plan (§12, notas de implementación) — archivos: `.sdd/base/permisos.md`, `specs/007-tareas-evidencias/plan.md` — cubre: —
 - [ ] T039 Suite completa (unit, e2e, lint, prettier, web, build, Playwright) y `/sdd-verify` — archivos: — — cubre: todos
 
+## Fase 6 — Ajustes de la verificación (16/12)
+- [ ] T040 Monto e ítems editables solo en Planificada o Rechazada (nadie los aceptó todavía); los planos siguen editables hasta Aprobada. e2e: cambiar el monto de una tarea Aceptada da 409; la web oculta "Monto" fuera de esos estados — archivos: `tar/dominio/estados.ts`, `tar/armado/armado.ts`, `test/e2e/tareas-armado.e2e-spec.ts`, `web/app/(estudio)/obras/[id]/cronograma/tarea-007.tsx` — cubre: RF-1 (CA-1.2), RF-3 (CA-3.1)
+- [ ] T041 `GET /obras/{id}/tareas?estado` del plan §6: Arq todas, Adm solo aprobadas o pagadas sin fotos ni calificación, el resto 403; la lista de la web lo usa — archivos: `tar/consultas/`, `test/e2e/tareas-visibilidad.e2e-spec.ts`, `web/app/(estudio)/obras/[id]/tareas/tareas.tsx` — cubre: RF-6, RF-9
+- [ ] T042 Galería paginada (`?limite&antesDe`, cursor por fecha) y e2e del orden descendente con desempate; la web carga más — archivos: `tar/galeria/`, `test/e2e/tareas-visibilidad.e2e-spec.ts`, `web/components/obras/galeria.tsx` — cubre: RF-10 (CA-10.1)
+- [ ] T043 e2e que faltan: CA-2.5 el estado no cambia con edición, turno y suspensión; CA-11.1 valor exacto y línea de tiempo real; CA-11.3 encargo; CA-11.4 ejecutado real en la liquidación (sin mock) igual a la parte del total con imprevistos e IVA; la ubicación no aparece en los logs de una subida — archivos: `test/e2e/cronograma-alertas.e2e-spec.ts`, `test/e2e/tareas-avance.e2e-spec.ts`, `test/e2e/tareas-evidencias.e2e-spec.ts` — cubre: RF-2, RF-5, RF-11
+- [ ] T044 Web: la subida de fotos se retoma después de recargar (`findPreviousUploads`); Playwright del visor con teclado y del sello con movimiento reducido — archivos: `web/app/(estudio)/mis-tareas/[id]/fotos.ts`, `web/tests/tareas.spec.ts` — cubre: RF-5 (CA-5.1), RF-6 (CA-6.1, CA-6.2)
+- [ ] T045 Documentación: tests y plan §6 dicen 400 VALIDACION donde decían 422; matriz de trazabilidad con los archivos reales; N-027 con las decisiones de T040 y de la base del ejecutado — archivos: `test/e2e/tareas-*.e2e-spec.ts`, `specs/007-tareas-evidencias/plan.md`, `tasks.md`, `DECISIONES.md` — cubre: —
+
 ## Matriz de trazabilidad
 | Requisito | Tareas | Tests |
 |-----------|--------|-------|
@@ -76,5 +84,5 @@
 - T026 depende de T020, T021, T023 y T024. T027 depende de T017 y T021. T028 depende de T027. T029 depende de T027.
 - Cierre de e2e: T010 ← T020+T026+T028; T011 ← T021+T026+T027; T012 ← T021–T023; T013 ← T024–T026; T014 ← T021, T020, T028, T029; T015 ← T025 (+ todas las rutas); T016 ← T027–T029.
 - T030 después de T018–T029. Fase 4 depende de T030 (tipos generados); T032–T036 son paralelas entre sí; T037 al final de la fase 4.
-- T039 al final.
+- T040–T045 después de la verificación; T039 se cierra al final, con la suite completa de nuevo.
 - **Camino crítico:** T001 → T004 → T017 → T018 → T020/T021 → T022 → T023 → T024 → T026 → T027 → T028 → T030 → T031 → T033/T034 → T037 → T039.
