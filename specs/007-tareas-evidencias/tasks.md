@@ -70,6 +70,7 @@
 ## Fase 8 — Ajustes de la tercera verificación (16/12)
 - [x] T050 Separar el e2e de CA-9.2 (rondas del anterior, desde Aprobada, con la obra cancelada) en tres `it` para que ninguno roce el timeout de 5 s; T047 dice "etapas con fotos publicadas"; historial de la spec en orden — archivos: `test/e2e/tareas-bloqueo-reasignacion.e2e-spec.ts`, `tasks.md`, `spec.md` — cubre: RF-9 (CA-9.2)
 - [x] T051 Huecos menores: e2e de la galería con dos etapas reales (el filtro excluye la otra); valores exactos de CA-11.4 (75 % y 90 % de la obra cancelada); la web avisa si no se pudieron cargar las etapas; unit de la lógica de páginas de la galería (juntar páginas sin repetir y cuándo ofrecer "Ver más fotos"; la web no tiene tests de componentes) — archivos: `test/e2e/tareas-visibilidad.e2e-spec.ts`, `test/e2e/tareas-avance.e2e-spec.ts`, `web/components/obras/galeria.tsx`, `web/lib/galeria.ts`, `web/tests/unit/galeria.test.ts` — cubre: RF-10 (CA-10.1), RF-11 (CA-11.4)
+- [x] T052 Playwright: una subida cortada (sin señal) se retoma después de recargar, con el mismo `fotoId` y sin crear otra subida — archivos: `web/tests/tareas.spec.ts` — cubre: RF-5 (CA-5.1)
 
 ## Matriz de trazabilidad
 | Requisito | Tareas | Tests |
@@ -78,7 +79,7 @@
 | RF-2 (CA-2.0–2.5) | T002, T008, T010, T018, T020, T026, T028, T032 | `metricas.spec.ts`, `tareas-asignacion.e2e-spec.ts` |
 | RF-3 (CA-3.1–3.5) | T005, T011, T016, T021, T026, T027, T033, T037 | `estados.spec.ts`, `tareas-respuesta.e2e-spec.ts`, `tareas-avance.e2e-spec.ts`, `web/tests/tareas.spec.ts` |
 | RF-4 (CA-4.1, 4.2) | T002, T005, T012, T021, T033 | `estados.spec.ts`, `tareas-evidencias.e2e-spec.ts` |
-| RF-5 (CA-5.1–5.3) | T012, T022, T023, T026, T031, T033, T037 | `tareas-evidencias.e2e-spec.ts`, `web/tests/unit/exif.test.ts`, `web/tests/unit/fotos.test.ts`, `web/tests/tareas.spec.ts` |
+| RF-5 (CA-5.1–5.3) | T012, T022, T023, T026, T031, T033, T037, T052 | `tareas-evidencias.e2e-spec.ts`, `web/tests/unit/exif.test.ts`, `web/tests/unit/fotos.test.ts`, `web/tests/tareas.spec.ts` |
 | RF-6 (CA-6.1–6.6) | T013, T015, T024, T025, T026, T034, T036, T037 | `tareas-revision.e2e-spec.ts`, `tareas-visibilidad.e2e-spec.ts`, `web/tests/tareas.spec.ts` |
 | RF-7 (CA-7.1, 7.2) | T008, T013, T023, T024, T033 | `metricas.spec.ts`, `tareas-revision.e2e-spec.ts` |
 | RF-8 (CA-8.1–8.4) | T002, T008, T014, T021, T026, T028, T033, T034 | `tar/bloqueos.spec.ts`, `metricas.spec.ts`, `tareas-bloqueo-reasignacion.e2e-spec.ts`, `cronograma-alertas.e2e-spec.ts` |

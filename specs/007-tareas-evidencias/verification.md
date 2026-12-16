@@ -120,7 +120,8 @@ Playwright: no se ejecutó en esta verificación; en la implementación de T046�
 - **O2:** T051 agregó un e2e de la galería con dos etapas reales: el filtro deja solo la elegida y las etapas salen en el orden de la obra. También agregó un unit de la lógica de páginas de la web (`W/lib/galeria.ts`, `W/tests/unit/galeria.test.ts`). La web no tiene tests de componentes.
 - **O3:** los e2e afirman los valores exactos del ejecutado (75 % del encargo y 90 % de la obra cancelada), al centavo y con redondeo mitad hacia arriba, como `decimal.ts`.
 - **O5:** si falla la carga de etapas, la galería avisa y muestra todas las fotos.
-- **Siguen abiertos, sin bloquear:** O4 (no hay e2e que recargue la página y retome una subida) y O6 (decisión de N-027 sobre entregar con la obra suspendida).
+- **O4:** T052 agrega un Playwright que corta la subida (PATCH bloqueado), recarga y vuelve a elegir el mismo archivo. Se crean 2 subidas en vez de 3, porque la de la foto cortada se retoma. Con el retomar desactivado, el test falla (3).
+- **Sigue abierta, sin bloquear:** O6 (decisión de N-027 sobre entregar con la obra suspendida).
 
 ```
 B  npx vitest run                         → 56 archivos, 508/508
