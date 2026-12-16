@@ -4,40 +4,40 @@
 - **Rutas:** `dis/` = `src/modules/diseno/` del backend; `web/` = `sdp-imnovarq-web`. Los e2e están en `test/e2e/`.
 
 ## Fase 1 — Preparación (backend)
-- [ ] T001 Modelo Prisma y migración `20261217010000_diseno_colaborativo`: enums, `obras.diseno_cerrado_en`, tablas de plan §5, CHECKs, UNIQUE parciales e índices — archivos: `prisma/schema.prisma`, `prisma/migrations/…` — cubre: RF-1–RF-8
-- [ ] T002 Códigos de error nuevos, `TipoMensaje` y plantillas de email, acciones de auditoría, variables de entorno `DISENO_*` con su test — archivos: `src/common/errores/codigos.ts`, `src/common/puertos.ts`, `notificaciones-basicas/plantillas.ts`, `src/config/entorno.ts`, `.env.example` — cubre: RF-1, RF-6
-- [ ] T003 Puertos: `CHAT_DISENO` nulo, `DOCUMENTOS.alAprobarDiseno`, `CHECKLIST_COMPLETO.pendientes` con su test — archivos: `dis/puertos/`, `obras/puertos/puertos.ts`, `obras/checklist/checklist.service.ts` — cubre: RF-2, RF-6, RF-7
-- [ ] T004 Esqueleto `DisenoModule` y `DisenoPuertosModule` con `eventos.ts`, registro en `app.module.ts` — archivos: `dis/diseno.module.ts`, `dis/diseno-puertos.module.ts`, `dis/eventos.ts`, `src/app.module.ts` — cubre: —
+- [x] T001 Modelo Prisma y migración `20261217010000_diseno_colaborativo`: enums, `obras.diseno_cerrado_en`, tablas de plan §5, CHECKs, UNIQUE parciales e índices — archivos: `prisma/schema.prisma`, `prisma/migrations/…` — cubre: RF-1–RF-8
+- [x] T002 Códigos de error nuevos, `TipoMensaje` y plantillas de email, acciones de auditoría, variables de entorno `DISENO_*` con su test — archivos: `src/common/errores/codigos.ts`, `src/common/puertos.ts`, `notificaciones-basicas/plantillas.ts`, `src/config/entorno.ts`, `.env.example` — cubre: RF-1, RF-6
+- [x] T003 Puertos: `CHAT_DISENO` nulo, `DOCUMENTOS.alAprobarDiseno`, `CHECKLIST_COMPLETO.pendientes` con su test — archivos: `dis/puertos/`, `obras/puertos/puertos.ts`, `obras/checklist/checklist.service.ts` — cubre: RF-2, RF-6, RF-7
+- [x] T004 Esqueleto `DisenoModule` y `DisenoPuertosModule` con `eventos.ts`, registro en `app.module.ts` — archivos: `dis/diseno.module.ts`, `dis/diseno-puertos.module.ts`, `dis/eventos.ts`, `src/app.module.ts` — cubre: —
 
 ## Fase 2 — Dominio y tests que fallan
-- [ ] T005 [P] Dominio puro con tests de tabla: máquinas de versión, observación y ambiente (`estados.ts`); cierre (`cierre.ts`); recordatorio (`recordatorio.ts`); tipos y límites de archivo (`archivos.ts`) — archivos: `dis/dominio/*` — cubre: RF-1, RF-4, RF-6
-- [ ] T006 [P] e2e `diseno-publicacion` (fallan hasta T011–T013) — archivos: `test/e2e/diseno-publicacion.e2e-spec.ts`, `test/e2e/apoyo/diseno.ts` — cubre: RF-1
-- [ ] T007 [P] e2e `diseno-liberacion` y `diseno-observaciones` — archivos: `test/e2e/diseno-liberacion.e2e-spec.ts`, `test/e2e/diseno-observaciones.e2e-spec.ts` — cubre: RF-2, RF-3, RF-4
-- [ ] T008 [P] e2e `diseno-aprobacion` (incluye cierre, chat, reapertura) y `diseno-recordatorios` — archivos: `test/e2e/diseno-aprobacion.e2e-spec.ts`, `test/e2e/diseno-recordatorios.e2e-spec.ts` — cubre: RF-6, RF-7, RF-8
-- [ ] T009 [P] e2e `diseno-visibilidad` (perfiles, contacto, recorrido profundo, galería del Diseñador de otra obra) — archivos: `test/e2e/diseno-visibilidad.e2e-spec.ts` — cubre: RF-5, RF-9, transversales
+- [x] T005 [P] Dominio puro con tests de tabla: máquinas de versión, observación y ambiente (`estados.ts`); cierre (`cierre.ts`); recordatorio (`recordatorio.ts`); tipos y límites de archivo (`archivos.ts`) — archivos: `dis/dominio/*` — cubre: RF-1, RF-4, RF-6
+- [x] T006 [P] e2e `diseno-publicacion` (fallan hasta T011–T013) — archivos: `test/e2e/diseno-publicacion.e2e-spec.ts`, `test/e2e/apoyo/diseno.ts` — cubre: RF-1
+- [x] T007 [P] e2e `diseno-liberacion` y `diseno-observaciones` — archivos: `test/e2e/diseno-liberacion.e2e-spec.ts`, `test/e2e/diseno-observaciones.e2e-spec.ts` — cubre: RF-2, RF-3, RF-4
+- [x] T008 [P] e2e `diseno-aprobacion` (incluye cierre, chat, reapertura) y `diseno-recordatorios` — archivos: `test/e2e/diseno-aprobacion.e2e-spec.ts`, `test/e2e/diseno-recordatorios.e2e-spec.ts` — cubre: RF-6, RF-7, RF-8
+- [x] T009 [P] e2e `diseno-visibilidad` (perfiles, contacto, recorrido profundo, galería del Diseñador de otra obra) — archivos: `test/e2e/diseno-visibilidad.e2e-spec.ts` — cubre: RF-5, RF-9, transversales
 
 ## Fase 3 — Núcleo (backend)
-- [ ] T010 Streaming en `AlmacenamientoPort` (`guardarDesdeRuta`, `abrir`) local y Drive; tus con `maxSize` dinámico, `tamanoMaximoPara` y `porStreaming`; firmas DWG/DXF/SKP; `sinMetadatos` a `archivos/imagenes.ts` — archivos: `src/common/puertos.ts`, `src/infraestructura/almacenamiento.ts`, `archivos/subidas.ts`, `archivos/registro.ts`, `archivos/tipos.ts`, `archivos/imagenes.ts` — cubre: RF-1 (CA-1.1b)
-- [ ] T011 `AccesoDiseno` y `transiciones.ts` (FOR UPDATE + version, tablas de cambios) — archivos: `dis/acceso.ts`, `dis/transiciones.ts` — cubre: RF-1–RF-8
-- [ ] T012 Versiones: borrador, edición, descarte, publicar (con `resuelve`), liberar, devolver, lista para aprobar; listas y detalle por perfil — archivos: `dis/versiones/` — cubre: RF-1, RF-2, RF-4, RF-6
-- [ ] T013 Archivos: registro tus `diseno-version` y `diseno-adjunto`, páginas de PDF, orientación EXIF, descarga inline/attachment y miniatura — archivos: `dis/archivos/`, `archivos/archivos.service.ts` — cubre: RF-1, RF-3, RF-5
-- [ ] T014 Observaciones: marcador, mensajes, transiciones, listas por versión y por ambiente — archivos: `dis/observaciones/` — cubre: RF-3, RF-4
-- [ ] T015 Aprobación: aprobar con constancia (IP, UA) y cierre bajo candado; excluir, incluir y reabrir por adicional — archivos: `dis/aprobacion/` — cubre: RF-6, RF-8
-- [ ] T016 Avisos: consumidores `diseno-avisos`, `diseno-documentos`, `diseno-chat`; barrido horario del recordatorio — archivos: `dis/avisos/` — cubre: RF-1–RF-4, RF-6, RF-7, RF-8
-- [ ] T017 `DisenoCerradoReal` en `ObrasModule` (deja de simularse); quitar el diseñador con versiones da 409 — archivos: `dis/puertos/implementaciones.ts`, `obras/obras.module.ts`, `obras/puertos/puertos.ts`, `obras/equipo/equipo.service.ts` — cubre: RF-6 (CA-6.3)
-- [ ] T018 OpenAPI exportado y e2e de OpenAPI — archivos: `openapi.json` — cubre: Const. V
+- [x] T010 Streaming en `AlmacenamientoPort` (`guardarDesdeRuta`, `abrir`) local y Drive; tus con `maxSize` dinámico, `tamanoMaximoPara` y `porStreaming`; firmas DWG/DXF/SKP; `sinMetadatos` a `archivos/imagenes.ts` — archivos: `src/common/puertos.ts`, `src/infraestructura/almacenamiento.ts`, `archivos/subidas.ts`, `archivos/registro.ts`, `archivos/tipos.ts`, `archivos/imagenes.ts` — cubre: RF-1 (CA-1.1b)
+- [x] T011 `AccesoDiseno` y `transiciones.ts` (FOR UPDATE + version, tablas de cambios) — archivos: `dis/acceso.ts`, `dis/transiciones.ts` — cubre: RF-1–RF-8
+- [x] T012 Versiones: borrador, edición, descarte, publicar (con `resuelve`), liberar, devolver, lista para aprobar; listas y detalle por perfil — archivos: `dis/versiones/` — cubre: RF-1, RF-2, RF-4, RF-6
+- [x] T013 Archivos: registro tus `diseno-version` y `diseno-adjunto`, páginas de PDF, orientación EXIF, descarga inline/attachment y miniatura — archivos: `dis/archivos/`, `archivos/archivos.service.ts` — cubre: RF-1, RF-3, RF-5
+- [x] T014 Observaciones: marcador, mensajes, transiciones, listas por versión y por ambiente — archivos: `dis/observaciones/` — cubre: RF-3, RF-4
+- [x] T015 Aprobación: aprobar con constancia (IP, UA) y cierre bajo candado; excluir, incluir y reabrir por adicional — archivos: `dis/aprobacion/` — cubre: RF-6, RF-8
+- [x] T016 Avisos: consumidores `diseno-avisos`, `diseno-documentos`, `diseno-chat`; barrido horario del recordatorio — archivos: `dis/avisos/` — cubre: RF-1–RF-4, RF-6, RF-7, RF-8
+- [x] T017 `DisenoCerradoReal` en `ObrasModule` (deja de simularse); quitar el diseñador con versiones da 409 — archivos: `dis/puertos/implementaciones.ts`, `obras/obras.module.ts`, `obras/puertos/puertos.ts`, `obras/equipo/equipo.service.ts` — cubre: RF-6 (CA-6.3)
+- [x] T018 OpenAPI exportado y e2e de OpenAPI — archivos: `openapi.json` — cubre: Const. V
 
 ## Fase 4 — Web
-- [ ] T019 Tipos generados, `lib/diseno.ts` con tests (coordenadas, rótulos, estados) y dependencia `pdfjs-dist` — archivos: `web/lib/api/schema.d.ts`, `web/lib/api/tipos.ts`, `web/lib/diseno.ts`, `web/tests/unit/diseno.test.ts` — cubre: RF-3, RF-5
-- [ ] T020 Sello extraído a `components/ui/sello.tsx` (la 007 lo reutiliza) — archivos: `web/components/ui/sello.tsx`, `web/app/(estudio)/obras/[id]/tareas/[tareaId]/revision.tsx` — cubre: RF-6
-- [ ] T021 Visor con marcadores (imagen y PDF) e hilo — archivos: `web/components/diseno/` — cubre: RF-3, RF-4
-- [ ] T022 Pestaña Diseño de la carpeta (Arq y Dis): ambientes, subir y publicar con "resuelve", liberar con Deslizar, devolver, lista, excluir, reabrir — archivos: `web/app/(estudio)/obras/[id]/diseno/`, `web/app/(estudio)/obras/[id]/carpeta.tsx`, `web/lib/subidas.ts` — cubre: RF-1, RF-2, RF-4, RF-6, RF-8
-- [ ] T023 Mi obra › Diseño para el cliente en celular: ver, marcar, hilo, aprobar o devolver observaciones, aprobar el ambiente con Deslizar y sello — archivos: `web/app/(estudio)/mi-obra/diseno/` — cubre: RF-3, RF-4, RF-6
-- [ ] T024 Comparar lado a lado y con deslizador — archivos: `web/components/diseno/comparar.tsx` — cubre: RF-5
-- [ ] T025 Playwright `tests/diseno.spec.ts` en serie (Dis publica, Arq libera con el checklist, el cliente marca, Dis publica la v2 resolviendo, el cliente compara y aprueba con sello) — archivos: `web/tests/diseno.spec.ts` — cubre: RF-1–RF-6
+- [x] T019 Tipos generados, `lib/diseno.ts` con tests (coordenadas, rótulos, estados) y dependencia `pdfjs-dist` — archivos: `web/lib/api/schema.d.ts`, `web/lib/api/tipos.ts`, `web/lib/diseno.ts`, `web/tests/unit/diseno.test.ts` — cubre: RF-3, RF-5
+- [x] T020 Sello extraído a `components/ui/sello.tsx` (la 007 lo reutiliza) — archivos: `web/components/ui/sello.tsx`, `web/app/(estudio)/obras/[id]/tareas/[tareaId]/revision.tsx` — cubre: RF-6
+- [x] T021 Visor con marcadores (imagen y PDF) e hilo — archivos: `web/components/diseno/` — cubre: RF-3, RF-4
+- [x] T022 Pestaña Diseño de la carpeta (Arq y Dis): ambientes, subir y publicar con "resuelve", liberar con Deslizar, devolver, lista, excluir, reabrir — archivos: `web/app/(estudio)/obras/[id]/diseno/`, `web/app/(estudio)/obras/[id]/carpeta.tsx`, `web/lib/subidas.ts` — cubre: RF-1, RF-2, RF-4, RF-6, RF-8
+- [x] T023 Mi obra › Diseño para el cliente en celular: ver, marcar, hilo, aprobar o devolver observaciones, aprobar el ambiente con Deslizar y sello — archivos: `web/app/(estudio)/mi-obra/diseno/` — cubre: RF-3, RF-4, RF-6
+- [x] T024 Comparar lado a lado y con deslizador — archivos: `web/components/diseno/comparar.tsx` — cubre: RF-5
+- [x] T025 Playwright `tests/diseno.spec.ts` en serie (Dis publica, Arq libera con el checklist, el cliente marca, Dis publica la v2 resolviendo, el cliente compara y aprueba con sello) — archivos: `web/tests/diseno.spec.ts` — cubre: RF-1–RF-6
 
 ## Fase 5 — Pulido
-- [ ] T026 `.sdd/base/estados.md` (H2) y `permisos.md` (internos, contacto); notas de implementación en el plan; DECISIONES — archivos: `.sdd/base/*`, `plan.md`, `DECISIONES.md` — cubre: —
+- [x] T026 `.sdd/base/estados.md` (H2) y `permisos.md` (internos, contacto); notas de implementación en el plan; DECISIONES — archivos: `.sdd/base/*`, `plan.md`, `DECISIONES.md` — cubre: —
 - [ ] T027 Suite completa (unit, e2e, lint, prettier, web, build, Playwright) y `/sdd-verify` — archivos: — — cubre: todos
 
 ## Matriz de trazabilidad

@@ -28,7 +28,7 @@ Alcance: el Diseñador y el Contratista solo ven obras asignadas; el Cliente sol
 | Cronograma (etapas e hitos) | E | L | L | P | P | — | Adm ve hitos de cobro; Cont ve agenda de sus tareas; Dis ve etapas y fecha estimada de sus obras, sin hitos (spec 006) |
 | Tareas | E | — | — | L | P | — | Cont: solo las suyas enviadas, sin precios del presupuesto; EDITAR parcial para aceptar, rechazar, iniciar y bloquear (spec 007). Adm: solo aprobadas o pagadas, sin fotos ni calificación. Cli nunca ve tareas internas |
 | Evidencias (fotos de tareas) | A | P | P | — | P | — | Cont sube y entrega las de sus tareas (EDITAR parcial). Galería de la obra: Cli, sus contactos y Dis ven lo mismo, solo las publicadas, sin tarea, montos ni ubicación; del contratista, nombre, apellido y foto. Ubicación y calificación interna: solo Arq. Adm no ve fotos (spec 007) |
-| Diseño (versiones, marcadores) | A | E | A | — | — | — | Arq libera v1; Cli comenta y aprueba |
+| Diseño (versiones, marcadores) | A | E | A | — | — | — | Arq libera o devuelve la v1, deja marcadores internos (el cliente no los ve), excluye y reabre ambientes. Dis crea, sube y publica. Cli (y contacto Completo) marca, aprueba o devuelve correcciones y aprueba el ambiente; el contacto Solo lectura solo mira. Cli nunca ve borradores, la v1 sin liberar ni marcadores internos (spec 008) |
 | Pedidos de material | A | — | — | L | E | — | Arq aprueba y compra |
 | Entregas | E | — | P | L | P | — | Cli registra sus compras directas |
 | Pagos a contratistas y anticipos | L | — | — | E | P | — | Cont ve los suyos. "A pagar" (tareas aprobadas sin pagar): Adm y Arq (spec 007) |

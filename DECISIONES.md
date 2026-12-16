@@ -293,3 +293,15 @@ Cambios pedidos, convertidos en tareas:
   - **Después de la segunda verificación (15/12, T046–T049):** corrige lo anterior sobre la base del ejecutado: después de confirmar una liquidación con saldo a cobrar existe la cuota «Saldo por cancelación», que no es parte del total aceptado, y se excluye de la base (por `liquidaciones_cancelacion.cuota_id`). Las tareas canceladas (solo al cancelar la obra) cuentan en el denominador del avance, como dice CA-11.1: así una obra cancelada no salta a 100 % y el avance y el ejecutado quedan como estaban al cancelar. La foto de perfil del contratista (CA-10.2) llega con la 010; hasta entonces, iniciales. La galería filtra por etapa en el backend (`GET /obras/{id}/galeria/etapas`). Sigue abierta la decisión de si entregar debe exigir la obra en curso (hoy una tarea Con correcciones queda trabada mientras la obra está suspendida).
 - **Impacto si cambio de opinión:** bajo; cada punto es local a un servicio.
 - **Urgencia:** baja; revisar en la verificación de la 007.
+
+### [N-028] Spec 008, sesión nocturna del 16/12: decisiones tomadas sin consultar
+- **Contexto:** implementé la 008 de noche con las respuestas recomendadas de la aclaración y los huecos H1–H7 del plan por defecto. La spec y el plan siguen en Borrador hasta que los apruebes.
+- **Elegí:**
+  - **Permisos:** el nivel A de la matriz es LEER + APROBAR. Las acciones de la Arquitecta y la aprobación del cliente piden `diseno/APROBAR`; lo compartido (hilo, observaciones, foto de referencia) pide LEER y el servicio controla quién escribe. Así el contacto Solo lectura mira pero no escribe.
+  - **Foto de referencia:** el id lo genera el cliente (Constitución VI), igual que las fotos de la 007.
+  - **Archivos:** imágenes hasta 25 MB, modelos hasta 200 MB, hasta 30 archivos por versión, recordatorio a los 3 días. Todo por variable de entorno hasta la spec 020.
+  - **Quitar el Diseñador** de una obra con versiones da 409 (H6). Cambiarlo sí se puede.
+  - **Reabrir** solo con un adicional aceptado de la misma obra (H5). La web los busca entre los presupuestos aceptados del cliente.
+  - **Equipo en la web:** no hay pantalla para asignar el Diseñador. El Playwright lo hace con un script sobre la base.
+- **Impacto si cambio de opinión:** bajo; cada punto es local al módulo `diseno`.
+- **Urgencia:** media. Antes del merge conviene aprobar la spec y el plan de la 008.

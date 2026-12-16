@@ -350,4 +350,10 @@ Claves: `diseno-amb-<ambienteId>` para versiones, observaciones y ambientes; `di
 - **H7.** Las observaciones abiertas al aprobar quedan en su estado.
 
 ## 12. Notas de implementación
-(Se completan al implementar.)
+- **Permisos de la matriz:** el nivel A es LEER + APROBAR, no EDITAR. Por eso las rutas solo de la Arquitecta (liberar, devolver, marcadores, excluir, incluir, reabrir) y la aprobación del cliente piden `diseno/APROBAR`; las del Diseñador, `diseno/EDITAR`. Lo que hacen varios roles (mensajes del hilo, cambios de estado de una observación, foto de referencia) pide `diseno/LEER` en la ruta, y el servicio exige escribir según el rol (`AccesoDiseno.exigirEscribir`). El contacto Solo lectura queda afuera ahí.
+- **Errores de forma:** VALIDACION es 400, como en el resto del proyecto.
+- **Archivos:** las imágenes RASTER pierden el EXIF al registrarse (`archivos/imagenes.ts`, compartido con la 007). Los modelos (DWG, DXF, SKP) y los PDF grandes se guardan por streaming, sin cargarlos en memoria (`guardarDesdeRuta`). El tamaño máximo depende del tipo (`DISENO_IMAGEN_MAX_BYTES`, `DISENO_MODELO_MAX_BYTES`). Las páginas de un PDF se cuentan con `unpdf`.
+- **Foto de referencia de un hilo:** el cliente genera el id del archivo y lo manda en los metadatos tus (Constitución VI), como el `fotoId` de la 007; sin id, 400.
+- **Cierre:** `DisenoCerradoReal` reemplaza al nulo de la 005. Quitar el Diseñador de una obra con versiones da 409 (H6).
+- **Eventos:** el e2e espera a que el evento del outbox figure publicado: se marca cuando terminaron todos sus consumidores.
+- **Web:** no hay todavía pantalla para asignar el equipo de la obra (spec 005 lo expone solo por la API). El Playwright asigna el Diseñador con un script sobre la base (`tests/e2e/obra-con-diseno.mts`). El aviso de una acción vive en el componente de arriba, porque el panel del ambiente se vuelve a montar cuando cambia su versión.
