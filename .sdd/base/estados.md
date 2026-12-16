@@ -105,7 +105,7 @@ stateDiagram-v2
 `Abierta` → `En gestión` (Arquitecta asigna responsable) → `Resuelta` (responsable, con foto) → `Cerrada` (Arquitecta). Desde `Resuelta` o `Cerrada` se puede **reabrir** a `En gestión`.
 
 ## Observación de diseño (MVP §3.2)
-`Pendiente` → `En revisión` → `Corregido` → `Aprobado`.
+`Pendiente` → `En revisión` → `Corregido` → `Aprobado`. Desde `Corregido`, el cliente puede devolverla a `Pendiente` con un comentario (008 CA-4.3).
 
 ## Versión de diseño (MVP §2, §3.2) (propuesta)
 - v1: `Borrador` → `Por liberar` → `Publicada` (Arquitecta libera) → `Aprobada` (Cliente) / `Reemplazada` (sale otra versión).
