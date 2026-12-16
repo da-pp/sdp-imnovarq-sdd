@@ -3,7 +3,7 @@
 - **Fecha:** 2026-12-16 (tercera verificación, después de T046–T049)
 - **Resultado global:** ✅ Cumple, sin bloqueantes funcionales.
   - Los puntos que dejó abiertos la segunda verificación están cerrados: N1 (avance y ejecutado en obras canceladas), N2 (filtro por etapa de la galería) y CA-10.2 (dependencia de la 010 declarada en spec §9).
-  - Antes de cerrar T039 queda O1: un e2e que no cambió en esta tanda supera de forma intermitente el timeout de 5 s.
+  - O1 (un e2e que rozaba el timeout de 5 s) se resolvió con T050, y la suite completa quedó en verde: T039 cerrada (ver "Cierre" al final).
 
 Rutas: backend `B/` = `sdp-imnovarq-backend`, web `W/` = `sdp-imnovarq-web`, `tar/` = `B/src/modules/tareas/`. Los e2e del backend están en `B/test/e2e/`.
 
@@ -113,4 +113,21 @@ B  tareas-bloqueo-reasignacion solo, 3 veces         → 8/8, 7/8 y 7/8 (timeout
 W  npx vitest run                                    → 21 archivos, 173/173
 W  npx tsc --noEmit · npx eslint                     → limpios
 Playwright: no se ejecutó en esta verificación; en la implementación de T046–T049 pasó 48/48 por lotes.
+```
+
+## Cierre (T050, T051 y T039, 16/12)
+- **O1:** T050 separó el e2e de CA-9.2 en tres casos de alrededor de 1 s cada uno. En la suite completa con tiempos, el test más lento tarda 3,1 s (`transferir-arquitecta`), y ningún otro pasa de 3 s.
+- **O2:** T051 agregó un e2e de la galería con dos etapas reales: el filtro deja solo la elegida y las etapas salen en el orden de la obra. También agregó un unit de la lógica de páginas de la web (`W/lib/galeria.ts`, `W/tests/unit/galeria.test.ts`). La web no tiene tests de componentes.
+- **O3:** los e2e afirman los valores exactos del ejecutado (75 % del encargo y 90 % de la obra cancelada), al centavo y con redondeo mitad hacia arriba, como `decimal.ts`.
+- **O5:** si falla la carga de etapas, la galería avisa y muestra todas las fotos.
+- **Siguen abiertos, sin bloquear:** O4 (no hay e2e que recargue la página y retome una subida) y O6 (decisión de N-027 sobre entregar con la obra suspendida).
+
+```
+B  npx vitest run                         → 56 archivos, 508/508
+B  npx vitest run --config ./vitest.config.e2e.ts --reporter=verbose
+                                          → 91 archivos, 910/910; el test más lento, 3,1 s
+B  typecheck · prettier                   → limpios; lint: 0 errores, 1 warning previo
+W  npx vitest run                         → 22 archivos, 175/175
+W  lint · tsc · build                     → limpios; build compilado
+W  Playwright, los 13 archivos por lotes  → 70/70
 ```

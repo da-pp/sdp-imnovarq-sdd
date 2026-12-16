@@ -51,7 +51,7 @@
 
 ## Fase 5 — Pulido
 - [x] T038 [P] Documentación: `.sdd/base/permisos.md` (contratista EDITAR parcial, galería), eventos y variables de entorno nuevas en el plan (§12, notas de implementación) — archivos: `.sdd/base/permisos.md`, `specs/007-tareas-evidencias/plan.md` — cubre: —
-- [ ] T039 Suite completa (unit, e2e, lint, prettier, web, build, Playwright) y `/sdd-verify` — archivos: — — cubre: todos
+- [x] T039 Suite completa (unit, e2e, lint, prettier, web, build, Playwright) y `/sdd-verify` — archivos: — — cubre: todos
 
 ## Fase 6 — Ajustes de la verificación (16/12)
 - [x] T040 Monto e ítems editables solo en Planificada o Rechazada (nadie los aceptó todavía); los planos siguen editables hasta Aprobada. e2e: cambiar el monto de una tarea Aceptada da 409; la web oculta "Monto" fuera de esos estados — archivos: `tar/dominio/estados.ts`, `tar/armado/armado.ts`, `test/e2e/tareas-armado.e2e-spec.ts`, `web/app/(estudio)/obras/[id]/cronograma/tarea-007.tsx` — cubre: RF-1 (CA-1.2), RF-3 (CA-3.1)
