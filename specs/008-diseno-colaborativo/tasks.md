@@ -41,13 +41,13 @@
 - [x] T027 Suite completa (unit, e2e, lint, prettier, web, build, Playwright) y `/sdd-verify` — archivos: — — cubre: todos
 
 ## Fase 6 — Correcciones de la verificación (16/12)
-- [ ] T028 Web: notas al crear la versión y edición de título y notas del borrador (PATCH con `version`) — archivos: `web/components/diseno/diseno.tsx`, `web/components/diseno/acciones.tsx` — cubre: CA-1.1
-- [ ] T029 Web: comparar contra cualquier versión publicada del ambiente y también PDF (página 1) — archivos: `web/components/diseno/comparar.tsx`, `web/components/diseno/diseno.tsx` — cubre: CA-5.1
-- [ ] T030 Resumen con `puedeEscribir` (contacto Solo lectura) y la web oculta marcar, responder y aprobar; huella de reanudación con `archivoId` — archivos: `backend/src/modules/diseno/`, `web/components/diseno/` — cubre: RF-3, RF-4, Const. II
-- [ ] T031 e2e: spies de `DOCUMENTOS.alAprobarDiseno` y `CHAT_DISENO.alCerrar/alReabrir` (con el caso negativo) y dos aprobaciones concurrentes que dejan un solo cierre — archivos: `backend/test/e2e/diseno-aprobacion.e2e-spec.ts` — cubre: CA-6.3, CA-6.4, RF-7
-- [ ] T032 Backend: el checklist se revisa dentro de la transacción al liberar; el recordatorio solo cuenta respuestas de esa versión (H3) — archivos: `backend/src/modules/diseno/` — cubre: CA-2.2, CA-6.5
-- [ ] T033 Playwright: el Diseñador publica la v2 marcando «Esta versión corrige» y el cliente compara con el deslizador; rótulos de RF y CA corregidos — archivos: `web/tests/diseno.spec.ts` — cubre: CA-4.2, CA-5.1
-- [ ] T034 Suite completa y notas (PDF sin streaming, barrido sin obras suspendidas) — archivos: `plan.md` — cubre: —
+- [x] T028 Web: notas al crear la versión y edición de título y notas del borrador (PATCH con `version`) — archivos: `web/components/diseno/diseno.tsx`, `web/components/diseno/acciones.tsx` — cubre: CA-1.1
+- [x] T029 Web: comparar contra cualquier versión publicada del ambiente y también PDF (página 1) — archivos: `web/components/diseno/comparar.tsx`, `web/components/diseno/diseno.tsx` — cubre: CA-5.1
+- [x] T030 Resumen con `puedeEscribir` (contacto Solo lectura) y la web oculta marcar, responder y aprobar; huella de reanudación con `archivoId` — archivos: `backend/src/modules/diseno/`, `web/components/diseno/` — cubre: RF-3, RF-4, Const. II
+- [x] T031 e2e: spies de `DOCUMENTOS.alAprobarDiseno` y `CHAT_DISENO.alCerrar/alReabrir` (con el caso negativo) y dos aprobaciones concurrentes que dejan un solo cierre — archivos: `backend/test/e2e/diseno-aprobacion.e2e-spec.ts` — cubre: CA-6.3, CA-6.4, RF-7
+- [x] T032 Backend: el checklist se revisa dentro de la transacción al liberar; el recordatorio solo cuenta respuestas de esa versión (H3) — archivos: `backend/src/modules/diseno/` — cubre: CA-2.2, CA-6.5
+- [x] T033 Playwright: el Diseñador publica la v2 marcando «Esta versión corrige» y el cliente compara con el deslizador; rótulos de RF y CA corregidos — archivos: `web/tests/diseno.spec.ts` — cubre: CA-4.2, CA-5.1
+- [x] T034 Suite completa y notas (PDF sin streaming, barrido sin obras suspendidas) — archivos: `plan.md` — cubre: —
 
 ## Matriz de trazabilidad
 | Requisito | Tareas | Tests |

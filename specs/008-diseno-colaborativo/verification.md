@@ -79,3 +79,23 @@ Web:      lint · prettier · build                                OK
           vitest run                                             185/185
           playwright (14 specs, en lotes por el limitador)       76/76 (diseno.spec 6/6)
 ```
+
+## Después de las correcciones (T028–T034, 16/12)
+| Hallazgo | Estado | Evidencia |
+|----------|--------|-----------|
+| CA-1.1 notas y edición en la web | ✅ | `W/components/diseno/diseno.tsx` (`NuevaVersion` con notas), `acciones.tsx` (`Borrador`, PATCH con `version`); Playwright carga notas en la v2 |
+| CA-5.1 comparar | ✅ | `comparar.tsx` (imagen o página 1 del PDF), selector «Comparar con»; Playwright compara v1 y v2 con el deslizador |
+| CA-6.4 y RF-7, dobles de los puertos | ✅ | `diseno-aprobacion`: spies de `DOCUMENTOS.alAprobarDiseno` (con `archivoIds`) y `CHAT_DISENO.alCerrar` y `alReabrir`, con el caso negativo |
+| Concurrencia (R5) | ✅ | `diseno-aprobacion` «dos aprobaciones a la vez…»: un solo `diseno.cerrado` |
+| Contacto Solo lectura en la web | ✅ | `puedeEscribir` en el resumen (`diseno-visibilidad`); la web oculta las acciones |
+| Huella de reanudación del adjunto | ✅ | `W/components/diseno/archivos.ts` incluye `archivoId` |
+| Checklist al liberar | ✅ | Revisado dentro de la transacción, después de los bloqueos |
+| **Bug nuevo encontrado:** un borrador de v2 se trataba como primera propuesta | ✅ | `primera` sale de las versiones publicadas del ambiente; el Playwright publica la v2 directo al cliente con «Esta versión corrige» |
+| H3, recordatorio | Documentado | Cualquier respuesta del cliente en el ambiente cuenta (plan §12) |
+| Gobierno: spec y plan sin aprobar | ❌ | Pendiente del usuario |
+| Pendientes menores | Abiertos | Unit de `guardarDesdeRuta`, recorrido profundo del JSON del cliente, tus con largo diferido hasta 200 MB, auditoría de excluir e incluir sin test |
+
+```
+Backend:  lint (1 aviso previo) · prettier · typecheck OK · unit 592/592 · e2e 940/940
+Web:      lint · prettier · build OK · unit 185/185 · Playwright 77/77 (en lotes de dos por el limitador)
+```
