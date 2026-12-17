@@ -92,7 +92,7 @@ Web:      lint · prettier · build                                OK
 | Checklist al liberar | ✅ | Revisado dentro de la transacción, después de los bloqueos |
 | **Bug nuevo encontrado:** un borrador de v2 se trataba como primera propuesta | ✅ | `primera` sale de las versiones publicadas del ambiente; el Playwright publica la v2 directo al cliente con «Esta versión corrige» |
 | H3, recordatorio | Documentado | Cualquier respuesta del cliente en el ambiente cuenta (plan §12) |
-| Gobierno: spec y plan sin aprobar | ❌ | Pendiente del usuario |
+| Gobierno: spec y plan sin aprobar | ✅ | Aprobados por el usuario el 17/12, tras la clarificación |
 | Pendientes menores | Abiertos | Unit de `guardarDesdeRuta`, recorrido profundo del JSON del cliente, tus con largo diferido hasta 200 MB, auditoría de excluir e incluir sin test |
 
 ```
