@@ -104,13 +104,18 @@ stateDiagram-v2
 ## Incidencia (MVP §9)
 `Abierta` → `En gestión` (Arquitecta asigna responsable) → `Resuelta` (responsable, con foto) → `Cerrada` (Arquitecta). Desde `Resuelta` o `Cerrada` se puede **reabrir** a `En gestión`.
 
-## Observación de diseño (MVP §3.2)
-`Pendiente` → `En revisión` → `Corregido` → `Aprobado`.
+## Observación de diseño (MVP §3.2; spec 008)
+`Pendiente` → `En revisión` (Diseñador) → `Corregido` (Diseñador, también directo desde `Pendiente`, o al publicar una versión que dice resolverla) → `Aprobado` (cliente). Desde `Corregido`, el cliente puede devolverla a `Pendiente` con un comentario (CA-4.3). En un marcador **interno** de la Arquitecta, aprobar y devolver los hace la Arquitecta y el cliente no lo ve. Las observaciones abiertas no impiden aprobar el ambiente y quedan como estaban (H7).
 
-## Versión de diseño (MVP §2, §3.2) (propuesta)
-- v1: `Borrador` → `Por liberar` → `Publicada` (Arquitecta libera) → `Aprobada` (Cliente) / `Reemplazada` (sale otra versión).
-- v2 en adelante: `Borrador` → `Publicada` (sin aprobación de la arquitecta) → `Aprobada` / `Reemplazada`.
-- `Aprobada` cierra el diseño de la obra.
+## Versión de diseño (MVP §2, §3.2; spec 008)
+Cada versión es de **un ambiente** del checklist y hay una sola en curso (`Borrador` o `Por liberar`) por ambiente. El número se asigna al publicar por primera vez.
+- v1: `Borrador` → `Por liberar` (Diseñador publica) → `Publicada` (Arquitecta libera, con el checklist del ambiente completo). La Arquitecta puede **devolverla** a `Borrador` con un comentario; sigue siendo v1.
+- v2 en adelante: `Borrador` → `Publicada` (sin pasar por la Arquitecta).
+- `Publicada` → `Reemplazada` cuando sale otra versión del ambiente; → `Aprobada` cuando el cliente la aprueba, solo si el Diseñador la marcó **lista para aprobar** (marca, no estado).
+- Un borrador que nunca se publicó se puede descartar.
+
+## Ambiente de diseño (spec 008, D-010)
+`Abierto` → `Aprobado` (cliente, al aprobar una versión). `Abierto` → `Excluido` («Sin diseño», Arquitecta, solo sin versiones) → `Abierto` (volver a incluir). `Aprobado` o `Excluido` → `Abierto` al **reabrir** con un adicional aceptado de la obra (Arquitecta, RF-8). El diseño de la obra queda **cerrado** cuando todos los ambientes están aprobados o excluidos y al menos uno aprobado; eso cumple la condición de inicio de la 005 y cierra el chat de diseño.
 
 ## Gasto del cliente (MVP §15.1) (propuesta)
 `Por aprobar` (supera el umbral, antes de comprar) → `Aprobado` → `Cargado` · sin ticket: `Pendiente de aceptación` → `Aceptado` / `Rechazado` · `Pagado` al saldarse.
