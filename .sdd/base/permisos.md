@@ -26,12 +26,12 @@ Alcance: el Diseñador y el Contratista solo ven obras asignadas; el Cliente sol
 | Checklist de datos del cliente | E | L | E | — | — | — | |
 | Cronograma (Gantt completo) | E | — | — | — | — | — | |
 | Cronograma (etapas e hitos) | E | L | L | P | P | — | Adm ve hitos de cobro; Cont ve agenda de sus tareas; Dis ve etapas y fecha estimada de sus obras, sin hitos (spec 006) |
-| Tareas | E | — | — | L | P | — | Cont: solo las suyas. Cli nunca ve tareas internas |
-| Evidencias (fotos de tareas) | A | P | P | — | P | — | Dis y Cli ven solo aprobadas; Cont las propias; Adm no ve fotos |
+| Tareas | E | — | — | L | P | — | Cont: solo las suyas enviadas, sin precios del presupuesto; EDITAR parcial para aceptar, rechazar, iniciar y bloquear (spec 007). Adm: solo aprobadas o pagadas, sin fotos ni calificación. Cli nunca ve tareas internas |
+| Evidencias (fotos de tareas) | A | P | P | — | P | — | Cont sube y entrega las de sus tareas (EDITAR parcial). Galería de la obra: Cli, sus contactos y Dis ven lo mismo, solo las publicadas, sin tarea, montos ni ubicación; del contratista, nombre, apellido y foto. Ubicación y calificación interna: solo Arq. Adm no ve fotos (spec 007) |
 | Diseño (versiones, marcadores) | A | E | A | — | — | — | Arq libera v1; Cli comenta y aprueba |
 | Pedidos de material | A | — | — | L | E | — | Arq aprueba y compra |
 | Entregas | E | — | P | L | P | — | Cli registra sus compras directas |
-| Pagos a contratistas y anticipos | L | — | — | E | P | — | Cont ve los suyos |
+| Pagos a contratistas y anticipos | L | — | — | E | P | — | Cont ve los suyos. "A pagar" (tareas aprobadas sin pagar): Adm y Arq (spec 007) |
 | Caja chica | A | — | — | E | — | — | Sin recibo no se reintegra |
 | Gastos del cliente (cuenta corriente / fondo) | E | — | A | E | — | — | Cli acepta gastos sin ticket y aprueba los que superan el umbral |
 | Catálogo del estudio y ventas | E | — | P | L | — | — | Cli ve precio de venta, nunca costo ni margen |
