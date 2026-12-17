@@ -1,6 +1,6 @@
 # Plan técnico 008: Diseño colaborativo
 
-- **Estado:** Borrador (el usuario todavía no lo aprobó; se implementa a su pedido del 16/12, ver §0)
+- **Estado:** Aprobado (17/12/2026; se implementó a pedido del usuario el 16/12, ver §0)
 - **Spec:** [spec.md](./spec.md)
 - **Fecha:** 2026-12-16
 
@@ -13,6 +13,7 @@
   - eventos y puertos para el chat y Documentos.
 - **Este plan** toma esas respuestas y sus propias propuestas (§11, H1 a H7) como supuestos. Ni la spec ni el plan están aprobados: se implementa en la rama `008-diseno-colaborativo`, sin push, para que el usuario lo revise.
 - **Si alguna respuesta cambia,** la §9 (R1) dice qué partes se tocan.
+- **17/12:** el usuario confirmó en la clarificación todas las respuestas y los huecos H1 a H7 tal como están (H1 entra en la spec como CA-6.3b) y aprobó la spec y este plan.
 
 ## 1. Enfoque general
 Un módulo nuevo, `diseno`, en el backend lleva el ciclo de cada ambiente:
@@ -328,7 +329,7 @@ Claves: `diseno-amb-<ambienteId>` para versiones, observaciones y ambientes; `di
 - **VIII:** variables de entorno hasta la 020 (precedente N-010, 006 y 007).
 - **Cambio transversal en `archivos` e infraestructura:** el streaming y el `maxSize` dinámico tocan código de la 002, la 005 y la 007. Se justifica por CA-1.1b y se cubre con sus tests existentes.
 
-## 11. Supuestos y huecos (tomados por defecto, pendientes de confirmar)
+## 11. Supuestos y huecos (confirmados por el usuario el 17/12)
 **Supuestos:**
 - **S1.** Una versión es de un solo ambiente, con el texto exacto del checklist.
 - **S2.** El número se asigna al publicar por primera vez; una v1 devuelta sigue siendo v1.
