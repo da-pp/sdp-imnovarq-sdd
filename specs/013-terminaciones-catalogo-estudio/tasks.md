@@ -85,7 +85,7 @@
   — archivos: `web/app/(estudio)/mi-obra/terminaciones/` — cubre: RF-2, RF-4, RF-5
 
 ## Fase 5 — Pulido y verificación
-- [ ] T017 Playwright `terminaciones.spec.ts` en celular, como un solo flujo encadenado:
+- [x] T017 Playwright `terminaciones.spec.ts` en celular, como un solo flujo encadenado:
   1. la Arquitecta da de alta un producto y crea una selección con una opción libre y una del catálogo;
   2. el cliente elige el producto;
   3. paga con comprobante y Administración lo valida;
