@@ -120,6 +120,29 @@ Qué ve y qué hace cada perfil en este módulo (detalle global en `.sdd/base/pe
 - Diseñador → ve selecciones y elección, sin precios (CA-2.5).
 - Visita de compras → en el portal del cliente, con email y recordatorio 24 h antes (CA-5.1b).
 
+## 11. Decisiones del plan (28/12/2026, delegadas)
+Huecos que resolvió el plan (ver plan §8 y DECISIONES N-057 a N-064):
+- **H1.** "Ítem o ambiente" es un texto libre (`ubicacion`, hasta 120 caracteres), con sugerencias de los ambientes del diseño en la web. No se enlaza a ítems del presupuesto: el Diseñador ve selecciones y no puede ver el presupuesto.
+- **H2.** Cada opción lleva un título. La opción libre necesita foto o link; precio orientativo, medidas y notas son opcionales. Puede no haber recomendada, pero nunca más de una.
+- **H3.** Una vez creada, la selección no cambia sus opciones. Solo se prorroga la fecha límite o se cancela con motivo y se crea otra. Así lo que vio el cliente no se mueve.
+- **H4.** El cliente puede elegir mientras la selección esté Abierta, aunque haya vencido. Al vencer se avisa a la Arquitecta, que decide si prorroga o cancela.
+- **H5.** La elección es final para el cliente. La Arquitecta la reabre con motivo solo si la compra sigue Por comprar y la venta del catálogo no tiene pagos subidos ni validados. Reabrir anula la venta.
+- **H6.** La opción del catálogo lleva cantidad y congela el precio unitario al ofrecerla. La venta toma ese precio y el costo del producto al momento de elegir. Un producto inactivado después de ofrecerlo igual se puede elegir.
+- **H7.** La venta se cobra con un pago único por el total y hay un solo pago vivo por vez (como D-008). Administración registra pagos en efectivo con recibo firmado. Recibo `REC` con la serie compartida.
+- **H8.** La lista consolidada la ve la Arquitecta (incluye pedidos de contratistas, que la 009 solo muestra a ella). El cliente ve el estado de compra en cada elección. Administración ve las ventas.
+- **H9.** La Arquitecta marca el estado de compra de la elección, con la vía de CA-2.4. No se crea una compra de la 009 ni un gasto de la 012 automáticamente: se cargan por sus flujos.
+- **H10.** Los avisos al cliente van al titular; los de pago, también a quien lo subió (como la 012, H10).
+- **H11.** Crear selecciones, elegir, pagar y agendar visitas solo con la obra Pendiente de inicio, En curso o Suspendida. Validar y rechazar pagos se permiten en cualquier estado. Marcar compra, en cualquier estado salvo Cancelada.
+- **H12.** El recordatorio sale N días antes de la fecha límite (por defecto 2, regla de la 020), una vez. La vencida se avisa una vez. Prorrogar rearma los dos.
+- **H13.** La visita de compras es una entidad propia (Agendada o Cancelada; las pasadas se muestran como realizadas).
+- **H14.** El Diseñador no ve comentarios, links de compra, ventas ni visitas: solo la selección y la opción elegida (CA-2.5).
+- **H15.** Administración no ve selecciones ni productos: solo ventas y sus cobros, aunque la matriz le dé lectura del recurso.
+- **H16.** Los comentarios son inmutables. Los escriben la Arquitecta y el titular o un contacto Completo. Cada comentario avisa por email a la otra parte.
+- **H17.** Hasta 8 fotos por producto, en la carpeta `catalogo-estudio`. Quitar una foto borra el vínculo, no el archivo.
+- **H18.** Una obra cancelada con una venta Por cobrar o cobrada: la venta no entra en la liquidación de la 005. Queda como hueco (§14).
+- **H19.** No hay pestaña nueva: hay páginas `/obras/[id]/terminaciones` y `/mi-obra/terminaciones` con enlaces, como H15 de la 012.
+- **Sin resolver:** una venta en una obra cancelada no entra en la liquidación; los recibos de venta no se anulan; la Arquitecta no elige en nombre del cliente; no hay una vista global de pendientes. Quedan para una enmienda.
+
 ## Historial de cambios
 | Fecha | Cambio |
 |-------|--------|
@@ -127,3 +150,4 @@ Qué ve y qué hace cada perfil en este módulo (detalle global en `.sdd/base/pe
 | 2026-12-07 | Clarificación ronda 2 (asistente): catálogo solo por ofrecimiento |
 | 2026-12-27 | Clarificación con el usuario: opciones fuera del catálogo, cobro de la venta, lista única, diseñador y visitas (reglas 3-6; CA-2.4, 2.5, 4.2, 5.1, 5.1b, 6.1) |
 | 2026-12-27 | Spec aprobada por el usuario |
+| 2026-12-28 | Decisiones del plan (§11), delegadas en modo automático | Claude |

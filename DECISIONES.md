@@ -434,3 +434,36 @@ Cambios pedidos, convertidos en tareas:
 - **Contexto:** `npm run openapi:exportar` corre `nest build` sobre `dist/`, la misma carpeta que usa `npm run start:dev`. El watch se cae con "Cannot find module dist/main" y queda esperando cambios.
 - **Hago:** después de exportar, ejecuto `touch src/main.ts` y espero a que `/api/v1/salud` responda 200. No reinicio el proceso del usuario.
 - **También:** dos controladores con el mismo nombre de clase repiten el `operationId`, y la web fusiona sus tipos. Ahora lo impide `test/arquitectura/openapi-ids.spec.ts`.
+
+### [N-057] Spec 013: plan aprobado por delegación (H1–H19)
+- **Elegí:** el plan de `specs/013-terminaciones-catalogo-estudio/plan.md` §8. Las decisiones más discutibles:
+  - H3: las opciones no se editan; se cancela la selección y se crea otra.
+  - H4: se puede elegir después de la fecha límite.
+  - H5: solo la Arquitecta reabre una elección, y solo si no hay compra ni cobro.
+  - H9: el estado de compra lo marca a mano la Arquitecta, indicando la vía.
+  - H18: una venta en una obra cancelada queda fuera de la liquidación.
+- **Sin resolver:** H18, la anulación de recibos de venta, que la Arquitecta elija en nombre del cliente y una vista global de pendientes.
+- **Impacto si cambio de opinión:** medio. **Urgencia:** baja.
+
+### [N-058] Terminaciones y catálogo del estudio en dos módulos
+- **Elegí:** `catalogo-estudio` (productos, ventas y pagos; independiente, regla 2) y `terminaciones` (selecciones, visitas y lista de compras). La dependencia va en un solo sentido, por el puerto transaccional `VENTAS_CATALOGO`.
+- **Por qué otro nombre:** `src/modules/catalogo` ya es el catálogo de trabajos de la 003. **Impacto:** bajo.
+
+### [N-059] Cobro propio de la venta del catálogo
+- **Elegí:** `pagos_venta` con pago único por el total. Usa el circuito y los permisos de comprobantes y recibos, con recibo `REC` de la serie compartida, e incluye el efectivo. No toca la 004 ni la 012.
+- **Impacto:** medio. Los reportes de la 020 suman una tercera tabla de cobros.
+
+### [N-060] El cliente elige con `catalogo-estudio-ventas/APROBAR`
+- **Elegí:** `parcial: { CLIENTE: ['APROBAR'] }` en la matriz, más un `UPDATE` en la migración sobre las filas editables. El contacto Solo lectura recibe 403 por el guard. **Impacto:** bajo.
+
+### [N-061] Lista de compras de la obra como vista calculada
+- **Elegí:** `GET /obras/{id}/lista-compras`, solo para la Arquitecta. Junta los pedidos de la 009, las elecciones con su estado de compra, las ventas y las compras directas. La lista de la 009 no cambia. **Impacto:** bajo.
+
+### [N-062] La visita de compras es una entidad propia
+- **Elegí:** una entidad nueva, no una cita. Va a Google Calendar por outbox, como las entregas de la 009, con recordatorio por barrido 24 h antes. La agenda web combina las dos fuentes. **Impacto:** bajo.
+
+### [N-063] Parámetros de la 013
+- **Elegí:** variables de entorno hasta la 020: `TERMINACIONES_DIAS_RECORDATORIO` (2) y `TERMINACIONES_ARCHIVO_MAX_BYTES` (10 MB). **Impacto:** bajo.
+
+### [N-064] Precios hacia adelante en el catálogo
+- **Elegí:** la opción congela el precio unitario al ofrecerla, y la venta toma el costo al momento de elegir. Editar el producto no cambia ofertas ni ventas existentes. **Impacto:** bajo.
