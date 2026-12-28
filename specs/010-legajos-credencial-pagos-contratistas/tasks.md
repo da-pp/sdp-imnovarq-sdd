@@ -30,13 +30,13 @@
   — archivos: `pag/dominio/*` — cubre: RF-8, RF-9, RF-10
 - [x] T007 Fixtures e2e y Playwright: los contratistas nacen con el legajo completo y vigente salvo `legajo: 'ninguno'` (H24). Apoyo `test/e2e/apoyo/legajos.ts`.
   — archivos: `test/e2e/apoyo/datos.ts`, `test/e2e/apoyo/legajos.ts`, `web/tests/e2e/crear-personal.mts` — cubre: —
-- [ ] T008 [P] e2e `legajos` y `legajos-migracion`:
+- [x] T008 [P] e2e `legajos` y `legajos-migracion`:
   - Administración completa todo, CBU inválido 400 sin repetir el valor;
   - el diseñador completa sin documentos;
   - pendientes (incompleto, vencido, por vencer, ayudante);
   - alta con legajo vacío; las cuentas que ya existían tienen legajo.
   — archivos: `test/e2e/legajos.e2e-spec.ts`, `test/e2e/legajos-migracion.e2e-spec.ts` — cubre: CA-1.1, 1.1b, 1.4, 1.6, regla 4
-- [ ] T009 [P] e2e `legajos-documentos`: subir y reemplazar documentos (el anterior queda); ayudantes con su ART, sin cuenta propia; baja del ayudante.
+- [x] T009 [P] e2e `legajos-documentos`: subir y reemplazar documentos (el anterior queda); ayudantes con su ART, sin cuenta propia; baja del ayudante.
   — archivos: `test/e2e/legajos-documentos.e2e-spec.ts` — cubre: CA-1.2, 2.1, 2.2
 - [ ] T010 [P] e2e `legajos-habilitacion`:
   - enviar y reasignar a un contratista no habilitado da `CONTRATISTA_NO_HABILITADO`;
@@ -74,14 +74,14 @@
   — archivos: `test/e2e/legajos-visibilidad.e2e-spec.ts` — cubre: CA-1.7, 5.2, regla 5
 
 ## Fase 3 — Núcleo (backend)
-- [ ] T016 Legajos:
+- [x] T016 Legajos:
   - `acceso.ts`, `vistas.ts`, `respuestas.ts`;
   - lista con pendientes, detalle, edición por Administración (teléfono en `usuarios`, cambio de CBU confirmado);
   - registros tus `legajo-foto` y `legajo-documento`, documentos, descargas.
   — archivos: `leg/acceso.ts`, `leg/vistas.ts`, `leg/respuestas.ts`, `leg/legajos/`, `leg/archivos/` — cubre: RF-1
-- [ ] T017 Ayudantes (alta, edición, baja, foto) y mi legajo (lectura, nombre de fantasía).
+- [x] T017 Ayudantes (alta, edición, baja, foto) y mi legajo (lectura, nombre de fantasía).
   — archivos: `leg/ayudantes/`, `leg/mi-legajo/` — cubre: RF-2, CA-4.1
-- [ ] T018 Cambios de CBU: solicitar, listar, confirmar, rechazar, con eventos.
+- [x] T018 Cambios de CBU: solicitar, listar, confirmar, rechazar, con eventos.
   — archivos: `leg/cbu/` — cubre: CA-4.2, regla 3
 - [ ] T019 Puertos reales:
   - `HabilitacionContratistaReal` (`habilitado`, `delGremio`, `habilitados`) y `LegajosReal` (`crearVacio` también para diseñadores, `alDarDeBaja`);
