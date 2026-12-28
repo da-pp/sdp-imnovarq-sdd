@@ -6,7 +6,7 @@ El historial anterior (specs 001–008, sesiones nocturnas) está en git: `git l
 ## Cola
 | Spec | Estado | Rama | Último paso |
 |---|---|---|---|
-| 009 materiales y entregas | En curso | `009-materiales-entregas` | — |
+| 009 materiales y entregas | En curso | `009-materiales-entregas` | Plan aprobado (delegado) |
 | 010 legajos, credencial, pagos | Pendiente | | |
 | 011 caja chica | Pendiente | | |
 | 012 gastos del cliente | Pendiente | | |
@@ -15,7 +15,7 @@ El historial anterior (specs 001–008, sesiones nocturnas) está en git: `git l
 | 015 incidencias | Pendiente | | |
 
 ## En curso
-- 009: arranca el plan.
+- 009: plan aprobado; sigue `/sdd-tasks`.
 
 ## Notas para retomar
 - Base de desarrollo al 27/12: 16 migraciones aplicadas; Postgres y Redis en Docker (`npm run db:levantar` en B).

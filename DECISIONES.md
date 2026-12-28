@@ -305,3 +305,11 @@ Cambios pedidos, convertidos en tareas:
   - **Equipo en la web:** no hay pantalla para asignar el Diseñador. El Playwright lo hace con un script sobre la base.
 - **Impacto si cambio de opinión:** bajo; cada punto es local al módulo `diseno`.
 - **Urgencia:** media. Antes del merge conviene aprobar la spec y el plan de la 008.
+
+### [N-029] Spec 009, modo automático del 27/12: plan aprobado por delegación
+- **Contexto:** el usuario pidió desarrollar sin preguntar (ver `AUTONOMIA.md`). El plan de la 009 encontró 16 huecos; los resolví con la opción más simple y coherente.
+- **Elegí:** las decisiones H1–H16 del `specs/009-materiales-entregas/plan.md` §8. Las que tocan la spec quedaron en su sección "Decisiones del plan" y en `estados.md` (entrega `Cancelada`) y `permisos.md` (el contratista recibe).
+  - La más discutible: **H11**, el "comprometido" de la liquidación de la 005 sigue en 0 (restar compras duplicaría lo ya valuado en el ejecutado).
+  - **H9:** las entregas se publican en Google Calendar (D-007), aunque la spec 009 no lo pide.
+- **Impacto si cambio de opinión:** bajo a medio; H2 (pedido sin revisar bloquea) y H4 (faltantes por pedido) cambian la guarda del inicio.
+- **Urgencia:** baja; revisar cuando el usuario vuelva.
