@@ -52,11 +52,11 @@
   — archivos: `test/e2e/gastos-cliente-liquidacion.e2e-spec.ts`, `test/e2e/gastos-cliente-visibilidad.e2e-spec.ts` — cubre: RF-7, regla 4, Constitución II
 
 ## Fase 3 — Núcleo (backend)
-- [ ] T008 `acceso.ts`, `transiciones.ts` (bloqueos y `reimputar`), `vistas.ts`, `respuestas.ts`, `esquemas.ts`, registros tus (ticket, comprobante y recibo interno) en la carpeta del cliente.
+- [x] T008 `acceso.ts`, `transiciones.ts` (bloqueos y `reimputar`), `vistas.ts`, `respuestas.ts`, `esquemas.ts`, registros tus (ticket, comprobante y recibo interno) en la carpeta del cliente.
   — archivos: `gc/acceso.ts`, `gc/transiciones.ts`, `gc/vistas.ts`, `gc/respuestas.ts`, `gc/esquemas.ts`, `gc/archivos/registro.ts` — cubre: RF-1–RF-7
-- [ ] T009 Cuentas: configurar con historial, vista por obra y lista del estudio.
+- [x] T009 Cuentas: configurar con historial, vista por obra y lista del estudio.
   — archivos: `gc/cuentas/` — cubre: RF-1, RF-4 (CA-4.1)
-- [ ] T010 Solicitudes y gastos: enviar, aprobar y rechazar solicitudes; cargar, aceptar y rechazar gastos; ticket.
+- [x] T010 Solicitudes y gastos: enviar, aprobar y rechazar solicitudes; cargar, aceptar y rechazar gastos; ticket.
   — archivos: `gc/solicitudes/`, `gc/gastos/` — cubre: RF-2, RF-3
 - [ ] T011 Movimientos:
   - pagar o depositar, validar o rechazar, pago manual, devolución;

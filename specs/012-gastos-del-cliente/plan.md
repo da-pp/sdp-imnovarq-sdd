@@ -497,6 +497,11 @@ Registradas en `DECISIONES.md` (§13) y en la sección "Decisiones del plan" de 
   - Un movimiento ya revisado da 409 `COMPROBANTE_YA_REVISADO`, y uno con la versión vieja 409 `MOVIMIENTO_MODIFICADO`.
   - La cuenta trae el umbral y el mínimo efectivos, con `umbralPorDefecto` y `minimoPorDefecto`.
   - Ninguna respuesta al cliente trae ids internos (usuarios, compra, pedidos, tareas).
+- **T008–T010:**
+  - El consumidor `gastos-cliente-avisos` nace en T008 porque `reimputar` ya encola la reposición (N-031).
+  - Las proyecciones traen `cuentaId`. El historial no trae el id de quien hizo el cambio.
+  - El "último depósito" es el DEPOSITO validado más reciente por `revisadoEn`.
+  - El PUT de una cuenta existente sin `version` da 400. Un PUT sin cambios no sube la versión. Dos altas simultáneas: la segunda recibe 409 `CUENTA_MODIFICADA`.
 
 ## 13. Decisiones propuestas para `DECISIONES.md`
 - **N-049** Spec 012, modo automático del 28/12: plan aprobado por delegación con H1–H16 (§8). Las más discutibles:
