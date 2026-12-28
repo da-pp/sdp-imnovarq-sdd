@@ -101,9 +101,9 @@
 
   Revisar también `tests/materiales.spec.ts` por el cambio en el formulario de compra.
   — archivos: `web/tests/gastos-cliente.spec.ts` — cubre: RF-1–RF-5
-- [ ] T018 Suite completa (backend unit y e2e, web unit, lint, build, Playwright) y `/sdd-verify`; notas en el plan §12.
+- [x] T018 Suite completa (backend unit y e2e, web unit, lint, build, Playwright) y `/sdd-verify`; notas en el plan §12.
   — archivos: `specs/012-gastos-del-cliente/verification.md`, `plan.md` — cubre: todo
-- [ ] T019 Ajustes de la verificación:
+- [x] T019 Ajustes de la verificación:
   - **R1:** la cancelación bloquea la obra y calcula la liquidación dentro de la transacción (`aLiquidar(obraId, tx)`). `cargarCompra` bloquea la obra y revisa su estado. Lleva un e2e de un gasto en paralelo a la cancelación.
   - **R2:** no se cambia la modalidad con comprobantes por validar.
   - **R3:** leyenda "El saldo se liquidó en la cancelación" en una obra cancelada (web).

@@ -510,6 +510,18 @@ Registradas en `DECISIONES.md` (§13) y en la sección "Decisiones del plan" de 
   - `cargarCompra` recibe además `proveedor` y `contexto`, para registrar la IP en la auditoría.
   - El concepto del gasto de una compra es "Materiales: " más la lista, cortada a 200 caracteres.
   - El e2e de materiales que espiaba el puerto nulo quedó como constancia del evento. La aprobación la cubre `gastos-cliente-compras`.
+- **Web (T014–T017):**
+  - Las páginas son `/obras/[id]/gastos` y `/mi-obra/gastos` (el portal está en `app/(estudio)/mi-obra`), más la pestaña "Gastos del cliente" en el panel de cobros.
+  - Las acciones salen solo de `puedo`. La pantalla de pago no muestra datos bancarios.
+  - `scripts/generar-api.mjs` desambigua los `operationId` repetidos.
+  - El Playwright crea el cliente titular con `obra-db.mts <email> <password>`.
+- **T018 y T019:**
+  - Los controladores se renombraron para no repetir `operationId` con caja chica, con test de arquitectura (N-056).
+  - **Cambia lo dicho en §10:**
+    - la cancelación bloquea la obra con `FOR NO KEY UPDATE` dentro de su transacción y recién entonces calcula la liquidación, con `aLiquidar(obraId, tx)`; `comprometido.montos` sigue leyendo fuera de la transacción;
+    - la compra de la 009 bloquea en el orden pedidos → obra (`FOR SHARE`) → cuenta → solicitud.
+  - No se cambia la modalidad con comprobantes por validar (`SALDO_NO_CERO`, con `porValidar` en el detalle).
+  - Una obra cancelada muestra la leyenda de liquidación y oculta las acciones de pago.
 
 ## 13. Decisiones propuestas para `DECISIONES.md`
 - **N-049** Spec 012, modo automático del 28/12: plan aprobado por delegación con H1–H16 (§8). Las más discutibles:
