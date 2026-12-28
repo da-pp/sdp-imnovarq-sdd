@@ -395,3 +395,8 @@ Cambios pedidos, convertidos en tareas:
 
 ### [N-047] CSV de la rendición
 - **Elegí:** formato argentino (`;`, coma decimal, BOM), con fórmulas neutralizadas y una fila por movimiento con el saldo acumulado. **Impacto:** bajo.
+
+### [N-048] Búsqueda de clientes: teléfono solo si lo escrito parece un teléfono
+- **Contexto:** la búsqueda de la 002 extraía los dígitos de cualquier texto y los buscaba en el teléfono, así que "Calle 1234" traía clientes con 1234 en el teléfono. Era también la causa de los fallos intermitentes de `clientes-ficha`.
+- **Elegí:** buscar por teléfono solo cuando el texto tiene únicamente dígitos, espacios, `+`, `-` y paréntesis. Lleva su test de regresión.
+- **Impacto:** bajo.

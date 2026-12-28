@@ -76,8 +76,10 @@
 ## Fase 5 — Pulido y verificación
 - [x] T016 Playwright `caja-chica.spec.ts` en celular: Administración asigna, el responsable carga con foto, la Arquitecta aprueba y rechaza desde el tablero, Administración reintegra, descarga del CSV.
   — archivos: `web/tests/caja-chica.spec.ts` — cubre: RF-1–RF-5
-- [ ] T017 Suite completa (backend unit y e2e, web unit, lint, build, Playwright) y `/sdd-verify`; notas en el plan §12.
+- [x] T017 Suite completa (backend unit y e2e, web unit, lint, build, Playwright) y `/sdd-verify`; notas en el plan §12.
   — archivos: `specs/011-caja-chica/verification.md`, `plan.md` — cubre: todo
+- [x] T018 Ajustes de la verificación: timeout e2e de 20 s, reintento idempotente del gasto tras cambiar el responsable, estados Finalizada y En garantía en los e2e de aprobación y reintegro.
+  — archivos: `vitest.config.e2e.ts`, `cc/gastos/gastos.service.ts`, `test/e2e/caja-chica-*.e2e-spec.ts` — cubre: CA-3.3, Constitución VI
 
 ## Matriz de trazabilidad
 | Requisito | Tareas | Tests |

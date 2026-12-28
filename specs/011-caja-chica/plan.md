@@ -333,7 +333,19 @@ Registradas en `DECISIONES.md` (ver §13) y en la sección "Decisiones del plan"
 - **Ninguna otra.** La migración es puramente aditiva (tablas y enum nuevos; sin cambios en tablas existentes ni en la matriz de permisos).
 
 ## 12. Notas de implementación
-_(vacío; se completa durante `/sdd-implement`)_
+- **Respuestas:**
+  - asignar y cambiar el responsable devuelven la rendición completa;
+  - ampliar devuelve `{ampliacion, resumen}`, cargar `{gasto, resumen}` y reintegrar `{reintegro, resumen}`;
+  - los pendientes traen `version` por gasto.
+- **CSV:** las filas de totales van en el orden Asignado, gastado por estado, reintegrado y Saldo, que queda última. Las fechas salen como dd/mm/aaaa.
+- **Subidas:** la subida del comprobante no mira el estado de la obra (el reintegro se permite siempre); el estado se valida al asignar o ampliar.
+- **Recibo:** la miniatura sale sin Content-Length y da 404 si no existe.
+- **Reintento idempotente del gasto:** quien ya lo cargó lo recibe aunque el fondo haya cambiado de responsable (T018).
+- **Tests:** las e2e tienen `testTimeout` de 20 s (T018).
+- **Web:**
+  - ante el 409 `FONDO_EXISTENTE`, la ampliación reusa el monto, la fecha y el comprobante del alta;
+  - el Playwright arma la obra directo en la base (`tests/e2e/obra-db.mts`) para no gastar el límite de pedidos.
+- **Bug ajeno encontrado y corregido (N-048):** la búsqueda de clientes buscaba por teléfono con cualquier texto que tuviera dígitos.
 
 ## 13. Decisiones propuestas para `DECISIONES.md`
 - **N-042** Spec 011, modo automático del 28/12: plan aprobado por delegación con H1–H17 (§8). Las más discutibles:
