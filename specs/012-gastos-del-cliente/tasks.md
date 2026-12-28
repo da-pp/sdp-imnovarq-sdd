@@ -89,10 +89,10 @@
   - aceptar o rechazar y aprobar solicitudes con Deslizar;
   - pagar o depositar con comprobante;
   - enlace desde `mi-obra`.
-  — archivos: `web/app/(cliente)/mi-obra/gastos/`, `web/app/(cliente)/mi-obra/` — cubre: RF-4, RF-5, RF-6
+  — archivos: `web/app/(estudio)/mi-obra/gastos/`, `web/app/(estudio)/mi-obra/` — cubre: RF-4, RF-5, RF-6
 
 ## Fase 5 — Pulido y verificación
-- [ ] T017 Playwright `gastos-cliente.spec.ts` en celular, como un solo flujo encadenado:
+- [x] T017 Playwright `gastos-cliente.spec.ts` en celular, como un solo flujo encadenado:
   1. la Arquitecta configura la cuenta y carga un gasto sin ticket;
   2. el cliente lo acepta;
   3. la Arquitecta pide aprobación y el cliente aprueba;
@@ -103,6 +103,14 @@
   — archivos: `web/tests/gastos-cliente.spec.ts` — cubre: RF-1–RF-5
 - [ ] T018 Suite completa (backend unit y e2e, web unit, lint, build, Playwright) y `/sdd-verify`; notas en el plan §12.
   — archivos: `specs/012-gastos-del-cliente/verification.md`, `plan.md` — cubre: todo
+- [ ] T019 Ajustes de la verificación:
+  - **R1:** la cancelación bloquea la obra y calcula la liquidación dentro de la transacción (`aLiquidar(obraId, tx)`). `cargarCompra` bloquea la obra y revisa su estado. Lleva un e2e de un gasto en paralelo a la cancelación.
+  - **R2:** no se cambia la modalidad con comprobantes por validar.
+  - **R3:** leyenda "El saldo se liquidó en la cancelación" en una obra cancelada (web).
+  - **R4:** e2e de una compra y un gasto que usan a la vez la misma solicitud.
+  - **R5:** `claves()` también en las respuestas de aceptar, aprobar y pagar.
+  - Regenerar los tipos de la web después del renombre de controladores.
+  — archivos: `src/modules/obras/cancelacion/`, `src/modules/obras/puertos/`, `gc/puertos/`, `gc/cuentas/`, `test/e2e/gastos-cliente-*`, `web/app/(estudio)/obras/[id]/gastos/`, `web/app/(estudio)/mi-obra/gastos/`, `web/lib/api/schema.d.ts` — cubre: CA-7.2, CA-1.2, H16, Constitución II
 
 ## Matriz de trazabilidad
 | Requisito | Tareas | Tests |

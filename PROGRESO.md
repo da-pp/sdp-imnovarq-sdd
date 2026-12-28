@@ -9,7 +9,7 @@ El historial anterior (specs 001–008, sesiones nocturnas) está en git: `git l
 | 009 materiales y entregas | Terminada | `009-materiales-entregas` | 30/30 ✅ verificada y mergeada en main (local) |
 | 010 legajos, credencial, pagos | Terminada | `010-legajos-credencial-pagos-contratistas` | 33/33 ✅ verificada y mergeada en main (local) |
 | 011 caja chica | Terminada | `011-caja-chica` | 18/18 ✅ verificada y mergeada en main (local) |
-| 012 gastos del cliente | En curso (implementación) | `012-gastos-del-cliente` | 16/18 |
+| 012 gastos del cliente | En curso (implementación) | `012-gastos-del-cliente` | 17/19; sigue T019 (ajustes de la verificación) |
 | 013 terminaciones y catálogo | Pendiente | | |
 | 014 encargos a terceros | Pendiente | | |
 | 015 incidencias | Pendiente | | |
