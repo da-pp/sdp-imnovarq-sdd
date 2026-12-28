@@ -27,7 +27,7 @@
 - [x] T015 Entregas: detalle y listas por perfil, reprogramar, recibir (foto, faltantes, reposición), "Puede iniciar igual", cancelar, compras directas, contactos de entrega — archivos: `mat/entregas/` — cubre: RF-4, RF-5, RF-6, RF-7
 - [x] T016 Cronograma: `EntregasTareaReal` (`fechaEntrega`, `entregasEntre` con tipo ampliado), consumidor `cronograma` de `materiales.entrega-*`, motivo `ENTREGA`, semana con entregas reales — archivos: `mat/puertos/implementaciones.ts`, `cronograma/cambios/recalculos.ts`, `cronograma/cambios/cambios.service.ts`, `cronograma/vistas/perfiles.service.ts`, `cronograma/motor/programar.ts` — cubre: RF-5, CA-6.1
 - [x] T017 Avisos: consumidores `materiales-avisos` (emails), `materiales-registro` (nulo, 012), `materiales` de `obra.cancelada`; Google Calendar de entregas — archivos: `mat/avisos/`, `google-calendar/google-calendar.service.ts` — cubre: CA-1.2, CA-3.2, CA-3.4, CA-5.2, CA-7.2
-- [ ] T018 Pestaña `MATERIALES` para contratista y cliente donde corresponda; OpenAPI exportado y e2e de OpenAPI y permisos en verde — archivos: `obras/consultas/pestanas.ts`, `openapi.json` — cubre: Const. V
+- [x] T018 Pestaña `MATERIALES` para contratista y cliente donde corresponda; OpenAPI exportado y e2e de OpenAPI y permisos en verde — archivos: `obras/consultas/pestanas.ts`, `openapi.json` — cubre: Const. V
 
 ## Fase 4 — Web
 - [ ] T019 Tipos generados, `lib/materiales.ts` con tests (estados, franja contra la ficha, faltantes) y destinos en `lib/subidas.ts` — archivos: `web/lib/api/schema.d.ts`, `web/lib/materiales.ts`, `web/tests/unit/materiales.test.ts`, `web/lib/subidas.ts` — cubre: RF-4, RF-6
