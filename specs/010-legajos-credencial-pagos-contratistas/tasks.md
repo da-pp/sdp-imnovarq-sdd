@@ -24,11 +24,11 @@
   — archivos: `leg/*.module.ts`, `pag/*.module.ts`, `src/app.module.ts` — cubre: RF-1–RF-10
 
 ## Fase 2 — Dominio y tests que fallan
-- [ ] T005 [P] Dominio puro de legajos con tests de tabla: `completitud.ts`, `habilitacion.ts` (incluye `habilitadoHoy` y ayudante), `vencimientos.ts`, `estados.ts`.
+- [x] T005 [P] Dominio puro de legajos con tests de tabla: `completitud.ts`, `habilitacion.ts` (incluye `habilitadoHoy` y ayudante), `vencimientos.ts`, `estados.ts`.
   — archivos: `leg/dominio/*` — cubre: RF-1, RF-3, RF-7
-- [ ] T006 [P] Dominio puro de pagos con tests de tabla: `descuentos.ts` (`proponer`, `validar`, `repartir`).
+- [x] T006 [P] Dominio puro de pagos con tests de tabla: `descuentos.ts` (`proponer`, `validar`, `repartir`).
   — archivos: `pag/dominio/*` — cubre: RF-8, RF-9, RF-10
-- [ ] T007 Fixtures e2e y Playwright: los contratistas nacen con el legajo completo y vigente salvo `legajo: 'ninguno'` (H24). Apoyo `test/e2e/apoyo/legajos.ts`.
+- [x] T007 Fixtures e2e y Playwright: los contratistas nacen con el legajo completo y vigente salvo `legajo: 'ninguno'` (H24). Apoyo `test/e2e/apoyo/legajos.ts`.
   — archivos: `test/e2e/apoyo/datos.ts`, `test/e2e/apoyo/legajos.ts`, `web/tests/e2e/crear-personal.mts` — cubre: —
 - [ ] T008 [P] e2e `legajos` y `legajos-migracion`:
   - Administración completa todo, CBU inválido 400 sin repetir el valor;
