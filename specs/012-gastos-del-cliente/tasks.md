@@ -58,17 +58,17 @@
   — archivos: `gc/cuentas/` — cubre: RF-1, RF-4 (CA-4.1)
 - [x] T010 Solicitudes y gastos: enviar, aprobar y rechazar solicitudes; cargar, aceptar y rechazar gastos; ticket.
   — archivos: `gc/solicitudes/`, `gc/gastos/` — cubre: RF-2, RF-3
-- [ ] T011 Movimientos:
+- [x] T011 Movimientos:
   - pagar o depositar, validar o rechazar, pago manual, devolución;
   - comprobante y recibo PDF con su consumidor `gastos-cliente-recibos`;
   - avisos con su consumidor `gastos-cliente-avisos`.
   — archivos: `gc/movimientos/`, `gc/avisos/` — cubre: RF-4, RF-5, H8, H10, H13
-- [ ] T012 Puertos (N-052, N-053):
+- [x] T012 Puertos (N-052, N-053):
   - `CuentaClienteReal`, que implementa `APROBACION_COMPRA_CLIENTE` transaccional, dentro de la compra de la 009, y `CUENTA_CLIENTE`, que la cancelación de la 005 usa por moneda;
   - borrar la clase nula y su unit;
   - ajustar `obraConCompra` y el e2e de materiales.
   — archivos: `gc/puertos/`, `src/modules/materiales/puertos/`, `src/modules/materiales/compras/compras.service.ts`, `src/modules/obras/puertos/`, `src/modules/obras/cancelacion/cancelacion.service.ts`, `test/e2e/apoyo/materiales.ts`, `test/e2e/materiales-compras.e2e-spec.ts` — cubre: RF-2 (CA-2.4), RF-7 (CA-7.2)
-- [ ] T013 Arquitectura y contrato: `serializadores.spec` suma `gastos-cliente`; exportar `openapi.json`; e2e de openapi, contrato y permisos.
+- [x] T013 Arquitectura y contrato: `serializadores.spec` suma `gastos-cliente`; exportar `openapi.json`; e2e de openapi, contrato y permisos.
   — archivos: `test/arquitectura/serializadores.spec.ts`, `openapi.json` — cubre: Constitución II y V
 
 ## Fase 4 — Web

@@ -502,6 +502,14 @@ Registradas en `DECISIONES.md` (§13) y en la sección "Decisiones del plan" de 
   - Las proyecciones traen `cuentaId`. El historial no trae el id de quien hizo el cambio.
   - El "último depósito" es el DEPOSITO validado más reciente por `revisadoEn`.
   - El PUT de una cuenta existente sin `version` da 400. Un PUT sin cambios no sube la versión. Dos altas simultáneas: la segunda recibe 409 `CUENTA_MODIFICADA`.
+- **T011–T013:**
+  - Validar o rechazar revisa primero la versión (`MOVIMIENTO_MODIFICADO`) y después el estado (`COMPROBANTE_YA_REVISADO`). No bloquea la obra.
+  - El pago manual sigue la modalidad: en fondo anticipado es DEPOSITO. Nace Validado, con recibo REC, y avisa al titular.
+  - La devolución nace Validada y sin recibo. Si supera el saldo a favor: 422 `DEVOLUCION_SUPERA_SALDO`.
+  - El recibo PDF se archiva en la carpeta del cliente. Si todavía no está, la descarga lo arma en el momento.
+  - `cargarCompra` recibe además `proveedor` y `contexto`, para registrar la IP en la auditoría.
+  - El concepto del gasto de una compra es "Materiales: " más la lista, cortada a 200 caracteres.
+  - El e2e de materiales que espiaba el puerto nulo quedó como constancia del evento. La aprobación la cubre `gastos-cliente-compras`.
 
 ## 13. Decisiones propuestas para `DECISIONES.md`
 - **N-049** Spec 012, modo automático del 28/12: plan aprobado por delegación con H1–H16 (§8). Las más discutibles:
