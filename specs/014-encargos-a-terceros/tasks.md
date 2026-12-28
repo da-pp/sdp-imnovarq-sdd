@@ -47,9 +47,9 @@
   — archivos: `test/e2e/encargos-visibilidad.e2e-spec.ts`, `test/e2e/encargos-migracion.e2e-spec.ts` — cubre: RF-1 (CA-1.2), RF-4 (CA-4.2), regla 3, N-070
 
 ## Fase 3 — Núcleo (backend)
-- [ ] T008 Proveedores: `pr/` completo (alta, edición, lista, borrar o inactivar, puerto `PROVEEDORES`); en presupuestos, `proveedorId`, `fecha_entrega` y el plano de la partida por tus.
+- [x] T008 Proveedores: `pr/` completo (alta, edición, lista, borrar o inactivar, puerto `PROVEEDORES`); en presupuestos, `proveedorId`, `fecha_entrega` y el plano de la partida por tus.
   — archivos: `pr/`, `src/modules/presupuestos/` — cubre: RF-1, RF-6, RF-4 (CA-4.1)
-- [ ] T009 Encargos:
+- [x] T009 Encargos:
   - `acceso.ts`, `transiciones.ts`, vistas por rol;
   - activación con sus consumidores de `obra.creada` y `cobros.adicional-validado` (sin errores, N-031), con el puerto `CUOTAS_PRESUPUESTO` en cobros;
   - vista del encargo con su resumen.

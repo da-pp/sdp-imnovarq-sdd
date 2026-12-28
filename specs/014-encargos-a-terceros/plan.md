@@ -652,6 +652,15 @@ Registradas en `DECISIONES.md` (§13) y en la sección "Decisiones del plan" de 
   - El Diseñador no recibe `cuotas` ni `entregasEncargo`.
   - Al recibir, el evento de Google no se cancela (el puerto no renombra).
   - **Quedan sin e2e:** la copia del proveedor y el plazo en versiones y regeneraciones, el PATCH de plazos (400 con los dos, 400 con fecha fija pasada), el máximo con un pedido de la 009 y la carrera entre generación y activación. Se suman en T008–T010.
+- **T008 y T009:**
+  - Puertos `PROVEEDORES` (`exigirActivo`, `nombres`) y `CUOTAS_PRESUPUESTO` (`anticipo`, `resumen`, con el texto `disparador` para el cliente).
+  - El consumidor `encargos` es idempotente por presupuesto, usa un advisory lock y nunca lanza errores.
+  - El consumidor `encargos-avisos` nace en T009.
+  - El duplicado copia el proveedor solo si sigue activo; la versión nueva y la regeneración lo copian siempre.
+  - Cargar `fecha_entrega` borra `dias_entrega` y viceversa.
+  - El plano de partida tiene una ruta pública: `/publico/presupuestos/{token}/partidas/{id}/plano`.
+  - El documento trae `archivo{id, nombre, mime}`.
+  - Agregué el e2e `encargos-presupuesto`.
 ## 13. Decisiones propuestas para `DECISIONES.md`
 - **N-065** Spec 014, modo automático del 28/12: plan aprobado por delegación con H1–H18 (§8). Las más discutibles:
   - H1: el encargo nace al validarse el anticipo;
