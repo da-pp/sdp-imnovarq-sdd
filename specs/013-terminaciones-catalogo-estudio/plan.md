@@ -616,6 +616,19 @@ Registradas en `DECISIONES.md` (§13) y en la sección "Decisiones del plan" de 
   - Google Calendar publica las visitas, y `alConectar` publica las visitas futuras.
   - Un test de arquitectura verifica que el catálogo no importa de terminaciones.
   - **Para revisar:** el apoyo `obraConCliente()` espera a que el presupuesto quede quieto. `actualizadoEn` cambia unos cientos de ms después de `obraCreada`, por un efecto asíncrono de la 004 o la 005 que no se identificó.
+- **Web (T013–T017):**
+  - Las páginas son `/catalogo-estudio`, `/obras/[id]/terminaciones` y `/mi-obra/terminaciones`, más la pestaña "Ventas del catálogo" en cobros. La agenda suma las visitas.
+  - Las fotos de un producto se suben después de guardarlo.
+  - En el Playwright, el aviso se filtra porque la lista que se vuelve a montar muestra un "Cargando…" con role=status.
+- **T019:**
+  - El puerto suma `productos(ids, tx?)` y `esFotoDeProducto`. `CatalogoEstudioPuertosModule` vive en `catalogo-estudio/puertos/`.
+  - `ArchivoInvalido422` está en `src/common/errores`.
+  - Comentar exige APROBAR para el cliente (`PermisosGuard.permite`).
+  - Anular una venta cobrada o con pago vivo da `VENTA_CON_COBRO`.
+  - Reabrir exige la obra con movimiento.
+  - `alConectar` no publica visitas de obras canceladas.
+  - La lista consolidada también aparece en Materiales, para la Arquitecta.
+  - La agenda avisa si fallan las visitas.
 ## 13. Decisiones propuestas para `DECISIONES.md`
 - **N-057** Spec 013, modo automático del 28/12: plan aprobado por delegación con H1–H19 (§8). Las más discutibles:
   - H3: las opciones son inmutables; se cancela y se crea otra selección.

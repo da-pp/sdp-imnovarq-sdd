@@ -93,9 +93,9 @@
 
   Revisar también `tests/agenda.spec.ts` y `tests/materiales.spec.ts`.
   — archivos: `web/tests/terminaciones.spec.ts` — cubre: RF-1–RF-6
-- [ ] T018 Suite completa (backend unit y e2e, web unit, lint, build, Playwright) y `/sdd-verify`; notas en el plan §12.
+- [x] T018 Suite completa (backend unit y e2e, web unit, lint, build, Playwright) y `/sdd-verify`; notas en el plan §12.
   — archivos: `specs/013-terminaciones-catalogo-estudio/verification.md`, `plan.md` — cubre: todo
-- [ ] T019 Ajustes de la verificación:
+- [x] T019 Ajustes de la verificación:
   - **M1:** la lista consolidada también en la pestaña Materiales para la Arquitecta.
   - **M2:** comentar exige `catalogo-estudio-ventas/APROBAR` para el cliente.
   - **M3:** terminaciones lee el catálogo solo por el puerto (productos y fotos). `ArchivoInvalido422` pasa a `common`. Un test de arquitectura permite importar del catálogo solo `puertos/` y `dominio/`.
