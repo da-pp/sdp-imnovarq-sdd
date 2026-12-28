@@ -66,18 +66,18 @@
   — archivos: `test/arquitectura/*`, `openapi.json`, `test/e2e/openapi.e2e-spec.ts` — cubre: Constitución II y V
 
 ## Fase 4 — Web
-- [ ] T011 Tipos y librerías puras con tests unit:
+- [x] T011 Tipos y librerías puras con tests unit:
   - `npm run api:generar`;
   - `lib/incidencias.ts` (estados, criticidad, tipos por perfil, validaciones, errores);
   - destinos tus;
   - quitar el bloqueo manual de la vista de tarea.
   — archivos: `web/lib/*`, `web/tests/unit/incidencias.test.ts` — cubre: RF-1–RF-6
-- [ ] T012 Estudio:
+- [x] T012 Estudio:
   - bandeja `/incidencias` y contador en el tablero;
   - `/obras/[id]/incidencias` (alta con fotos, detalle, transiciones, adicional, contactos), enlazada desde la pestaña Incidencias;
   - suspender en un paso desde el enlace de la Crítica.
   — archivos: `web/app/(estudio)/incidencias/`, `web/app/(estudio)/obras/[id]/incidencias/`, `web/components/incidencias/` — cubre: RF-1–RF-5
-- [ ] T013 Contratista y cliente:
+- [x] T013 Contratista y cliente:
   - el contratista abre una incidencia desde su tarea y resuelve las asignadas;
   - `/mi-obra/reclamos` para el cliente y el contacto Completo, con la vista reducida.
   — archivos: la vista de tarea del contratista, `web/app/(estudio)/mi-obra/reclamos/` — cubre: RF-1, RF-3, RF-4, RF-6

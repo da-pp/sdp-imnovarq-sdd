@@ -603,6 +603,12 @@ Se espera la ventana del límite, se limpia `limite:*` en Redis y se restauran l
   - El test de independencia admite, como excepciones explícitas, `obras/acceso`, `obras.module` y `tareas-puertos.module`.
   - `openapi.json` regenerado.
   - E2e del área: 297/297.
+- **T011–T013 (web):**
+  - El contratista reporta desde los estados ACEPTADA, EN_CURSO, BLOQUEADA, EN_REVISION y CON_CORRECCIONES; el bloqueo solo con la tarea EN_CURSO.
+  - Las asignadas al contratista se resuelven desde la bandeja.
+  - `mensajeIncidencia()` reescribe los códigos que ya existían.
+  - Las fotos reutilizan `subirArchivoMateriales`.
+  - Tests unit: 437.
 ## 13. Decisiones propuestas para `DECISIONES.md`
 - **N-076** Spec 015, modo automático del 28/12: plan aprobado por delegación con H1–H19 (§8). Las más discutibles:
 - H2: Administración no abre;
