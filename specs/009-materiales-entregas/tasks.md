@@ -20,8 +20,8 @@
 - [ ] T010 [P] e2e `materiales-directas` y `materiales-visibilidad` (cliente sin monto, contacto Solo lectura 403; seis perfiles y contacto, recorrido profundo del JSON, descargas) — archivos: `test/e2e/materiales-directas.e2e-spec.ts`, `test/e2e/materiales-visibilidad.e2e-spec.ts` — cubre: RF-7, regla 1
 
 ## Fase 3 — Núcleo (backend)
-- [ ] T011 `acceso.ts` (alcance por perfil, obra abierta) y `transiciones.ts` (FOR UPDATE + version, tablas de cambios) — archivos: `mat/acceso.ts`, `mat/transiciones.ts` — cubre: RF-1–RF-7
-- [ ] T012 Pedidos: `aceptar` con nota y evento, guarda del inicio dentro de la transacción con `MaterialesTareaReal`, pedidos posteriores, sugerencias, mis pedidos, pendientes, editar, aprobar, rechazar — archivos: `mat/pedidos/`, `mat/puertos/implementaciones.ts`, `tareas/ejecucion/ejecucion.service.ts`, `tareas/esquemas.ts` — cubre: RF-1, RF-2, RF-4 (CA-4.2, 4.5)
+- [x] T011 `acceso.ts` (alcance por perfil, obra abierta) y `transiciones.ts` (FOR UPDATE + version, tablas de cambios) — archivos: `mat/acceso.ts`, `mat/transiciones.ts` — cubre: RF-1–RF-7
+- [x] T012 Pedidos: `aceptar` con nota y evento, guarda del inicio dentro de la transacción con `MaterialesTareaReal`, pedidos posteriores, sugerencias, mis pedidos, pendientes, editar, aprobar, rechazar — archivos: `mat/pedidos/`, `mat/puertos/implementaciones.ts`, `tareas/ejecucion/ejecucion.service.ts`, `tareas/esquemas.ts` — cubre: RF-1, RF-2, RF-4 (CA-4.2, 4.5)
 - [ ] T013 Archivos: registros tus `entrega-foto`, `compra-comprobante`, `compra-directa-factura`; `clienteDe` para las entidades nuevas; descargas — archivos: `mat/archivos/`, `archivos/archivos.service.ts` — cubre: CA-3.6, CA-4.1, CA-7.1
 - [ ] T014 Compras: registrar (valida obra, franja, puerto 012; crea entrega; eventos), comprobante posterior, lista de compras para Administración, vista de obra — archivos: `mat/compras/` — cubre: RF-3, CA-6.3
 - [ ] T015 Entregas: detalle y listas por perfil, reprogramar, recibir (foto, faltantes, reposición), "Puede iniciar igual", cancelar, compras directas, contactos de entrega — archivos: `mat/entregas/` — cubre: RF-4, RF-5, RF-6, RF-7
