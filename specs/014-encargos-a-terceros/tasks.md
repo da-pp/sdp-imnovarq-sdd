@@ -54,14 +54,14 @@
   - activación con sus consumidores de `obra.creada` y `cobros.adicional-validado` (sin errores, N-031), con el puerto `CUOTAS_PRESUPUESTO` en cobros;
   - vista del encargo con su resumen.
   — archivos: `en/`, `src/modules/cobros/puertos/` — cubre: RF-2, regla 1, regla 2
-- [ ] T010 Entrega e instalación:
+- [x] T010 Entrega e instalación:
   - programar, reprogramar y recibir; vincular la instalación;
   - puerto `ENTREGAS_ENCARGO` en el cronograma (lector, Gantt, línea de tiempo, semana), recálculo y avisos;
   - consumidores en `google-calendar`.
   — archivos: `en/encargos/`, `en/puertos/`, `src/modules/cronograma/`, `src/modules/google-calendar/` — cubre: RF-3
-- [ ] T011 Documentos y pagos al proveedor, más el consumidor `encargos-avisos`.
+- [x] T011 Documentos y pagos al proveedor, más el consumidor `encargos-avisos`.
   — archivos: `en/documentos/`, `en/pagos/`, `en/avisos/`, `en/archivos/` — cubre: RF-4, RF-5
-- [ ] T012 Arquitectura y contrato:
+- [x] T012 Arquitectura y contrato:
   - `serializadores.spec` y el test de independencia de proveedores y encargos;
   - exclusiones en `openapi.e2e`;
   - exportar `openapi.json` y después ejecutar `touch src/main.ts` y comprobar la salud (N-056);

@@ -661,6 +661,16 @@ Registradas en `DECISIONES.md` (§13) y en la sección "Decisiones del plan" de 
   - El plano de partida tiene una ruta pública: `/publico/presupuestos/{token}/partidas/{id}/plano`.
   - El documento trae `archivo{id, nombre, mime}`.
   - Agregué el e2e `encargos-presupuesto`.
+- **T010–T012:**
+  - El día de instalación es hábil (lunes a viernes, sin feriados), ajustado en `EntregasEncargoReal.primerDia`.
+  - Con la obra suspendida, la restricción queda congelada.
+  - Google Calendar sin franja va de 9 a 10, y no hay consumidor de `entrega-recibida` (el puerto no renombra eventos).
+  - Sin línea base no se emite el fin cambiado (regla 006 S8): el e2e escribe su propia línea base.
+  - `GET /tareas/{id}/planos-encargo` es solo para el contratista asignado.
+  - `encargos/fechas.ts` tiene su propia función de día argentino (N-067).
+  - E2e `encargos-cronograma` (máximo con la 009).
+  - `openapi.json` regenerado.
+  - E2e del área: 340/340.
 ## 13. Decisiones propuestas para `DECISIONES.md`
 - **N-065** Spec 014, modo automático del 28/12: plan aprobado por delegación con H1–H18 (§8). Las más discutibles:
   - H1: el encargo nace al validarse el anticipo;
