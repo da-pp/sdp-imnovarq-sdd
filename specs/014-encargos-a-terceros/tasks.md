@@ -21,14 +21,14 @@
 ## Fase 2 — Dominio y tests que fallan
 - [x] T003 [P] Dominio puro con tests de tabla: `cuit`, `plazo` (días corridos), `restriccion` (primer día de instalación), `margen` por moneda, estados del encargo y del pago, estados de la obra.
   — archivos: `pr/dominio/*`, `en/dominio/*` — cubre: RF-2, RF-3, RF-5, RF-6, regla 4
-- [ ] T004 [P] Apoyo e2e más `encargos-proveedores` y `encargos-activacion`:
+- [x] T004 [P] Apoyo e2e más `encargos-proveedores` y `encargos-activacion`:
   - **proveedores:** CUIT válido y único, borrar o inactivar, las compras de la 009 sin cambios;
   - **activación:**
     - el encargo nace con `obra.creada` (principal) y con `adicional-validado` (adicional, con la obra del mismo cliente);
     - fecha estimada;
     - `sena.e2e-spec` sin romperse.
   — archivos: `test/e2e/apoyo/encargos.ts`, `test/e2e/encargos-proveedores.e2e-spec.ts`, `test/e2e/encargos-activacion.e2e-spec.ts` — cubre: RF-1, RF-2, RF-6, regla 1
-- [ ] T005 [P] e2e `encargos-entrega` y `encargos-hitos`:
+- [x] T005 [P] e2e `encargos-entrega` y `encargos-hitos`:
   - **entrega:**
     - programar, reprogramar con motivo y recibir;
     - restricción de la instalación y recálculo del cronograma con avisos;
@@ -36,11 +36,11 @@
     - obra cancelada;
   - **hitos:** se marcan con el endpoint de la 004, y recibir no habilita la cuota sola.
   — archivos: `test/e2e/encargos-entrega.e2e-spec.ts`, `test/e2e/encargos-hitos.e2e-spec.ts` — cubre: RF-3
-- [ ] T006 [P] e2e `encargos-documentos` y `encargos-pagos-proveedor`:
+- [x] T006 [P] e2e `encargos-documentos` y `encargos-pagos-proveedor`:
   - **documentos:** plano de la partida por tus en la 003; planos y especificaciones con versiones; el contratista ve solo planos de lo que instala;
   - **pagos al proveedor:** solo Administración; anulación con motivo; margen por moneda solo para la Arquitecta.
   — archivos: `test/e2e/encargos-documentos.e2e-spec.ts`, `test/e2e/encargos-pagos-proveedor.e2e-spec.ts` — cubre: RF-4, RF-5
-- [ ] T007 [P] e2e `encargos-visibilidad` y `encargos-migracion`:
+- [x] T007 [P] e2e `encargos-visibilidad` y `encargos-migracion`:
   - el cliente no ve costo, proveedor ni pagos; el Diseñador no ve montos;
   - auditoría por acción;
   - EDITAR para Administración, con upsert y restauración de la fila de permiso.

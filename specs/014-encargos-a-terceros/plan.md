@@ -645,6 +645,13 @@ Registradas en `DECISIONES.md` (§13) y en la sección "Decisiones del plan" de 
   - El margen se expresa como `{moneda, precio, costo, monto, porcentaje}`.
   - Sin fecha de entrega no hay restricción.
   - Se evalúa el rol antes que el estado.
+- **T004–T007 (contratos que fijan los e2e):**
+  - Las transiciones responden 200.
+  - Los montos por moneda van como `[{moneda, monto}]`, y el margen real como `[{moneda, cobrado, pagado, margen}]`.
+  - Los documentos llevan `{id, tipo, titulo, archivoId, reemplazaId?}` y son idempotentes.
+  - El Diseñador no recibe `cuotas` ni `entregasEncargo`.
+  - Al recibir, el evento de Google no se cancela (el puerto no renombra).
+  - **Quedan sin e2e:** la copia del proveedor y el plazo en versiones y regeneraciones, el PATCH de plazos (400 con los dos, 400 con fecha fija pasada), el máximo con un pedido de la 009 y la carrera entre generación y activación. Se suman en T008–T010.
 ## 13. Decisiones propuestas para `DECISIONES.md`
 - **N-065** Spec 014, modo automático del 28/12: plan aprobado por delegación con H1–H18 (§8). Las más discutibles:
   - H1: el encargo nace al validarse el anticipo;
