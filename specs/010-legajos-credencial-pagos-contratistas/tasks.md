@@ -119,12 +119,12 @@
   — archivos: `web/app/(estudio)/legajos/`, `web/components/legajos/` — cubre: RF-1, RF-2, CA-1.6, 1.7, 4.2, 5.1, 5.2
 - [x] T028 `/mi-legajo`, `/mi-credencial` (QR con `qrcode`, mobile-first) y la página pública `/c/[token]`.
   — archivos: `web/app/(estudio)/mi-legajo/`, `web/app/(estudio)/mi-credencial/`, `web/app/c/[token]/`, `web/components/legajos/credencial.tsx` — cubre: RF-4, RF-6, RF-7
-- [ ] T029 Pagos en la web:
+- [x] T029 Pagos en la web:
   - `administracion/a-pagar` (elegir tareas, descuentos editables, comprobante, registrar);
   - `administracion/pagos-contratistas` (historial y "Registrar anticipo");
   - `/mis-cobros`.
   — archivos: `web/app/(estudio)/administracion/a-pagar/`, `web/app/(estudio)/administracion/pagos-contratistas/`, `web/app/(estudio)/mis-cobros/` — cubre: RF-8, RF-9, RF-10
-- [ ] T030 Integración: navegación (`cabecera.tsx`, `lib/perfiles.ts`); aviso de habilitación en `tarea-007.tsx` y `gantt.tsx` (sale "Habilitación sin verificar"); foto en la galería.
+- [x] T030 Integración: navegación (`cabecera.tsx`, `lib/perfiles.ts`); aviso de habilitación en `tarea-007.tsx` y `gantt.tsx` (sale "Habilitación sin verificar"); foto en la galería.
   — archivos: `web/components/cabecera.tsx`, `web/lib/perfiles.ts`, `web/app/(estudio)/obras/[id]/cronograma/*`, `web/components/obras/galeria.tsx` — cubre: CA-1.5, 5.3
 
 ## Fase 5 — Pulido y verificación
