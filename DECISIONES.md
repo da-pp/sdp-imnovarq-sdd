@@ -467,3 +467,46 @@ Cambios pedidos, convertidos en tareas:
 
 ### [N-064] Precios hacia adelante en el catálogo
 - **Elegí:** la opción congela el precio unitario al ofrecerla, y la venta toma el costo al momento de elegir. Editar el producto no cambia ofertas ni ventas existentes. **Impacto:** bajo.
+
+### [N-065] Spec 014: plan aprobado por delegación (H1–H18)
+- **Elegí:** el plan de `specs/014-encargos-a-terceros/plan.md` §8. Las decisiones más discutibles:
+  - H1: el encargo nace al validarse el anticipo.
+  - H2: el proveedor es opcional en el presupuesto y editable en el encargo.
+  - H5: en un adicional, la instalación se vincula a mano.
+  - H7: no hay estado cancelado.
+  - H8: recibir la entrega no habilita sola la cuota "contra entrega".
+- **Sin resolver:**
+  - los adicionales de tipo OBRA siguen sin sumar tareas;
+  - la liquidación de la 005 no cuenta las cuotas de adicionales;
+  - partidas regeneradas como versión nueva después de la activación;
+  - no hay vista global de pendientes;
+  - el proveedor no recibe avisos.
+- **Impacto si cambio de opinión:** medio. **Urgencia:** baja.
+
+### [N-066] El encargo se materializa al validarse el anticipo
+- **Elegí:** consumidores de `obra.creada` (principal) y de `cobros.adicional-validado` (adicional). Este último tópico recibe así su primer consumidor; solo actúa en presupuestos ENCARGO. N-021 H5 queda resuelto en parte: los adicionales de obra siguen sin sumar tareas.
+- **Proveedor y plazo:** el proveedor va en `presupuestos.proveedor_id` (nullable, con FK). El plazo es `variables.dias_entrega` (relativo) o la nueva `variables.fecha_entrega` (fijo).
+- **Impacto:** medio.
+
+### [N-067] Proveedores y encargos en dos módulos
+- **Elegí:** `proveedores` es independiente y expone el puerto `PROVEEDORES`, que usan presupuestos y encargos. Las cuotas se leen por el puerto `CUOTAS_PRESUPUESTO` de cobros. Lo fija un test de arquitectura. **Impacto:** bajo.
+
+### [N-068] El hito de entrega sale de un puerto del cronograma
+- **Elegí:** el hito de entrega y la restricción de la instalación salen del puerto `ENTREGAS_ENCARGO`. El lector toma el máximo con la 009. Los eventos recalculan y avisan como un atraso de la 009. No se usa la tabla `hitos`. **Impacto:** bajo.
+
+### [N-069] Hitos de evento con el endpoint de la 004
+- **Elegí:** se marcan con `POST /cuotas/{id}/hito-cumplido`, sin endpoint nuevo. Recibir la entrega no habilita cuotas sola. **Impacto:** bajo.
+
+### [N-070] Administración opera la entrega y los pagos
+- **Elegí:** `encargos-terceros/EDITAR` para Administración, con `parcial: { ADMINISTRACION: ['EDITAR'] }` en la matriz y un `UPDATE` sobre las filas editables. **Impacto:** bajo.
+
+### [N-071] Pagos al proveedor y margen
+- **Elegí:** los pagos son inmutables, se anulan con motivo, llevan comprobante obligatorio y moneda libre. Solo Administración los registra.
+- **Margen:** el real, por moneda, es lo cobrado menos lo pagado vigente; el presupuestado es Σ (precio − costo) de las partidas aceptadas. Solo lo ve la Arquitecta y no se guarda.
+- **Impacto:** bajo.
+
+### [N-072] Plano de referencia de la partida por tus
+- **Elegí:** el plano se sube por tus y guarda el `storage_key` en `partidas.plano_key`. Se comparte entre versiones. **Impacto:** bajo.
+
+### [N-073] Parámetro de la 014
+- **Elegí:** `ENCARGOS_ARCHIVO_MAX_BYTES` (25 MB) por variable de entorno hasta la 020. **Impacto:** bajo.

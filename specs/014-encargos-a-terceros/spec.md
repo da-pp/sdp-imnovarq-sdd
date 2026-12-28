@@ -112,6 +112,28 @@ Qué ve y qué hace cada perfil en este módulo (detalle global en `.sdd/base/pe
 - Cronograma → la entrega es un hito; la instalación no empieza antes del día de obra siguiente; los atrasos arrastran como en la 009 (CA-3.3, CA-3.4).
 - Plazo relativo → días corridos desde la acreditación, como la 004 (regla 4).
 
+## 11. Decisiones del plan (28/12/2026, delegadas)
+Huecos que resolvió el plan (ver plan §8 y DECISIONES N-065 a N-073):
+- **H1.** El `Encargo` nace al validarse el anticipo (Constitución I).
+- **H2.** El proveedor se elige en el presupuesto (`presupuestos.proveedor_id`) y es opcional, para no romper la 003.
+- **H3.** El plazo es fijo (`fecha_entrega`) o relativo (`dias_entrega`, la variable que ya existe), nunca los dos, y es opcional. Sin plazo, la fecha estimada queda "a confirmar" hasta que se programa la entrega.
+- **H4.** Los "adicionales propios" (como el módulo de heladera) son partidas que el cliente acepta o no (003 CA-15.2). No hay entidad nueva.
+- **H5.** La instalación son las tareas con partida del presupuesto del encargo (las genera la 006 en el principal) más las que la Arquitecta vincula a mano (adicional). En un adicional no se crean tareas automáticamente.
+- **H6.** La Arquitecta o Administración programan y reprograman la entrega, siempre con motivo, y marcan la recepción (fecha de hoy o anterior).
+- **H7.** El encargo tiene dos estados: En fabricación → Entregado. No hay "cancelado". Con la obra Cancelada se bloquean entrega, instalación y documentos; los pagos al proveedor y la consulta siguen.
+- **H8.** Los hitos de evento se marcan con el endpoint de la 004, desde la vista del encargo. Recibir la entrega no habilita sola la cuota "contra entrega": la habilita Administración (CA-3.1).
+- **H9.** Solo Administración registra y anula pagos al proveedor (CA-5.1); la Arquitecta los ve.
+- **H10.** Margen presupuestado = Σ (precio − costo) de las partidas aceptadas. Margen real = cobrado (cuotas pagadas del presupuesto del encargo) − pagado vigente al proveedor, por moneda. No se guardan: se calculan (como N-044 y N-051).
+- **H11.** Documentos: los sube solo la Arquitecta, con tipo Plano o Especificación.
+- **H12.** Avisos:
+- **H13.** Al activarse un adicional se verifica que la obra exista y sea del mismo cliente del presupuesto. Si no, no se crea el encargo y queda en el log (D-026 dejó el `obraId` sin validar).
+- **H14.** Proveedor:
+- **H15.** Las partidas aceptadas después de la activación (003 CA-19.1, en la misma versión) suman solas al margen y al cobrado. Sus tareas no se crean; la Arquitecta las vincula a mano.
+- **H16.** El Diseñador ve el encargo solo si es el de la obra, sin montos ni plan. El contratista ve solo planos (no especificaciones), y solo de los encargos cuya instalación tiene asignada.
+- **H17.** No hay pestaña nueva: hay páginas `/obras/[id]/encargos` y `/mi-obra/encargos` con enlaces (como H15 de la 012 y H19 de la 013).
+- **H18.** El hito de entrega no usa la tabla `hitos` de la 006, que va ligada a una tarea o etapa y a una cuota: sale del puerto `ENTREGAS_ENCARGO`.
+- **Sin resolver:** los adicionales de tipo OBRA siguen sin sumar tareas; la liquidación de la 005 no cuenta las cuotas de adicionales; no está definido el caso de partidas regeneradas como versión nueva después de la activación; no hay vista global de pendientes; el proveedor no recibe avisos. Quedan para una enmienda.
+
 ## Historial de cambios
 | Fecha | Cambio |
 |-------|--------|
@@ -119,3 +141,4 @@ Qué ve y qué hace cada perfil en este módulo (detalle global en `.sdd/base/pe
 | 2026-12-07 | Clarificación ronda 2 (asistente): pagos a proveedores en el MVP |
 | 2026-12-27 | Clarificación con el usuario: encargo principal o adicional, proveedores, margen real, hito de entrega y plazos (reglas 1, 3, 4; CA-1.1, 1.2, 2.2, 3.3, 3.4, 4.1, 5.1, 5.2; RF-6) |
 | 2026-12-27 | Spec aprobada por el usuario |
+| 2026-12-28 | Decisiones del plan (§11), delegadas en modo automático | Claude |
