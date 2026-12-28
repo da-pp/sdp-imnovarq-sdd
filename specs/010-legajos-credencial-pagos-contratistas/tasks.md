@@ -44,7 +44,7 @@
   - una tarea ya aceptada sin legajo se inicia igual;
   - el Gantt marca el motivo.
   — archivos: `test/e2e/legajos-habilitacion.e2e-spec.ts` — cubre: CA-1.3, 1.5, regla 1
-- [ ] T011 [P] e2e `legajos-vencimientos` con `RelojFalso`:
+- [x] T011 [P] e2e `legajos-vencimientos` con `RelojFalso`:
   - avisos a 30 y 15 días y el día del vencimiento, idempotentes;
   - días perdidos;
   - vencido con tareas futuras avisa a la Arquitecta sin cambiar estados.
@@ -55,7 +55,7 @@
   - historial con los mismos números que los candidatos;
   - foto en la galería.
   — archivos: `test/e2e/legajos-cbu.e2e-spec.ts`, `test/e2e/legajos-historial.e2e-spec.ts` — cubre: CA-4.1, 4.2, 5.1, 5.3, regla 3
-- [ ] T013 [P] e2e `credenciales`:
+- [x] T013 [P] e2e `credenciales`:
   - mi credencial y las de los ayudantes;
   - la pública muestra solo las claves exactas;
   - habilitado hoy con y sin turno, y con la ART del ayudante vencida;
@@ -89,12 +89,12 @@
   - Gantt con `habilitado` y `motivo`;
   - correr la suite de tareas y cronograma.
   — archivos: `leg/puertos/`, `leg/metricas.ts`, `tareas/puertos/puertos.ts`, `tareas/asignacion/asignacion.service.ts`, `cronograma/vistas/gantt.ts`, `usuarios/usuarios.service.ts`, `src/common/puertos.ts`, `infraestructura/infraestructura.module.ts` — cubre: CA-1.3, 1.5, 5.1, regla 1, regla 4
-- [ ] T020 Credenciales:
+- [x] T020 Credenciales:
   - emitir con hash y cifrado, `asegurar`, revocar, reemitir;
   - mi credencial;
   - vista y foto públicas (`@Publico`, `no-store`).
   — archivos: `leg/credenciales/` — cubre: RF-6, RF-7
-- [ ] T021 Vencimientos: barrido diario en BullMQ con marcas condicionales; consumidor `legajos-avisos` para vencimiento y CBU.
+- [x] T021 Vencimientos: barrido diario en BullMQ con marcas condicionales; consumidor `legajos-avisos` para vencimiento y CBU.
   — archivos: `leg/vencimientos/`, `leg/avisos/` — cubre: RF-3, H17
 - [x] T022 Galería: `tieneFoto` real y foto del legajo para el cliente.
   — archivos: `tareas/galeria/galeria.service.ts` — cubre: CA-5.3
