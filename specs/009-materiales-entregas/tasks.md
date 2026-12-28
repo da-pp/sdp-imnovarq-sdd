@@ -32,13 +32,21 @@
 ## Fase 4 — Web
 - [x] T019 Tipos generados, `lib/materiales.ts` con tests (estados, franja contra la ficha, faltantes) y destinos en `lib/subidas.ts` — archivos: `web/lib/api/schema.d.ts`, `web/lib/materiales.ts`, `web/tests/unit/materiales.test.ts`, `web/lib/subidas.ts` — cubre: RF-4, RF-6
 - [x] T020 Contratista: aceptar con unidad, nota y sugerencias; sección Materiales (pedidos, pedir más, entregas, recibir con foto o faltantes); Iniciar explica "Faltan materiales" — archivos: `web/app/(estudio)/mis-tareas/[id]/` — cubre: RF-1, RF-4
-- [x] T021 Arquitecta: pestaña Materiales (pedidos, lista de compras y registrar compra con advertencia de franja, entregas, reposiciones, puede iniciar igual, cancelar) y bloque del tablero — archivos: `web/app/(estudio)/obras/[id]/materiales/`, `web/app/(estudio)/obras/[id]/carpeta.tsx`, `web/app/(estudio)/dashboard/tablero.tsx` — cubre: RF-2, RF-3, RF-4, RF-5
+- [x] T021 Arquitecta: pestaña Materiales (pedidos, lista de compras y registrar compra con advertencia de franja, entregas, reposiciones, puede iniciar igual, cancelar) y bloque del tablero — archivos: `web/components/materiales/materiales-obra.tsx`, `web/app/(estudio)/obras/[id]/carpeta.tsx`, `web/app/(estudio)/dashboard/tablero.tsx` — cubre: RF-2, RF-3, RF-4, RF-5
 - [x] T022 Semana con entregas (tipo ampliado), cliente `mi-obra/entregas` (compra directa y recibir) y Administración `administracion/compras` — archivos: `web/app/(estudio)/cronograma/semana/semana.tsx`, `web/app/(estudio)/mi-obra/entregas/`, `web/app/(estudio)/administracion/compras/` — cubre: RF-3, RF-6, RF-7
 - [x] T023 Playwright `tests/materiales.spec.ts` en serie (contratista pide en celular, Arquitecta aprueba y compra fuera de reglamento, contratista recibe e inicia, faltantes y puede iniciar igual, cliente compra directa, Administración lee, semana) — archivos: `web/tests/materiales.spec.ts`, `web/tests/e2e/*.mts` — cubre: RF-1–RF-7
 
 ## Fase 5 — Pulido
 - [x] T024 Notas de implementación en el plan, DECISIONES y `PROGRESO.md` — archivos: `plan.md`, `DECISIONES.md`, `PROGRESO.md` — cubre: —
 - [ ] T025 Suite completa (backend unit, e2e, lint, typecheck; web unit, lint, typecheck, build; Playwright por lotes) y `/sdd-verify` — archivos: — — cubre: todos
+
+
+## Fase 6 — Correcciones de la verificación (28/12, delegado)
+- [ ] T026 Cancelar una entrega COMPRA o REPOSICION pasa sus pedidos COMPRADO a una reposición sin fecha (la tarea no queda frenada) y suma su e2e — archivos: `backend/src/modules/materiales/entregas/entregas.service.ts`, `backend/test/e2e/materiales-recepcion.e2e-spec.ts` — cubre: RF-4, regla 2
+- [ ] T027 Reciben también el contratista con tareas en la entrega y el contacto Completo cuando recibe el cliente (servicio, subida de fotos y web); suma sus e2e — archivos: `backend/src/modules/materiales/entregas/entregas.service.ts`, `backend/src/modules/materiales/archivos/registro.ts`, `web/lib/materiales.ts` — cubre: CA-4.1
+- [ ] T028 Sugerencias de la partida en los encargos — archivos: `backend/src/modules/materiales/pedidos/pedidos.service.ts`, `backend/test/e2e/materiales-pedidos.e2e-spec.ts` — cubre: CA-1.1
+- [ ] T029 Una compra directa se recibe "Con faltantes" con detalle libre, sin reposición — archivos: `backend/src/modules/materiales/esquemas.ts`, `backend/src/modules/materiales/entregas/entregas.service.ts`, `web/components/materiales/entrega.tsx` — cubre: CA-7.1
+- [ ] T030 Ajustes menores: timeout del e2e de comprobante, log si el recálculo no corre, la directa reprogramada conserva quién recibe, e2e de los avisos de CA-5.2 — archivos: varios — cubre: CA-3.6, CA-5.2
 
 ## Matriz de trazabilidad
 | Requisito | Tareas | Tests |

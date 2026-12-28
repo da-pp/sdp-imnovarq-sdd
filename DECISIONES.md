@@ -325,3 +325,13 @@ Cambios pedidos, convertidos en tareas:
 - **Elegí:** implementar en T015 los avisos de faltantes, cancelación y compra directa, que eran de T017. En los e2e de atrasos, darle a la tarea 8 h y un inicio previsto el 01/03/2027.
 - **Impacto si cambio de opinión:** ninguno.
 - **Urgencia:** ninguna.
+
+### [N-032] Spec 009: verificación parcial y correcciones T026–T030
+- **Contexto:** `/sdd-verify` de la 009 dio 25 de 29 CA cumplidos. Tiene un riesgo alto: una entrega de compra cancelada deja los pedidos en Comprado y la tarea sin salida. Ver `specs/009-materiales-entregas/verification.md`.
+- **Elegí:** sumar T026–T030 a `tasks.md` e implementarlas antes del merge, con la opción más simple para cada hueco:
+  - Cancelar pasa los pedidos a una reposición sin fecha.
+  - Reciben también el contratista de la tarea y el contacto Completo.
+  - La directa con faltantes se recibe con detalle libre, sin reposición.
+- **Nota:** la migración `permisos_base_27_12` aplicada en la 009 también alinea permisos de las specs 010, 011, 013 y 015 con `permisos.md` del 27/12. Se hizo en la 009 porque el test de la matriz compara la tabla completa.
+- **Impacto si cambio de opinión:** bajo.
+- **Urgencia:** baja.
