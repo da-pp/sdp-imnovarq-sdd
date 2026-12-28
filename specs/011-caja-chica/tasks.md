@@ -60,21 +60,21 @@
   — archivos: `test/arquitectura/serializadores.spec.ts`, `openapi.json` — cubre: Constitución II y V
 
 ## Fase 4 — Web
-- [ ] T013 Tipos y librería pura con tests unit:
+- [x] T013 Tipos y librería pura con tests unit:
   - `npm run api:generar`;
   - `lib/caja-chica.ts` y su test unit;
   - destinos en `lib/subidas.ts`, mensajes de error, `PERFILES_CAJA_CHICA` y enlace en la cabecera.
   — archivos: `web/lib/*`, `web/components/cabecera.tsx`, `web/tests/unit/caja-chica.test.ts` — cubre: RF-1–RF-5
-- [ ] T014 `/caja-chica`: lista de fondos, "Por reintegrar" y asignar fondo (409 → ampliar).
+- [x] T014 `/caja-chica`: lista de fondos, "Por reintegrar" y asignar fondo (409 → ampliar).
   — archivos: `web/app/(estudio)/caja-chica/` — cubre: RF-1, RF-4, CA-4.2
-- [ ] T015 `/caja-chica/[obraId]`:
+- [x] T015 `/caja-chica/[obraId]`:
   - rendición con resumen, listas y CSV;
   - acciones según `puedo`: cargar gasto con foto, aprobar con Deslizar o rechazar con motivo, reintegrar, ampliar, cambiar responsable;
   - bloque "Caja chica" del tablero.
   — archivos: `web/app/(estudio)/caja-chica/[obraId]/`, `web/components/caja-chica/`, `web/app/(estudio)/dashboard/tablero.tsx` — cubre: RF-2, RF-3, RF-4, RF-5
 
 ## Fase 5 — Pulido y verificación
-- [ ] T016 Playwright `caja-chica.spec.ts` en celular: Administración asigna, el responsable carga con foto, la Arquitecta aprueba y rechaza desde el tablero, Administración reintegra, descarga del CSV.
+- [x] T016 Playwright `caja-chica.spec.ts` en celular: Administración asigna, el responsable carga con foto, la Arquitecta aprueba y rechaza desde el tablero, Administración reintegra, descarga del CSV.
   — archivos: `web/tests/caja-chica.spec.ts` — cubre: RF-1–RF-5
 - [ ] T017 Suite completa (backend unit y e2e, web unit, lint, build, Playwright) y `/sdd-verify`; notas en el plan §12.
   — archivos: `specs/011-caja-chica/verification.md`, `plan.md` — cubre: todo
