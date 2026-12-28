@@ -12,8 +12,8 @@
 
 ## Fase 2 — Dominio y tests que fallan
 - [x] T004 [P] Dominio puro con tests de tabla: `estados.ts`, `habilitacion.ts`, `restriccion.ts`, `franjas.ts` — archivos: `mat/dominio/*` — cubre: RF-2, RF-4, RF-5, RF-6
-- [ ] T005 [P] e2e `materiales-migracion` (pedido como lo dejaba la 007 → PEDIDO, `obra_id`, unidad conservada, visible en pendientes) — archivos: `test/e2e/materiales-migracion.e2e-spec.ts` — cubre: CA-1.4
-- [ ] T006 [P] e2e `materiales-pedidos` (aceptar con nota y aviso, pedir después, sugerencias, editar cantidad, aprobar, rechazar con motivo y aviso, versión vieja, otro contratista 404) y apoyo — archivos: `test/e2e/materiales-pedidos.e2e-spec.ts`, `test/e2e/apoyo/materiales.ts` — cubre: RF-1, RF-2
+- [x] T005 [P] e2e `materiales-migracion` (pedido como lo dejaba la 007 → PEDIDO, `obra_id`, unidad conservada, visible en pendientes) — archivos: `test/e2e/materiales-migracion.e2e-spec.ts` — cubre: CA-1.4
+- [x] T006 [P] e2e `materiales-pedidos` (aceptar con nota y aviso, pedir después, sugerencias, editar cantidad, aprobar, rechazar con motivo y aviso, versión vieja, otro contratista 404) y apoyo — archivos: `test/e2e/materiales-pedidos.e2e-spec.ts`, `test/e2e/apoyo/materiales.ts` — cubre: RF-1, RF-2
 - [ ] T007 [P] e2e `materiales-compras` (otra obra 422, no aprobado 409, entrega EN_TRANSITO y aviso, paga el cliente emite el evento y el puerto se llama, comprobante tus, Administración lee y no escribe) — archivos: `test/e2e/materiales-compras.e2e-spec.ts` — cubre: RF-3
 - [ ] T008 [P] e2e `materiales-recepcion` (sin foto 422, EXIF quitado, ENTREGADO e iniciar, faltantes → reposición y 409, "Puede iniciar igual", rechazado no cuenta, sin materiales, la Arquitecta recibe por otro, cancelar) — archivos: `test/e2e/materiales-recepcion.e2e-spec.ts` — cubre: RF-4
 - [ ] T009 [P] e2e `materiales-atrasos` y `materiales-agenda` (día de obra siguiente con viernes y feriado, arrastre, avisos 006/007, estado sin cambio; semana con entregas, contactos, franja fuera de reglamento) — archivos: `test/e2e/materiales-atrasos.e2e-spec.ts`, `test/e2e/materiales-agenda.e2e-spec.ts` — cubre: RF-5, RF-6
