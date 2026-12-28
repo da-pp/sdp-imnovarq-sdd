@@ -27,7 +27,7 @@
   - estados de la obra;
   - cambio de responsable.
   — archivos: `test/e2e/apoyo/caja-chica.ts`, `test/e2e/caja-chica-fondos.e2e-spec.ts` — cubre: RF-1, regla 6, H3
-- [ ] T005 [P] e2e `caja-chica-gastos`:
+- [x] T005 [P] e2e `caja-chica-gastos`:
   - el responsable Diseñador carga con recibo sin EXIF;
   - sin recibo 400 y recibo ajeno 422;
   - quien no es responsable recibe 403 o 404;
@@ -35,13 +35,13 @@
   - obra cancelada o cerrada da 409;
   - pendientes de la Arquitecta.
   — archivos: `test/e2e/caja-chica-gastos.e2e-spec.ts` — cubre: RF-2, regla 1
-- [ ] T006 [P] e2e `caja-chica-aprobacion` y `caja-chica-reintegros`:
+- [x] T006 [P] e2e `caja-chica-aprobacion` y `caja-chica-reintegros`:
   - aprobar y rechazar (motivo, versión vieja, Administración 403, finales, obra cancelada);
   - email de rechazo;
   - reintegro por suma exacta, solo aprobados, otro fondo, doble, concurrencia, idempotencia;
   - email de reintegro y saldo actualizado.
   — archivos: `test/e2e/caja-chica-aprobacion.e2e-spec.ts`, `test/e2e/caja-chica-reintegros.e2e-spec.ts` — cubre: RF-3, RF-4
-- [ ] T007 [P] e2e `caja-chica-rendicion` y `caja-chica-visibilidad`:
+- [x] T007 [P] e2e `caja-chica-rendicion` y `caja-chica-visibilidad`:
   - totales por estado; CSV con cabeceras y última fila igual al saldo;
   - el responsable ve la suya y otro Diseñador recibe 404;
   - seis perfiles y contacto; carpeta fuera de la del cliente; auditoría por acción.
@@ -52,11 +52,11 @@
   — archivos: `cc/acceso.ts`, `cc/transiciones.ts`, `cc/vistas.ts`, `cc/respuestas.ts`, `cc/esquemas.ts`, `cc/archivos/registro.ts` — cubre: RF-1–RF-5
 - [x] T009 Fondos: asignar, ampliar, cambiar responsable, responsables posibles, lista, rendición, CSV, comprobantes.
   — archivos: `cc/fondos/` — cubre: RF-1, RF-5
-- [ ] T010 Gastos: cargar, aprobar, rechazar, pendientes, recibo.
+- [x] T010 Gastos: cargar, aprobar, rechazar, pendientes, recibo.
   — archivos: `cc/gastos/` — cubre: RF-2, RF-3
-- [ ] T011 Reintegros y avisos: registrar reintegro; consumidor `caja-chica-avisos` (rechazo y reintegro).
+- [x] T011 Reintegros y avisos: registrar reintegro; consumidor `caja-chica-avisos` (rechazo y reintegro).
   — archivos: `cc/reintegros/`, `cc/avisos/` — cubre: RF-4, H8
-- [ ] T012 Arquitectura y contrato: `serializadores.spec` suma `caja-chica`; exportar `openapi.json`; e2e de openapi y permisos.
+- [x] T012 Arquitectura y contrato: `serializadores.spec` suma `caja-chica`; exportar `openapi.json`; e2e de openapi y permisos.
   — archivos: `test/arquitectura/serializadores.spec.ts`, `openapi.json` — cubre: Constitución II y V
 
 ## Fase 4 — Web
