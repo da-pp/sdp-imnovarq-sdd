@@ -313,3 +313,15 @@ Cambios pedidos, convertidos en tareas:
   - **H9:** las entregas se publican en Google Calendar (D-007), aunque la spec 009 no lo pide.
 - **Impacto si cambio de opinión:** bajo a medio; H2 (pedido sin revisar bloquea) y H4 (faltantes por pedido) cambian la guarda del inicio.
 - **Urgencia:** baja; revisar cuando el usuario vuelva.
+
+### [N-030] Spec 009: el contacto Completo registra compras directas
+- **Contexto:** el plan de la 009 (§6.3) dice que el contacto Completo puede registrar y recibir compras directas. La regla de la 002 (RF-8) solo dejaba que el contacto Completo editara `comprobantes-recibos`.
+- **Elegí:** sumar `entregas` a lo que el contacto Completo puede editar. El de Solo lectura sigue sin poder, y nunca obtiene más que el cliente. Está en `permisos/alcance/contacto.ts`, con casos nuevos en `test/visibilidad/contactos.spec.ts`.
+- **Impacto si cambio de opinión:** bajo; es una sola línea y su test.
+- **Urgencia:** baja.
+
+### [N-031] Spec 009: avisos de recepción adelantados a T015 y fixture con duración
+- **Contexto:** la recepción con faltantes emite `entrega-recibida`. Sin un consumidor de avisos, el e2e que espera el email a la Arquitecta no terminaba. Además, la tarea generada por la seña no tiene duración, así que no tiene fecha de inicio.
+- **Elegí:** implementar en T015 los avisos de faltantes, cancelación y compra directa, que eran de T017. En los e2e de atrasos, darle a la tarea 8 h y un inicio previsto el 01/03/2027.
+- **Impacto si cambio de opinión:** ninguno.
+- **Urgencia:** ninguna.

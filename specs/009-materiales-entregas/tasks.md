@@ -17,7 +17,7 @@
 - [x] T007 [P] e2e `materiales-compras` (otra obra 422, no aprobado 409, entrega EN_TRANSITO y aviso, paga el cliente emite el evento y el puerto se llama, comprobante tus, Administración lee y no escribe) — archivos: `test/e2e/materiales-compras.e2e-spec.ts` — cubre: RF-3
 - [x] T008 [P] e2e `materiales-recepcion` (sin foto 422, EXIF quitado, ENTREGADO e iniciar, faltantes → reposición y 409, "Puede iniciar igual", rechazado no cuenta, sin materiales, la Arquitecta recibe por otro, cancelar) — archivos: `test/e2e/materiales-recepcion.e2e-spec.ts` — cubre: RF-4
 - [x] T009 [P] e2e `materiales-atrasos` y `materiales-agenda` (día de obra siguiente con viernes y feriado, arrastre, avisos 006/007, estado sin cambio; semana con entregas, contactos, franja fuera de reglamento) — archivos: `test/e2e/materiales-atrasos.e2e-spec.ts`, `test/e2e/materiales-agenda.e2e-spec.ts` — cubre: RF-5, RF-6
-- [ ] T010 [P] e2e `materiales-directas` y `materiales-visibilidad` (cliente sin monto, contacto Solo lectura 403; seis perfiles y contacto, recorrido profundo del JSON, descargas) — archivos: `test/e2e/materiales-directas.e2e-spec.ts`, `test/e2e/materiales-visibilidad.e2e-spec.ts` — cubre: RF-7, regla 1
+- [x] T010 [P] e2e `materiales-directas` y `materiales-visibilidad` (cliente sin monto, contacto Solo lectura 403; seis perfiles y contacto, recorrido profundo del JSON, descargas) — archivos: `test/e2e/materiales-directas.e2e-spec.ts`, `test/e2e/materiales-visibilidad.e2e-spec.ts` — cubre: RF-7, regla 1
 
 ## Fase 3 — Núcleo (backend)
 - [x] T011 `acceso.ts` (alcance por perfil, obra abierta) y `transiciones.ts` (FOR UPDATE + version, tablas de cambios) — archivos: `mat/acceso.ts`, `mat/transiciones.ts` — cubre: RF-1–RF-7
@@ -26,7 +26,7 @@
 - [x] T014 Compras: registrar (valida obra, franja, puerto 012; crea entrega; eventos), comprobante posterior, lista de compras para Administración, vista de obra — archivos: `mat/compras/` — cubre: RF-3, CA-6.3
 - [x] T015 Entregas: detalle y listas por perfil, reprogramar, recibir (foto, faltantes, reposición), "Puede iniciar igual", cancelar, compras directas, contactos de entrega — archivos: `mat/entregas/` — cubre: RF-4, RF-5, RF-6, RF-7
 - [x] T016 Cronograma: `EntregasTareaReal` (`fechaEntrega`, `entregasEntre` con tipo ampliado), consumidor `cronograma` de `materiales.entrega-*`, motivo `ENTREGA`, semana con entregas reales — archivos: `mat/puertos/implementaciones.ts`, `cronograma/cambios/recalculos.ts`, `cronograma/cambios/cambios.service.ts`, `cronograma/vistas/perfiles.service.ts`, `cronograma/motor/programar.ts` — cubre: RF-5, CA-6.1
-- [ ] T017 Avisos: consumidores `materiales-avisos` (emails), `materiales-registro` (nulo, 012), `materiales` de `obra.cancelada`; Google Calendar de entregas — archivos: `mat/avisos/`, `google-calendar/google-calendar.service.ts` — cubre: CA-1.2, CA-3.2, CA-3.4, CA-5.2, CA-7.2
+- [x] T017 Avisos: consumidores `materiales-avisos` (emails), `materiales-registro` (nulo, 012), `materiales` de `obra.cancelada`; Google Calendar de entregas — archivos: `mat/avisos/`, `google-calendar/google-calendar.service.ts` — cubre: CA-1.2, CA-3.2, CA-3.4, CA-5.2, CA-7.2
 - [ ] T018 Pestaña `MATERIALES` para contratista y cliente donde corresponda; OpenAPI exportado y e2e de OpenAPI y permisos en verde — archivos: `obras/consultas/pestanas.ts`, `openapi.json` — cubre: Const. V
 
 ## Fase 4 — Web
