@@ -429,3 +429,8 @@ Cambios pedidos, convertidos en tareas:
 
 ### [N-055] Quién hace qué en gastos del cliente
 - **Elegí:** solo la Arquitecta configura, solicita y carga. Administración valida, registra pagos manuales y devoluciones, aunque la matriz le dé EDITAR. No hace falta migración de permisos. **Impacto:** bajo.
+
+### [N-056] Lección: `openapi:exportar` tira abajo el servidor de desarrollo en modo watch
+- **Contexto:** `npm run openapi:exportar` corre `nest build` sobre `dist/`, la misma carpeta que usa `npm run start:dev`. El watch se cae con "Cannot find module dist/main" y queda esperando cambios.
+- **Hago:** después de exportar, ejecuto `touch src/main.ts` y espero a que `/api/v1/salud` responda 200. No reinicio el proceso del usuario.
+- **También:** dos controladores con el mismo nombre de clase repiten el `operationId`, y la web fusiona sus tipos. Ahora lo impide `test/arquitectura/openapi-ids.spec.ts`.
