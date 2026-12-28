@@ -8,7 +8,7 @@ El historial anterior (specs 001–008, sesiones nocturnas) está en git: `git l
 |---|---|---|---|
 | 009 materiales y entregas | Terminada | `009-materiales-entregas` | 30/30 ✅ verificada y mergeada en main (local) |
 | 010 legajos, credencial, pagos | Terminada | `010-legajos-credencial-pagos-contratistas` | 33/33 ✅ verificada y mergeada en main (local) |
-| 011 caja chica | En curso (implementación) | `011-caja-chica` | 0/17 |
+| 011 caja chica | En curso (implementación) | `011-caja-chica` | 6/17; sigue gastos, aprobación y reintegros (T005–T007, T010–T012) |
 | 012 gastos del cliente | Pendiente | | |
 | 013 terminaciones y catálogo | Pendiente | | |
 | 014 encargos a terceros | Pendiente | | |
