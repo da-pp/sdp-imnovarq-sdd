@@ -30,7 +30,7 @@ Alcance: el Diseñador y el Contratista solo ven obras asignadas; el Cliente sol
 | Evidencias (fotos de tareas) | A | P | P | — | P | — | Cont sube y entrega las de sus tareas (EDITAR parcial). Galería de la obra: Cli, sus contactos y Dis ven lo mismo, solo las publicadas, sin tarea, montos ni ubicación; del contratista, nombre, apellido y foto. Ubicación y calificación interna: solo Arq. Adm no ve fotos (spec 007) |
 | Diseño (versiones, marcadores) | A | E | A | — | — | — | Arq libera o devuelve la v1, deja marcadores internos (el cliente no los ve), excluye y reabre ambientes. Dis crea, sube y publica. Cli (y contacto Completo) marca, aprueba o devuelve correcciones y aprueba el ambiente; el contacto Solo lectura solo mira. Cli nunca ve borradores, la v1 sin liberar ni marcadores internos (spec 008) |
 | Pedidos de material | A | — | — | L | E | — | Arq aprueba y compra |
-| Entregas | E | — | P | L | P | — | Cli registra sus compras directas |
+| Entregas | E | — | P | L | P | — | Cli registra sus compras directas y recibe; Cont recibe las de sus tareas (009) |
 | Pagos a contratistas y anticipos | L | — | — | E | P | — | Cont ve los suyos. "A pagar" (tareas aprobadas sin pagar): Adm y Arq (spec 007) |
 | Caja chica | A | P | — | E | — | — | Sin recibo no se reintegra. El responsable del fondo (Arq, Adm o Dis) carga gastos; Dis solo ve el fondo del que es responsable (spec 011) |
 | Gastos del cliente (cuenta corriente / fondo) | E | — | A | E | — | — | Cli acepta gastos sin ticket y aprueba los que superan el umbral |

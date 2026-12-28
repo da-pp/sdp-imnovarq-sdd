@@ -99,7 +99,7 @@ stateDiagram-v2
 `Pedido` → `Aprobado` / `Rechazado` → `Comprado` → `Entregado`.
 
 ## Entrega (MVP §15.6)
-`En tránsito` → `Recibido` / `Con faltantes` (genera reposición o devolución).
+`En tránsito` → `Recibido` / `Con faltantes` (los pedidos completos quedan `Entregado`; los faltantes van a una entrega de reposición vinculada, con marca de devolución por línea) / `Cancelada` (con motivo: Arquitecta, o el cliente en sus compras directas; spec 009).
 
 ## Incidencia (MVP §9)
 `Abierta` → `En gestión` (Arquitecta asigna responsable: contratista de la obra, Administración o ella misma) → `Resuelta` (responsable, con foto) → `Cerrada` (Arquitecta). Desde `Resuelta` o `Cerrada` se puede **reabrir** a `En gestión` (Arquitecta). En un `Bloqueo de tarea`, `Resuelta` desbloquea la tarea y reabrir la vuelve a bloquear (spec 015).

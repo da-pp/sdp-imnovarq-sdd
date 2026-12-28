@@ -130,6 +130,16 @@ Qué ve y qué hace cada perfil en este módulo (detalle global en `.sdd/base/pe
 - Plata de la compra → monto, moneda y quién paga; si paga el cliente, el cargo queda para la 012; Administración en lectura; de RF-7 solo la entrega; avisos por email (CA-3.4 a CA-3.6, CA-7.2, regla 6).
 - Supuestos confirmados: sugerencias de ítems y partidas (CA-1.1); foto como las evidencias, sin ubicación en registros (CA-4.1); una obra por compra (CA-3.3); la Arquitecta recibe en nombre de cualquiera (CA-4.1); contactos externos de la 002 más proveedor libre (CA-6.2).
 
+### Decisiones del plan (2026-12-27, modo automático delegado por el usuario)
+Huecos que encontró el diseño y la opción tomada (detalle en el plan §8 y en DECISIONES.md N-029):
+- Un pedido todavía sin revisar (`Pedido`) también bloquea el inicio; solo los `Rechazado` no cuentan (regla 2).
+- Los faltantes se marcan por pedido: los completos quedan `Entregado` y los faltantes van a una reposición vinculada que la Arquitecta programa (CA-4.3).
+- Una entrega `En tránsito` se puede cancelar con motivo (la Arquitecta, o el cliente en sus compras directas).
+- Recibe un contratista, un encargado (contacto externo, lo marca la Arquitecta), el cliente o la Arquitecta; el contratista puede marcar recibidas las entregas de sus tareas. La foto es obligatoria al marcar Recibido.
+- El comprobante de la compra es opcional al registrarla y se puede sumar después; monto, moneda y quién paga no se editan.
+- Las franjas se validan contra los horarios permitidos de la ficha técnica; sin horarios cargados no se pide motivo.
+- Al cancelar la obra, los pedidos sin comprar pasan a `Rechazado` con motivo "Obra cancelada".
+
 ## Historial de cambios
 | Fecha | Cambio |
 |-------|--------|
@@ -138,3 +148,4 @@ Qué ve y qué hace cada perfil en este módulo (detalle global en `.sdd/base/pe
 | 2026-12-27 | Clarificación con el usuario: pedidos de la 007, habilitación del inicio, atrasos, franjas y alcance de la compra (reglas 2, 4-6; CA-1.1, 1.4, 3.1, 3.3-3.6, 4.1, 4.2, 4.4, 4.5, 5.1, 5.2, 6.1-6.3, 7.1, 7.2) |
 | 2026-12-27 | Spec aprobada por el usuario |
 | 2026-12-27 | Ajuste por la clarificación de la 012: compras que paga el cliente sobre el umbral exigen aprobación previa (CA-3.4) |
+| 2026-12-27 | Decisiones del plan sobre huecos (bloqueo por pedidos sin revisar, faltantes por pedido, cancelación de entregas, receptores, comprobante, franjas, obra cancelada) |

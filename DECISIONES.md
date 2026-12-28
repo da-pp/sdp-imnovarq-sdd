@@ -305,3 +305,33 @@ Cambios pedidos, convertidos en tareas:
   - **Equipo en la web:** no hay pantalla para asignar el Diseñador. El Playwright lo hace con un script sobre la base.
 - **Impacto si cambio de opinión:** bajo; cada punto es local al módulo `diseno`.
 - **Urgencia:** media. Antes del merge conviene aprobar la spec y el plan de la 008.
+
+### [N-029] Spec 009, modo automático del 27/12: plan aprobado por delegación
+- **Contexto:** el usuario pidió desarrollar sin preguntar (ver `AUTONOMIA.md`). El plan de la 009 encontró 16 huecos; los resolví con la opción más simple y coherente.
+- **Elegí:** las decisiones H1–H16 del `specs/009-materiales-entregas/plan.md` §8. Las que tocan la spec quedaron en su sección "Decisiones del plan" y en `estados.md` (entrega `Cancelada`) y `permisos.md` (el contratista recibe).
+  - La más discutible: **H11**, el "comprometido" de la liquidación de la 005 sigue en 0 (restar compras duplicaría lo ya valuado en el ejecutado).
+  - **H9:** las entregas se publican en Google Calendar (D-007), aunque la spec 009 no lo pide.
+- **Impacto si cambio de opinión:** bajo a medio; H2 (pedido sin revisar bloquea) y H4 (faltantes por pedido) cambian la guarda del inicio.
+- **Urgencia:** baja; revisar cuando el usuario vuelva.
+
+### [N-030] Spec 009: el contacto Completo registra compras directas
+- **Contexto:** el plan de la 009 (§6.3) dice que el contacto Completo puede registrar y recibir compras directas. La regla de la 002 (RF-8) solo dejaba que el contacto Completo editara `comprobantes-recibos`.
+- **Elegí:** sumar `entregas` a lo que el contacto Completo puede editar. El de Solo lectura sigue sin poder, y nunca obtiene más que el cliente. Está en `permisos/alcance/contacto.ts`, con casos nuevos en `test/visibilidad/contactos.spec.ts`.
+- **Impacto si cambio de opinión:** bajo; es una sola línea y su test.
+- **Urgencia:** baja.
+
+### [N-031] Spec 009: avisos de recepción adelantados a T015 y fixture con duración
+- **Contexto:** la recepción con faltantes emite `entrega-recibida`. Sin un consumidor de avisos, el e2e que espera el email a la Arquitecta no terminaba. Además, la tarea generada por la seña no tiene duración, así que no tiene fecha de inicio.
+- **Elegí:** implementar en T015 los avisos de faltantes, cancelación y compra directa, que eran de T017. En los e2e de atrasos, darle a la tarea 8 h y un inicio previsto el 01/03/2027.
+- **Impacto si cambio de opinión:** ninguno.
+- **Urgencia:** ninguna.
+
+### [N-032] Spec 009: verificación parcial y correcciones T026–T030
+- **Contexto:** `/sdd-verify` de la 009 dio 25 de 29 CA cumplidos. Tiene un riesgo alto: una entrega de compra cancelada deja los pedidos en Comprado y la tarea sin salida. Ver `specs/009-materiales-entregas/verification.md`.
+- **Elegí:** sumar T026–T030 a `tasks.md` e implementarlas antes del merge, con la opción más simple para cada hueco:
+  - Cancelar pasa los pedidos a una reposición sin fecha.
+  - Reciben también el contratista de la tarea y el contacto Completo.
+  - La directa con faltantes se recibe con detalle libre, sin reposición.
+- **Nota:** la migración `permisos_base_27_12` aplicada en la 009 también alinea permisos de las specs 010, 011, 013 y 015 con `permisos.md` del 27/12. Se hizo en la 009 porque el test de la matriz compara la tabla completa.
+- **Impacto si cambio de opinión:** bajo.
+- **Urgencia:** baja.
