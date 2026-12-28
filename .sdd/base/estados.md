@@ -55,7 +55,7 @@ stateDiagram-v2
   Rechazada --> Cancelada: la obra se cancela
 ```
 **Guardas:**
-- `→ Asignada`: el contratista tiene ART y seguro vigentes y no viola la regla de turnos.
+- `→ Asignada`: el contratista tiene el legajo completo y ART, seguro de RC y antecedentes vigentes (spec 010), y no viola la regla de turnos.
 - Un cambio de fechas o de turno de una tarea `Aceptada` no cambia su estado: se avisa al contratista (spec 007, CA-2.5).
 - `Aceptada → EnCurso`: obra `EnCurso` y materiales entregados según la 009: todos los pedidos aprobados `Entregado` (los rechazados no cuentan; sin pedidos por "No necesito materiales" no se exige), o la Arquitecta marcó "Puede iniciar igual" con motivo ante una entrega con faltantes (009 regla 2, CA-4.4).
 - `EnCurso → EnRevision`: al menos una foto.
@@ -211,3 +211,11 @@ stateDiagram-v2
 - El rechazo automático de las `Pendiente` ocurre en la misma operación que bloquea o da de baja la cuenta y queda en la auditoría (`SOPORTE_RECHAZADA` con el motivo). Las `Pendiente` sobre la nueva Arquitecta siguen pendientes tras la transferencia: el consentimiento se daría ya con el perfil nuevo.
 - Cada transición queda en la auditoría: `SOPORTE_SOLICITADA`, `SOPORTE_ACEPTADA`, `SOPORTE_RECHAZADA` (manual o automática), `SOPORTE_EXPIRADA` (solo la anticipada).
 - `Rechazada` y `Expirada` son finales.
+
+## Credencial QR (spec 010)
+`[*] → Activa → Revocada`. Revoca Administración, la baja del titular o del ayudante, o la reemisión. Revocada es final.
+
+## Ayudante (spec 010)
+`Activo → Baja`. La da Administración. Es final y revoca la credencial del ayudante.
+
+El pago a un contratista no tiene estados y no se modifica.

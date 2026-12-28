@@ -12,9 +12,9 @@ Alcance: el Diseñador y el Contratista solo ven obras asignadas; el Cliente sol
 |---|:-:|:-:|:-:|:-:|:-:|:-:|---|
 | Cuentas de usuario | L | — | — | L | — | E | Sis da altas, bajas, bloqueos, reseteo de 2FA y pide el modo soporte. Editar es exclusivo de Sis: restricción no editable. El cliente crea su propia cuenta |
 | Contactos adicionales del cliente | E | — | L | L | — | — | Los agrega solo Arq |
-| Legajos (contratistas, diseñadores) | P | P | — | E | P | — | Cont edita teléfono, nombre de fantasía y CBU (CBU queda pendiente de Adm). Arq lee sin DNI, CUIT, CBU ni fecha de nacimiento; esos datos solo los ven Adm y el titular (spec 010). Dis lee el suyo |
+| Legajos (contratistas, diseñadores) | P | P | — | E | P | — | Cont edita teléfono, nombre de fantasía y CBU (CBU queda pendiente de Adm). Arq lee sin DNI, CUIT, CBU ni fecha de nacimiento; esos datos y los archivos de los documentos solo los ven Adm y el titular (spec 010). Dis lee el suyo |
 | Calificación interna de contratistas | E | — | — | — | — | — | |
-| Credencial QR | L | — | — | E | P | — | Cont ve la suya y las de sus ayudantes |
+| Credencial QR | L | — | — | E | P | — | Cont ve la suya y las de sus ayudantes. Arq lee estado y habilitación, sin DNI (spec 010) |
 | Clientes, citas, relevamiento | E | — | P | P | — | — | Cli ve sus propios datos. Adm solo lee la ficha (datos de contacto y fiscales), no citas ni relevamientos |
 | Catálogo de trabajos y plantillas | E | — | — | — | — | — | |
 | Presupuesto (con costos y margen) | E | — | — | — | — | — | |
