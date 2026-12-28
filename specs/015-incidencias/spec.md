@@ -36,7 +36,7 @@ Qué ve y qué hace cada perfil en este módulo (detalle global en `.sdd/base/pe
 2. Bloqueo mueve el cronograma; resolución recalcula.
 3. El cliente nunca ve incidencias internas salvo que la arquitecta lo habilite (regla 9).
 4. Desde esta spec, una tarea solo se bloquea con una incidencia `Bloqueo de tarea`: el bloqueo manual de la 007 (CA-8.3) deja de existir.
-5. La 015 cubre incidencias y reclamos con la obra `Pendiente de inicio`, `En curso` o `Suspendida`. Los reclamos en garantía los habilita la 019 con este mismo circuito.
+5. La 015 cubre incidencias y reclamos con la obra `Pendiente de inicio`, `En curso` o `Suspendida`. Los reclamos en garantía los habilita la 019 con este mismo circuito. **Enmienda (019, 28/12/2026):** con la spec 019 se podrán abrir reclamos con la obra `En garantía` y asignarlos a un contratista habilitado (010) aunque ya no tenga tareas en la obra; se implementa en la 019.
 6. Hasta la spec 018, los avisos van por email y al panel de pendientes; app y push llegan con la 018.
 
 ### RF-1: Abrir una incidencia
@@ -47,7 +47,7 @@ Qué ve y qué hace cada perfil en este módulo (detalle global en `.sdd/base/pe
 - **CA-1.3** El cliente solo puede abrir `Reclamo del cliente`; el contratista, `Bloqueo de tarea`, `Problema técnico` o `Seguridad` sobre su tarea; la arquitecta, todos.
 - **CA-1.4** Nace `Abierta`.
 - **CA-1.5** El cliente no elige criticidad: su reclamo entra como `Media` y la arquitecta la ajusta.
-- **CA-1.6** Dada una obra `Cancelada` o `Finalizada`, entonces no se pueden abrir incidencias (regla 5).
+- **CA-1.6** Dada una obra `Cancelada` o `Finalizada`, entonces no se pueden abrir incidencias (regla 5). Con la 019, una obra `En garantía` admite reclamos en garantía (enmienda de la regla 5).
 
 ### RF-2: Avisos por criticidad
 
@@ -121,6 +121,56 @@ Qué ve y qué hace cada perfil en este módulo (detalle global en `.sdd/base/pe
 - Vista del cliente → tipo, descripción, fotos, estado y fechas; sin responsable, comentarios internos ni tarea (CA-6.5).
 - Supuesto: avisos por email y panel hasta la 018 (regla 6, CA-2.1).
 
+## 11. Decisiones del plan (28/12/2026, delegadas)
+Huecos que resolvió el plan (ver plan §8 y DECISIONES N-076 a N-083):
+- **H1. Recurso por perfil.** El estudio y el contratista usan `incidencias-internas`, y el cliente y sus contactos `reclamos-cliente`, con rutas propias (`/reclamos`). La matriz ya niega `incidencias-internas` al cliente como restricción dura. El contacto Completo abre reclamos (`reclamos-cliente/EDITAR`, en `contacto.ts`); el Solo lectura solo mira.
+- **H2. Administración no abre incidencias** (CA-1.1 no la nombra). Usa su `EDITAR` parcial solo para resolver las asignadas.
+- **H3. Fotos.** Se suben por tus antes del alta o de la resolución, con `entidadId` = obra y el id del archivo generado en el cliente, y después se referencian por id. Van de 1 a 10 imágenes, recomprimidas sin EXIF y sin guardar ubicación. Son inmutables.
+- **H4. Tarea vinculada.**
+- En un bloqueo es obligatoria.
+- El contratista la manda siempre ("sobre su tarea"), y tiene que ser una tarea con su asignación vigente sin cerrar.
+- La Arquitecta la elige opcional, de la obra y nunca PLANIFICADA ni CANCELADA.
+- **H5. Bloqueo al abrir.** La tarea pasa a Bloqueada en el momento del alta, aunque la incidencia esté Abierta y sin responsable. Exige la tarea En curso y la obra En curso (007 CA-8.4); si no, se rechaza todo.
+- **H6. Resolver desbloquea** solo si el bloqueo de esa incidencia sigue abierto. Reasignar o cancelar la tarea (007) cierra el bloqueo como hasta ahora, y la incidencia sigue su curso sin error.
+- **H7. Reabrir un bloqueo** exige la tarea En curso y la obra En curso, para volver a bloquear (CA-4.3). Si la tarea avanzó (en revisión, aprobada) o la obra está suspendida, da 409: hay que abrir otra incidencia.
+- **H8. Responsable.**
+- Se puede reasignar dentro de En gestión, con aviso al nuevo.
+- Solo el responsable resuelve; la Arquitecta puede asignarse a sí misma.
+- Reabrir conserva el responsable.
+- **H9. Estado de la obra.** Abrir solo con la obra Pendiente de inicio, En curso o Suspendida (regla 5). Gestionar (asignar, resolver, cerrar, reabrir, editar) se permite en cualquier estado salvo Cerrada, para no dejar incidencias trabadas en una obra cancelada o finalizada.
+- **H10. "Los suyos" para el cliente.** Son los reclamos que abrió cualquier persona del lado del cliente de esa obra, titular o contacto (`de_cliente`). Un "Reclamo del cliente" que carga la Arquitecta es interno hasta que lo haga visible.
+- **H11. Comentarios.** Van con cada transición (asignar, resolver, cerrar y reabrir).
+- Resolver exige comentario y es interno.
+- La Arquitecta puede marcar como visible para el cliente el comentario de cerrar o de reabrir.
+- No hay "comentar" sin cambiar de estado.
+- **H12. Avisos.**
+- Crítica y Alta: a la Arquitecta.
+- Asignar y reabrir: al responsable.
+- Resolver: a la Arquitecta, más `TAREA_DESBLOQUEADA` al contratista si había bloqueo.
+- Cerrar un reclamo del cliente: al titular.
+- Quien hizo la acción no recibe su propio aviso.
+- El aviso de la 007 "tarea bloqueada" no sale cuando el bloqueo viene de una incidencia.
+- **H13. Suspender en un paso.** El email de una Crítica lleva un enlace autenticado a la incidencia con el diálogo de suspensión listo (motivo prellenado). Se confirma con un clic y llama al endpoint de la 005. No hay tokens de acción sin sesión: el perfil usa 2FA.
+- **H14. Panel de pendientes.** Hasta la 018 no hay un panel global: es la bandeja `/incidencias` (`GET /incidencias?pendientes=true`) más el contador del tablero de la Arquitecta.
+- **H15. Adicional.** Un solo presupuesto por incidencia, idempotente:
+- tipo OBRA en BORRADOR, del cliente de la obra, con `obraId`;
+- objeto "Adicional: <descripción>" recortado a 300 caracteres y la dirección de la ficha;
+- la Arquitecta lo completa en el editor de la 003.
+- Se puede generar en cualquier estado de la incidencia, con la obra en un estado de apertura.
+- **H16. Contactos externos.** Solo los vincula la Arquitecta, del cliente o de la obra. Los ven la Arquitecta, el responsable y quien abrió la incidencia; el cliente nunca.
+- **H17. Migración CA-4.4.** Criticidad Media, quien bloqueó como "abierta por", la Arquitecta como responsable (la que bloqueó, o la primera activa) y la fecha original. No suma horas ni toca el cronograma.
+- **H18. Fotos y Administración.** Administración ve las fotos solo de las incidencias que tiene asignadas: las necesita para resolver con foto. La galería "Fotos de obra" sigue sin acceso para ella (§11).
+- **H19. Bandeja y páginas.** No hay pestaña nueva con contenido propio. La pestaña INCIDENCIAS de la carpeta enlaza a `/obras/[id]/incidencias` (como H17 de la 014). El cliente usa `/mi-obra/reclamos`.
+- **Sin resolver:**
+  - no hay forma de descartar un reclamo infundado o duplicado;
+  - no hay comentarios sin cambio de estado (puede llegar con la 016);
+  - la franja de silencio llega con la 018;
+  - el adicional no muestra de qué incidencia salió;
+  - los reclamos en garantía son de la 019;
+  - no se puede generar un segundo adicional si el primero se rechaza.
+
+  Quedan para una enmienda.
+
 ## Historial de cambios
 | Fecha | Cambio |
 |-------|--------|
@@ -128,3 +178,5 @@ Qué ve y qué hace cada perfil en este módulo (detalle global en `.sdd/base/pe
 | 2026-12-07 | Clarificación ronda 2 (asistente): tipos por perfil, criticidad del reclamo |
 | 2026-12-27 | Clarificación con el usuario: fin del bloqueo manual, desbloqueo al resolver, alcance sin garantía, responsables y vista del cliente (reglas 4-6; CA-1.1, 1.2, 1.6, 2.1, 3.1, 4.1-4.4, 6.5; actores) |
 | 2026-12-27 | Spec aprobada por el usuario |
+| 2026-12-28 | Decisiones del plan (§11), delegadas en modo automático | Claude |
+| 2026-12-28 | Enmienda por la 019: reclamos con la obra `En garantía`, asignables a un contratista habilitado aunque ya no tenga tareas en la obra (regla 5, CA-1.6); se implementa en la 019 | Claude |

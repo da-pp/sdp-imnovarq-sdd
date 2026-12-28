@@ -35,8 +35,8 @@ stateDiagram-v2
   EnCurso --> Asignada: Arquitecta reasigna (otro contratista)
   ConCorrecciones --> Asignada: Arquitecta reasigna (otro contratista)
   Aceptada --> EnCurso: Contratista marca inicio
-  EnCurso --> Bloqueada: incidencia de bloqueo (o bloqueo manual hasta la 015)
-  Bloqueada --> EnCurso: incidencia resuelta (o la Arquitecta desbloquea hasta la 015)
+  EnCurso --> Bloqueada: incidencia Bloqueo de tarea (spec 015)
+  Bloqueada --> EnCurso: la incidencia de bloqueo queda Resuelta
   EnCurso --> EnRevision: Contratista sube fotos + comentario
   EnRevision --> Aprobada: Arquitecta
   EnRevision --> ConCorrecciones: Arquitecta (comentario)
@@ -60,7 +60,7 @@ stateDiagram-v2
 - `Aceptada → EnCurso`: obra `EnCurso` y materiales entregados según la 009: todos los pedidos aprobados `Entregado` (los rechazados no cuentan; sin pedidos por "No necesito materiales" no se exige), o la Arquitecta marcó "Puede iniciar igual" con motivo ante una entrega con faltantes (009 regla 2, CA-4.4).
 - `EnCurso → EnRevision`: al menos una foto.
 - El cliente nunca ve `Rechazada` ni `ConCorrecciones`.
-- `→ Bloqueada`: solo desde `EnCurso`. Hasta la 015, `Bloqueada → EnCurso` (desbloqueo manual) solo la hace la Arquitecta. Con la 015 solo se bloquea por incidencia `Bloqueo de tarea`: vuelve a `EnCurso` cuando la incidencia queda `Resuelta`, y a `Bloqueada` si se reabre (015 regla 4, CA-4.2, CA-4.3).
+- `→ Bloqueada`: solo desde `EnCurso`, con la obra `EnCurso`, al abrir o reabrir una incidencia `Bloqueo de tarea`. `Bloqueada → EnCurso` cuando esa incidencia queda `Resuelta`. No hay bloqueo ni desbloqueo manual (015 regla 4). Reasignar o cancelar la tarea cierra el bloqueo; la incidencia sigue su curso.
 - Reasignar: desde cualquier estado entre `Asignada` y `ConCorrecciones`, con la obra `PendienteDeInicio`, `EnCurso` o `Suspendida`.
 - `Cancelada` es final. Las `Aprobada` y `Pagada` no se cancelan.
 
@@ -102,7 +102,7 @@ stateDiagram-v2
 `En tránsito` → `Recibido` / `Con faltantes` (los pedidos completos quedan `Entregado`; los faltantes van a una entrega de reposición vinculada, con marca de devolución por línea) / `Cancelada` (con motivo: Arquitecta, o el cliente en sus compras directas; spec 009).
 
 ## Incidencia (MVP §9)
-`Abierta` → `En gestión` (Arquitecta asigna responsable: contratista de la obra, Administración o ella misma) → `Resuelta` (responsable, con foto) → `Cerrada` (Arquitecta). Desde `Resuelta` o `Cerrada` se puede **reabrir** a `En gestión` (Arquitecta). En un `Bloqueo de tarea`, `Resuelta` desbloquea la tarea y reabrir la vuelve a bloquear (spec 015).
+Nace `Abierta` (con foto, salvo las migradas de bloqueos manuales). `Abierta` → `En gestión` (Arquitecta asigna responsable: contratista con tareas en la obra, Administración o ella misma). `En gestión` → `En gestión` (Arquitecta reasigna). `En gestión` → `Resuelta` (el responsable, con foto y comentario). `Resuelta` → `Cerrada` (Arquitecta). `Resuelta` o `Cerrada` → `En gestión` (Arquitecta reabre, con motivo; conserva el responsable). Se abre solo con la obra `Pendiente de inicio`, `En curso` o `Suspendida`; se gestiona en cualquier estado salvo `Cerrada`. En un `Bloqueo de tarea`, abrir bloquea la tarea (en curso), `Resuelta` la desbloquea y reabrir la vuelve a bloquear (exige la tarea y la obra en curso) (spec 015).
 
 ## Observación de diseño (MVP §3.2; spec 008)
 `Pendiente` → `En revisión` (Diseñador) → `Corregido` (Diseñador, también directo desde `Pendiente`, o al publicar una versión que dice resolverla) → `Aprobado` (cliente). Desde `Corregido`, el cliente puede devolverla a `Pendiente` con un comentario (CA-4.3). En un marcador **interno** de la Arquitecta, aprobar y devolver los hace la Arquitecta y el cliente no lo ve. Las observaciones abiertas no impiden aprobar el ambiente y quedan como estaban (H7).

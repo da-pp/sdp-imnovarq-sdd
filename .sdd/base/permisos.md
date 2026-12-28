@@ -26,7 +26,7 @@ Alcance: el Diseñador y el Contratista solo ven obras asignadas; el Cliente sol
 | Checklist de datos del cliente | E | L | E | — | — | — | |
 | Cronograma (Gantt completo) | E | — | — | — | — | — | |
 | Cronograma (etapas e hitos) | E | L | L | P | P | — | Adm ve hitos de cobro; Cont ve agenda de sus tareas; Dis ve etapas y fecha estimada de sus obras, sin hitos (spec 006) |
-| Tareas | E | — | — | L | P | — | Cont: solo las suyas enviadas, sin precios del presupuesto; EDITAR parcial para aceptar, rechazar, iniciar y bloquear (spec 007). Adm: solo aprobadas o pagadas, sin fotos ni calificación. Cli nunca ve tareas internas |
+| Tareas | E | — | — | L | P | — | Cont: solo las suyas enviadas, sin precios del presupuesto; EDITAR parcial para aceptar, rechazar e iniciar (spec 007); el bloqueo es por incidencia (spec 015). Adm: solo aprobadas o pagadas, sin fotos ni calificación. Cli nunca ve tareas internas |
 | Evidencias (fotos de tareas) | A | P | P | — | P | — | Cont sube y entrega las de sus tareas (EDITAR parcial). Galería de la obra: Cli, sus contactos y Dis ven lo mismo, solo las publicadas, sin tarea, montos ni ubicación; del contratista, nombre, apellido y foto. Ubicación y calificación interna: solo Arq. Adm no ve fotos (spec 007) |
 | Diseño (versiones, marcadores) | A | E | A | — | — | — | Arq libera o devuelve la v1, deja marcadores internos (el cliente no los ve), excluye y reabre ambientes. Dis crea, sube y publica. Cli (y contacto Completo) marca, aprueba o devuelve correcciones y aprueba el ambiente; el contacto Solo lectura solo mira. Cli nunca ve borradores, la v1 sin liberar ni marcadores internos (spec 008) |
 | Pedidos de material | A | — | — | L | E | — | Arq aprueba y compra |
@@ -38,8 +38,8 @@ Alcance: el Diseñador y el Contratista solo ven obras asignadas; el Cliente sol
 | Encargos a terceros | E | P | A | P | P | — | Dis: planos y especificaciones sin montos. Cont: planos del encargo que instala. Adm registra pagos al proveedor y opera la entrega (EDITAR parcial, N-070); marca hitos de evento con Comprobantes y recibos del cliente (004); ve proveedor, precio, cobrado y pagado, sin costo presupuestado ni margen. Cli no ve proveedor ni pagos al proveedor ni sus comprobantes (spec 014) |
 | Proveedores (encargos) | E | — | — | E | — | — | Lista reutilizable del estudio (spec 014) |
 | Adicionales | E | — | A | L | — | — | Cli puede solicitarlos |
-| Incidencias internas | E | — | P | P | P | — | Adm y Cont: las asignadas o abiertas por ellos. Arq puede hacerlas visibles al cliente; Cli ve de las visibles solo tipo, descripción, fotos, estado y fechas, nunca responsable, comentarios internos ni tarea (spec 015) |
-| Reclamos del cliente | A | — | E | P | P | — | Cli ve los suyos, con la misma vista reducida (spec 015) |
+| Incidencias internas | E | — | P | P | P | — | Arq abre de cualquier tipo, asigna, cierra, reabre, ajusta la criticidad, decide la visibilidad y genera el adicional. Cont abre sobre su tarea (bloqueo, problema técnico, seguridad) y ve y resuelve las que abrió o tiene asignadas. Adm no abre: ve y resuelve las asignadas, con sus fotos (N-079). Cli no accede a este recurso (restricción dura): su P es solo por Reclamos del cliente, con la vista reducida (spec 015) |
+| Reclamos del cliente | A | — | E | P | P | — | Cli (y el contacto Completo) abre reclamos durante la obra (criticidad Media) y ve los de su lado y las incidencias visibles, solo con tipo, descripción, fotos, estado, fechas y los comentarios que la Arq marcó visibles. El contacto Solo lectura solo mira. Adm y Cont gestionan los reclamos asignados por Incidencias internas, no por este recurso (spec 015) |
 | Acta de entrega y garantía | E | — | A | L | P | — | Cli da conformidad y califica. Cont ve reclamos asignados |
 | Reportes (contador, ingresos/egresos) | L | — | — | E | — | — | |
 | Dashboard global | L | — | — | — | — | — | |
@@ -57,7 +57,7 @@ Alcance: el Diseñador y el Contratista solo ven obras asignadas; el Cliente sol
 | Ficha técnica | ✔ | ✔ | — | ✔ | ✔ |
 | Planos | ✔ | todos | aprobados | — | adjuntos a su tarea |
 | Renders / Diseño | ✔ | ✔ | publicadas | — | — |
-| Fotos de obra | todas | aprobadas | aprobadas | — | las propias |
+| Fotos de obra | todas | aprobadas | aprobadas | solo las de incidencias asignadas (spec 015) | las propias |
 | Comprobantes y recibos | ✔ | — | los suyos | ✔ | — |
 | Pagos a contratistas | ✔ | — | — | ✔ | los suyos |
 | Permisos | ✔ | — | ✔ | ✔ | — |
