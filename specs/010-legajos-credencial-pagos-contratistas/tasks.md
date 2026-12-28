@@ -110,14 +110,14 @@
   — archivos: `test/arquitectura/serializadores.spec.ts`, `openapi.json` — cubre: Constitución II y V
 
 ## Fase 4 — Web
-- [ ] T026 Tipos y librerías puras con tests unit:
+- [x] T026 Tipos y librerías puras con tests unit:
   - `npm run api:generar`;
   - `lib/legajos.ts` (`cbuValido`, `aliasValido`, textos de faltantes y motivos) y `lib/pagos-contratistas.ts` (centavos, armado del pedido);
   - destinos en `lib/subidas.ts`, mensajes de error.
   — archivos: `web/lib/*`, `web/tests/unit/legajos.test.ts` — cubre: CA-1.1b, RF-8
-- [ ] T027 `/legajos` y `/legajos/[id]`: lista con pendientes; ficha por secciones (documentos, ayudantes, credenciales, cambio de CBU con Deslizar); edición solo para Administración.
+- [x] T027 `/legajos` y `/legajos/[id]`: lista con pendientes; ficha por secciones (documentos, ayudantes, credenciales, cambio de CBU con Deslizar); edición solo para Administración.
   — archivos: `web/app/(estudio)/legajos/`, `web/components/legajos/` — cubre: RF-1, RF-2, CA-1.6, 1.7, 4.2, 5.1, 5.2
-- [ ] T028 `/mi-legajo`, `/mi-credencial` (QR con `qrcode`, mobile-first) y la página pública `/c/[token]`.
+- [x] T028 `/mi-legajo`, `/mi-credencial` (QR con `qrcode`, mobile-first) y la página pública `/c/[token]`.
   — archivos: `web/app/(estudio)/mi-legajo/`, `web/app/(estudio)/mi-credencial/`, `web/app/c/[token]/`, `web/components/legajos/credencial.tsx` — cubre: RF-4, RF-6, RF-7
 - [ ] T029 Pagos en la web:
   - `administracion/a-pagar` (elegir tareas, descuentos editables, comprobante, registrar);
