@@ -400,3 +400,37 @@ Cambios pedidos, convertidos en tareas:
 - **Contexto:** la búsqueda de la 002 extraía los dígitos de cualquier texto y los buscaba en el teléfono, así que "Calle 1234" traía clientes con 1234 en el teléfono. Era también la causa de los fallos intermitentes de `clientes-ficha`.
 - **Elegí:** buscar por teléfono solo cuando el texto tiene únicamente dígitos, espacios, `+`, `-` y paréntesis. Lleva su test de regresión.
 - **Impacto:** bajo.
+
+### [N-049] Spec 012: plan aprobado por delegación (H1–H16)
+- **Elegí:** el plan de `specs/012-gastos-del-cliente/plan.md` §8. Las decisiones más discutibles:
+  - H1: la cuenta se configura antes de cualquier gasto o compra que paga el cliente.
+  - H4 y H5: pagos de cualquier monto, imputados del gasto más viejo al más nuevo; en fondo anticipado, el gasto cubierto queda Pagado al instante.
+  - H8: Administración devuelve el saldo a favor.
+  - H16: un pago validado después de la cancelación no rehace la liquidación.
+- **Sin resolver:** la corrección de un gasto mal cargado y la anulación de recibos de la cuenta.
+- **Impacto si cambio de opinión:** medio. **Urgencia:** baja.
+
+### [N-050] Pago y depósito como cobro propio de la cuenta
+- **Elegí:** tabla de movimientos propia de la 012. Usa el circuito y los permisos de comprobantes y recibos de la 004, con recibo de la serie `REC` compartida. No crea cuotas ni toca los pagos de la 004. Incluye el pago manual en efectivo.
+- **Impacto:** medio. Los reportes de la 020 encontrarán los cobros al cliente en dos tablas.
+
+### [N-051] Saldo de la cuenta calculado
+- **Elegí:** el saldo no se guarda, se calcula; positivo es a favor del cliente. La imputación es monótona: un gasto Pagado no vuelve atrás. **Impacto:** bajo.
+
+### [N-052] Aprobación de compras del cliente dentro de la transacción
+- **Elegí:** `APROBACION_COMPRA_CLIENTE` pasa a ser transaccional (`cargarCompra(tx, …)`, dentro de la compra de la 009), y la compra suma `solicitudId`. El evento de compra del cliente queda como constancia.
+- **Impacto:** bajo. Obliga a reescribir el e2e de materiales que espiaba el puerto nulo.
+
+### [N-053] Puerto `CUENTA_CLIENTE` en obras
+- **Elegí:** el saldo de la cuenta entra en la liquidación de la cancelación, por moneda. `liquidada` queda listo para la 019. **Impacto:** bajo.
+
+### [N-054] Parámetros de la 012
+- **Elegí:** variables de entorno hasta la 020 ($ 100.000, USD 100, 20 %). El ajuste por obra es un umbral y un mínimo absolutos. El aviso de reposición sale una vez por cruce. **Impacto:** bajo.
+
+### [N-055] Quién hace qué en gastos del cliente
+- **Elegí:** solo la Arquitecta configura, solicita y carga. Administración valida, registra pagos manuales y devoluciones, aunque la matriz le dé EDITAR. No hace falta migración de permisos. **Impacto:** bajo.
+
+### [N-056] Lección: `openapi:exportar` tira abajo el servidor de desarrollo en modo watch
+- **Contexto:** `npm run openapi:exportar` corre `nest build` sobre `dist/`, la misma carpeta que usa `npm run start:dev`. El watch se cae con "Cannot find module dist/main" y queda esperando cambios.
+- **Hago:** después de exportar, ejecuto `touch src/main.ts` y espero a que `/api/v1/salud` responda 200. No reinicio el proceso del usuario.
+- **También:** dos controladores con el mismo nombre de clase repiten el `operationId`, y la web fusiona sus tipos. Ahora lo impide `test/arquitectura/openapi-ids.spec.ts`.

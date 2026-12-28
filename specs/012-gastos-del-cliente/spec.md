@@ -122,6 +122,23 @@ Qué ve y qué hace cada perfil en este módulo (detalle global en `.sdd/base/pe
 - Gasto sin ticket rechazado → `Rechazado`, final (CA-2.5).
 - Parámetros hasta la 020 → $100.000 / USD 100 y 20 % del depósito, ajustables por obra (regla 6).
 
+## 11. Decisiones del plan (28/12/2026, delegadas)
+Huecos que resolvió el plan (ver plan §8 y DECISIONES N-049 a N-055):
+- **H1.** La Arquitecta configura la cuenta de cada moneda antes del primer gasto, solicitud, pago o compra que paga el cliente.
+- **H2.** Un gasto sin ticket queda Pendiente de aceptación aunque venga de una solicitud aprobada.
+- **H3.** "Supera el umbral" es estricto. Rechazar una solicitud exige motivo.
+- **H4.** Pagos y depósitos de cualquier monto, imputados del gasto más viejo al más nuevo.
+- **H5.** El saldo se calcula. Un gasto queda Pagado cuando los créditos lo cubren.
+- **H7.** El ajuste por obra es un umbral y un mínimo absolutos. El aviso de reposición sale una vez por cruce.
+- **H8.** Administración devuelve el saldo a favor, con comprobante. **H9** define "liquidada".
+- **H10.** Los avisos van al titular (y a quien subió el comprobante).
+- **H11.** Las acciones admitidas dependen del estado de la obra.
+- **H12.** El ticket puede ser foto o PDF y va en la carpeta del cliente.
+- **H13.** Administración registra pagos en efectivo con recibo firmado.
+- **H14.** El gasto de una compra de la 009 no lleva "a nombre de".
+- **H16.** Un pago validado después de la cancelación no rehace la liquidación.
+- **Sin resolver:** la corrección de un gasto mal cargado y la anulación de recibos de la cuenta. Quedan para una enmienda.
+
 ## Historial de cambios
 | Fecha | Cambio |
 |-------|--------|
@@ -129,3 +146,4 @@ Qué ve y qué hace cada perfil en este módulo (detalle global en `.sdd/base/pe
 | 2026-12-07 | Clarificación ronda 2 (asistente): umbral global con ajuste por obra |
 | 2026-12-27 | Clarificación con el usuario: pago del saldo, compras de la 009, cancelación, modalidad, rechazo y parámetros (reglas 2, 5, 6; CA-1.1, 1.2, 2.1, 2.4, 2.5, 3.2, 4.3, 5.1, 5.2, 7.2) |
 | 2026-12-27 | Spec aprobada por el usuario |
+| 2026-12-28 | Decisiones del plan (§11), delegadas en modo automático | Claude |
