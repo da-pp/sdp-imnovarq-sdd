@@ -48,7 +48,7 @@
 - **Backend unit:** 1499/1499.
 - **Backend e2e:**
   - suite completa antes de T016: 1395/1396, y la falla era un ENOBUFS de Windows (el archivo solo da 13/13);
-  - después de T016: incidencias, tareas, openapi y contrato 165/165.
+  - después de T016: incidencias, tareas, openapi y contrato 165/165, y suite completa **1404/1404** (158 archivos).
 - **Web unit:** 437/437; build sin errores.
 - **Playwright** `incidencias.spec.ts` (celular): 2/2 seguidas antes de T016 y 1/1 después.
 

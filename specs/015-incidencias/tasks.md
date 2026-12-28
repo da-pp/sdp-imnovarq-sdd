@@ -87,7 +87,7 @@
   — archivos: `web/tests/incidencias.spec.ts` — cubre: RF-1–RF-6
 - [x] T015 Suite completa (backend unit y e2e, web unit, lint, build, Playwright) y `/sdd-verify`; notas en el plan §12.
   — archivos: `specs/015-incidencias/verification.md`, `plan.md` — cubre: todo
-- [ ] T016 Correcciones de la verificación:
+- [x] T016 Correcciones de la verificación:
   - **R1:** el rol en la incidencia alcanza al contratista aunque no tenga alcance de obra (bandeja y fotos incluidas).
   - **R2:** sin autoaviso de `TAREA_DESBLOQUEADA`.
   - **R3:** el aviso va al responsable del evento.
