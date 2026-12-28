@@ -64,20 +64,20 @@
   — archivos: `te/lista/`, `test/arquitectura/*`, `openapi.json`, `test/e2e/openapi.e2e-spec.ts` — cubre: RF-6, regla 2, Constitución II y V
 
 ## Fase 4 — Web
-- [ ] T013 Tipos y librerías puras con tests unit:
+- [x] T013 Tipos y librerías puras con tests unit:
   - `npm run api:generar`;
   - `lib/terminaciones.ts` y `lib/catalogo-estudio.ts`;
   - destinos tus, mensajes de error y perfiles.
   — archivos: `web/lib/*`, `web/tests/unit/terminaciones.test.ts`, `web/tests/unit/catalogo-estudio.test.ts` — cubre: RF-1–RF-6
-- [ ] T014 Catálogo y ventas en el estudio: productos con fotos y margen (Arquitecta), ventas y validación de sus pagos (Administración, en el panel de cobros).
+- [x] T014 Catálogo y ventas en el estudio: productos con fotos y margen (Arquitecta), ventas y validación de sus pagos (Administración, en el panel de cobros).
   — archivos: `web/app/(estudio)/catalogo-estudio/`, `web/app/(estudio)/administracion/cobros/`, `web/components/catalogo-estudio/` — cubre: RF-3, RF-4
-- [ ] T015 Terminaciones en el estudio:
+- [x] T015 Terminaciones en el estudio:
   - `/obras/[id]/terminaciones`: crear la selección con sus opciones, prórroga, cancelar, reabrir, comentarios y marcar la compra;
   - lista de compras;
   - visitas en la agenda;
   - enlace desde la carpeta.
   — archivos: `web/app/(estudio)/obras/[id]/terminaciones/`, `web/components/terminaciones/`, agenda — cubre: RF-1, RF-2, RF-5, RF-6
-- [ ] T016 Portal del cliente `/mi-obra/terminaciones`:
+- [x] T016 Portal del cliente `/mi-obra/terminaciones`:
   - fichas de opciones, elegir con Deslizar y comentar;
   - pagar la venta con comprobante;
   - visitas agendadas;
