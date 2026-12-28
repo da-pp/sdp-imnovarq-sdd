@@ -11,7 +11,7 @@ El historial anterior (specs 001–008, sesiones nocturnas) está en git: `git l
 | 011 caja chica | Terminada | `011-caja-chica` | 18/18 ✅ verificada y mergeada en main (local) |
 | 012 gastos del cliente | Terminada | `012-gastos-del-cliente` | 19/19 ✅ verificada y mergeada en main (local) |
 | 013 terminaciones y catálogo | Terminada | `013-terminaciones-catalogo-estudio` | 19/19 ✅ verificada y mergeada en main (local) |
-| 014 encargos a terceros | En curso (implementación) | `014-encargos-a-terceros` | 17/18 |
+| 014 encargos a terceros | Hecha (merge local) | `014-encargos-a-terceros` | 19/19 |
 | 015 incidencias | Pendiente | | |
 
 ## En curso

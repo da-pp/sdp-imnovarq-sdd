@@ -89,7 +89,7 @@
   — archivos: `web/tests/encargos.spec.ts` — cubre: RF-1–RF-6
 - [x] T018 Suite completa (backend unit y e2e, web unit, lint, build, Playwright) y `/sdd-verify`; notas en el plan §12.
   — archivos: `specs/014-encargos-a-terceros/verification.md`, `plan.md` — cubre: todo
-- [ ] T019 Correcciones de la verificación (R1–R3, R6–R8):
+- [x] T019 Correcciones de la verificación (R1–R3, R6–R8):
   - **R1:** reconciliación periódica de encargos no activados.
   - **R2:** las carreras sobre índices únicos responden 409/422, no 500; no se vincula a mano una tarea de partida de otro encargo.
   - **R3:** e2e con feriado y con la activación antes de generar el cronograma.
