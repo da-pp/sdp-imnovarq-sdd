@@ -62,7 +62,7 @@
   - revocar, la baja revoca, reemitir;
   - el token no queda en texto plano.
   — archivos: `test/e2e/credenciales.e2e-spec.ts` — cubre: CA-6.1, 6.2, 7.1, 7.1b, 7.2
-- [ ] T014 [P] e2e `pagos-contratistas` y `mis-cobros`:
+- [x] T014 [P] e2e `pagos-contratistas` y `mis-cobros`:
   - a pagar con la cuenta confirmada;
   - pago con descuentos y comprobante (falta comprobante 422);
   - pagar dos veces da 409; reintento idempotente; concurrencia;
@@ -98,13 +98,13 @@
   — archivos: `leg/vencimientos/`, `leg/avisos/` — cubre: RF-3, H17
 - [x] T022 Galería: `tieneFoto` real y foto del legajo para el cliente.
   — archivos: `tareas/galeria/galeria.service.ts` — cubre: CA-5.3
-- [ ] T023 Pagos:
+- [x] T023 Pagos:
   - a pagar, propuesta, registrar (con `marcarPagadas`, `FOR UPDATE`, reparto, saldo de anticipos, idempotencia);
   - lista, detalle, comprobante (tus con carpeta);
   - `obraPermite('PAGAR')` acepta la obra cancelada;
   - aviso por email.
   — archivos: `pag/pagos/`, `pag/archivos/`, `pag/avisos/`, `tareas/dominio/estados.ts` — cubre: RF-8, H19
-- [ ] T024 Anticipos (alta, lista, comprobante) y mis cobros.
+- [x] T024 Anticipos (alta, lista, comprobante) y mis cobros.
   — archivos: `pag/anticipos/`, `pag/mis-cobros/` — cubre: RF-9, RF-10
 - [ ] T025 Arquitectura y contrato: `serializadores.spec` suma los módulos nuevos; exportar `openapi.json`; e2e de openapi y permisos.
   — archivos: `test/arquitectura/serializadores.spec.ts`, `openapi.json` — cubre: Constitución II y V
