@@ -6,14 +6,14 @@
 - **Rutas:** `in/` = `src/modules/incidencias/` del backend. `web/` = `sdp-imnovarq-web`. Los e2e están en `test/e2e/` del backend.
 
 ## Fase 1 — Preparación (backend)
-- [ ] T001 Modelo Prisma y migración de la 015 (plan §5):
+- [x] T001 Modelo Prisma y migración de la 015 (plan §5):
   - incidencias, eventos, fotos y contactos externos;
   - FK de `bloqueos_tarea` a incidencias;
   - SQL de CA-4.4, que convierte los bloqueos manuales abiertos en incidencias En gestión;
   - aplicar en la base de desarrollo con `migrate deploy` (el diff tiene que quedar vacío);
   - en `contacto.ts`, el contacto Completo suma `reclamos-cliente/EDITAR` (N-078).
   — archivos: `prisma/schema.prisma`, `prisma/migrations/…`, `src/modules/permisos/contacto.ts` — cubre: RF-1, RF-3, RF-4 (CA-4.4), RF-6
-- [ ] T002 Base común y esqueleto:
+- [x] T002 Base común y esqueleto:
   - códigos de error, `TipoMensaje` y plantillas, auditoría, `INCIDENCIAS_FOTO_MAX_BYTES`;
   - `IncidenciasModule` con `IncidenciasPuertosModule`, `eventos.ts` y `parametros.ts`, registrado en `app.module.ts`;
   - interfaces de los puertos `BLOQUEO_TAREAS` y `ADICIONAL_INCIDENCIA`;
@@ -21,7 +21,7 @@
   — archivos: `src/common/*`, `notificaciones-basicas/plantillas.ts`, `auditoria/auditoria.service.ts`, `src/config/entorno.ts`, `in/*.module.ts`, `in/puertos/`, `src/app.module.ts` — cubre: RF-1–RF-6
 
 ## Fase 2 — Dominio y tests que fallan
-- [ ] T003 [P] Dominio puro con tests de tabla: estados y transiciones por rol, `tiposPermitidos` (perfil × tipo), `criticidadInicial`, `obraAdmiteApertura` (los siete estados de la obra), visibilidad.
+- [x] T003 [P] Dominio puro con tests de tabla: estados y transiciones por rol, `tiposPermitidos` (perfil × tipo), `criticidadInicial`, `obraAdmiteApertura` (los siete estados de la obra), visibilidad.
   — archivos: `in/dominio/*` — cubre: RF-1, RF-3, RF-6, reglas 1 y 5
 - [ ] T004 [P] Apoyo e2e, más `incidencias-alta` y `incidencias-avisos`:
   - **alta:** por perfil y tipo, fotos obligatorias, criticidad inicial, estado de la obra, idempotencia;

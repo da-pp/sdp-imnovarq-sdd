@@ -571,7 +571,13 @@ Se espera la ventana del límite, se limpia `limite:*` en Redis y se restauran l
 - **Ninguna otra.** La migración es aditiva: tablas y enums nuevos, una FK sobre una columna que ya existía y una conversión de datos que solo inserta y enlaza. No hay cambios de permisos en la base.
 
 ## 12. Notas de implementación
-
+- **T001–T003:**
+  - El SQL de CA-4.4 usa `ACTIVA` (no `ACTIVO`) y una tabla temporal para compartir los uuid.
+  - Se reutiliza `RESPONSABLE_INVALIDO`, que ya existía, con el texto del plan como detalle.
+  - Hay índices extra en `incidencias.tarea_id` y `fotos_incidencia.evento_id`.
+  - En el email de la Crítica, el enlace para suspender va como texto, porque `email()` admite un solo enlace.
+  - `transicionIncidencia` recibe una lista de roles (la Arquitecta responsable es ARQ y RESP).
+  - Hay un `dominio/visibilidad.ts` nuevo, con `alcanceLista`.
 ## 13. Decisiones propuestas para `DECISIONES.md`
 - **N-076** Spec 015, modo automático del 28/12: plan aprobado por delegación con H1–H19 (§8). Las más discutibles:
 - H2: Administración no abre;
