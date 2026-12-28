@@ -38,7 +38,7 @@
   — archivos: `test/e2e/legajos.e2e-spec.ts`, `test/e2e/legajos-migracion.e2e-spec.ts` — cubre: CA-1.1, 1.1b, 1.4, 1.6, regla 4
 - [x] T009 [P] e2e `legajos-documentos`: subir y reemplazar documentos (el anterior queda); ayudantes con su ART, sin cuenta propia; baja del ayudante.
   — archivos: `test/e2e/legajos-documentos.e2e-spec.ts` — cubre: CA-1.2, 2.1, 2.2
-- [ ] T010 [P] e2e `legajos-habilitacion`:
+- [x] T010 [P] e2e `legajos-habilitacion`:
   - enviar y reasignar a un contratista no habilitado da `CONTRATISTA_NO_HABILITADO`;
   - candidatos filtrados por gremio;
   - una tarea ya aceptada sin legajo se inicia igual;
@@ -49,7 +49,7 @@
   - días perdidos;
   - vencido con tareas futuras avisa a la Arquitecta sin cambiar estados.
   — archivos: `test/e2e/legajos-vencimientos.e2e-spec.ts` — cubre: CA-3.1, 3.2
-- [ ] T012 [P] e2e `legajos-cbu` y `legajos-historial`:
+- [x] T012 [P] e2e `legajos-cbu` y `legajos-historial`:
   - el contratista edita solo el nombre de fantasía;
   - cambio de CBU pendiente → confirmar o rechazar, auditoría enmascarada, segundo pedido 409;
   - historial con los mismos números que los candidatos;
@@ -83,7 +83,7 @@
   — archivos: `leg/ayudantes/`, `leg/mi-legajo/` — cubre: RF-2, CA-4.1
 - [x] T018 Cambios de CBU: solicitar, listar, confirmar, rechazar, con eventos.
   — archivos: `leg/cbu/` — cubre: CA-4.2, regla 3
-- [ ] T019 Puertos reales:
+- [x] T019 Puertos reales:
   - `HabilitacionContratistaReal` (`habilitado`, `delGremio`, `habilitados`) y `LegajosReal` (`crearVacio` también para diseñadores, `alDarDeBaja`);
   - asignación y candidatos con `metricasContratistas`;
   - Gantt con `habilitado` y `motivo`;
@@ -96,7 +96,7 @@
   — archivos: `leg/credenciales/` — cubre: RF-6, RF-7
 - [ ] T021 Vencimientos: barrido diario en BullMQ con marcas condicionales; consumidor `legajos-avisos` para vencimiento y CBU.
   — archivos: `leg/vencimientos/`, `leg/avisos/` — cubre: RF-3, H17
-- [ ] T022 Galería: `tieneFoto` real y foto del legajo para el cliente.
+- [x] T022 Galería: `tieneFoto` real y foto del legajo para el cliente.
   — archivos: `tareas/galeria/galeria.service.ts` — cubre: CA-5.3
 - [ ] T023 Pagos:
   - a pagar, propuesta, registrar (con `marcarPagadas`, `FOR UPDATE`, reparto, saldo de anticipos, idempotencia);
