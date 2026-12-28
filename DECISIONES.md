@@ -510,3 +510,8 @@ Cambios pedidos, convertidos en tareas:
 
 ### [N-073] Parámetro de la 014
 - **Elegí:** `ENCARGOS_ARCHIVO_MAX_BYTES` (25 MB) por variable de entorno hasta la 020. **Impacto:** bajo.
+
+### [N-074] El servidor de desarrollo quedaba con código viejo después de exportar openapi
+- **Qué pasó:** después de `openapi:exportar` y `touch src/main.ts`, el proceso que atendía en 3001 seguía con el `dist` anterior. La salud daba 200, pero faltaban rutas nuevas. Además, al parar la tarea en segundo plano quedaba huérfano el watcher de Nest.
+- **Elegí:** además de la salud, comprobar que una ruta nueva responda 401 y no 404. Si responde 404, parar la tarea y matar su árbol de procesos (solo el propio) antes de volver a levantar `npm run start:dev`.
+- **Impacto:** bajo.
