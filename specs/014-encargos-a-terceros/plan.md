@@ -671,6 +671,12 @@ Registradas en `DECISIONES.md` (§13) y en la sección "Decisiones del plan" de 
   - E2e `encargos-cronograma` (máximo con la 009).
   - `openapi.json` regenerado.
   - E2e del área: 340/340.
+- **T013–T016 (web):**
+  - El contacto externo del proveedor no se elige en el formulario, porque no hay lista global; solo se muestra si ya lo tiene.
+  - El proveedor inactivo sigue visible como "(inactivo)".
+  - El detalle usa la proyección de `GET /obras/{id}/encargos?encargo=`.
+  - mi-obra hace un pedido más por obra.
+  - Tests unit: 399.
 ## 13. Decisiones propuestas para `DECISIONES.md`
 - **N-065** Spec 014, modo automático del 28/12: plan aprobado por delegación con H1–H18 (§8). Las más discutibles:
   - H1: el encargo nace al validarse el anticipo;

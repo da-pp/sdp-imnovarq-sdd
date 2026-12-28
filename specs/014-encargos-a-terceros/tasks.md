@@ -69,19 +69,19 @@
   — archivos: `test/arquitectura/*`, `openapi.json`, `test/e2e/openapi.e2e-spec.ts` — cubre: Constitución II y V
 
 ## Fase 4 — Web
-- [ ] T013 Tipos y librerías puras con tests unit:
+- [x] T013 Tipos y librerías puras con tests unit:
   - `npm run api:generar`;
   - `lib/encargos.ts` y `lib/proveedores.ts`;
   - destinos tus, mensajes de error y perfiles.
   — archivos: `web/lib/*`, `web/tests/unit/encargos.test.ts` — cubre: RF-1–RF-6
-- [ ] T014 Proveedores (`/proveedores`) y, en el presupuesto ENCARGO, el proveedor, el plazo y el plano por partida.
+- [x] T014 Proveedores (`/proveedores`) y, en el presupuesto ENCARGO, el proveedor, el plazo y el plano por partida.
   — archivos: `web/app/(estudio)/proveedores/`, el editor de presupuestos — cubre: RF-1, RF-6, CA-4.1
-- [ ] T015 `/obras/[id]/encargos`:
+- [x] T015 `/obras/[id]/encargos`:
   - entrega (programar, reprogramar, recibir), instalación, hitos, documentos, pagos al proveedor y margen;
   - entregas en el Gantt y en la semana;
   - enlace desde la carpeta.
   — archivos: `web/app/(estudio)/obras/[id]/encargos/`, `web/components/encargos/` — cubre: RF-2–RF-5
-- [ ] T016 Portal `/mi-obra/encargos` (partidas aceptadas, plan, pagado y saldo por moneda, fecha de entrega, documentos) y planos para el contratista en su tarea.
+- [x] T016 Portal `/mi-obra/encargos` (partidas aceptadas, plan, pagado y saldo por moneda, fecha de entrega, documentos) y planos para el contratista en su tarea.
   — archivos: `web/app/(estudio)/mi-obra/encargos/`, la vista de tarea del contratista — cubre: RF-2 (CA-2.3), RF-4 (CA-4.2)
 
 ## Fase 5 — Pulido y verificación
