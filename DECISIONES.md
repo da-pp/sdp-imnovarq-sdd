@@ -335,3 +335,39 @@ Cambios pedidos, convertidos en tareas:
 - **Nota:** la migración `permisos_base_27_12` aplicada en la 009 también alinea permisos de las specs 010, 011, 013 y 015 con `permisos.md` del 27/12. Se hizo en la 009 porque el test de la matriz compara la tabla completa.
 - **Impacto si cambio de opinión:** bajo.
 - **Urgencia:** baja.
+
+### [N-033] Spec 010: plan aprobado por delegación (H1–H24)
+- **Elegí:** el plan de `specs/010-legajos-credencial-pagos-contratistas/plan.md` §8. Las decisiones más discutibles:
+  - H4: los contratistas sin gremios cargados aparecen como candidatos, marcados como no habilitados.
+  - H18: el descuento de anticipos se reparte por tarea.
+  - H20: pagos y anticipos no se anulan; un error se corrige con un anticipo.
+- **Impacto si cambio de opinión:** bajo a medio. **Urgencia:** baja.
+
+### [N-034] Habilitación calculada
+- **Elegí:** la habilitación no se guarda, se calcula. El vencimiento cuenta como vigente hasta ese día inclusive. "Turno hoy" quiere decir una ocupación de hoy en una tarea abierta. Se suman motivos al puerto `HABILITACION_CONTRATISTA` y `habilitacionVerificada` pasa a `true`.
+- **Impacto:** medio (asignación de la 007 y Gantt de la 006).
+
+### [N-035] Pagar tareas aprobadas de una obra cancelada
+- **Elegí:** se pueden pagar, porque el trabajo está aprobado. Cambia `obraPermite('PAGAR')` de la 007. **Impacto:** bajo.
+
+### [N-036] Carpeta de archivos según la entidad
+- **Elegí:** cada entidad tus puede declarar su carpeta: `legajo-<id>` y `pagos-contratistas`. Las de 002 a 009 no cambian. **Impacto:** bajo.
+
+### [N-037] `LegajosPort.alDarDeBaja`
+- **Elegí:** el puerto suma `alDarDeBaja`, que revoca las credenciales dentro de la transacción de la baja (001). El legajo vacío se crea también para los diseñadores. **Impacto:** bajo.
+
+### [N-038] Fixtures con legajo completo
+- **Elegí:** los contratistas de los tests e2e y Playwright nacen con el legajo completo y vigente, salvo que el test pida `legajo: 'ninguno'`. **Impacto en producción:** ninguno.
+
+### [N-039] Datos de la cuenta en el legajo
+- **Elegí:** nombre, apellido y email son los de la cuenta, de solo lectura en el legajo. El teléfono es un solo dato, guardado en `usuarios`. **Impacto:** bajo.
+
+### [N-040] `DISPONIBILIDAD_CONTRATISTA` sigue nulo
+- **Elegí:** dejarlo nulo, porque la 010 no define disponibilidad (vacaciones, licencias). **Impacto:** bajo.
+
+### [N-041] Spec 010: lista de gremios para Administración y foto pública
+- **Contexto:** Administración edita los gremios del legajo, pero `GET /rubros` le da 403, porque el catálogo es solo de la Arquitecta. Además, la foto pública de la credencial daba 500 si el archivo no estaba en el almacenamiento.
+- **Elegí:**
+  - un endpoint de solo lectura `GET /legajos/gremios` (id y nombre de los rubros activos) para Administración y la Arquitecta, sin abrir el permiso del catálogo;
+  - un archivo ausente en el almacenamiento responde 404.
+- **Impacto si cambio de opinión:** bajo.

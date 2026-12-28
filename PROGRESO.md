@@ -7,7 +7,7 @@ El historial anterior (specs 001–008, sesiones nocturnas) está en git: `git l
 | Spec | Estado | Rama | Último paso |
 |---|---|---|---|
 | 009 materiales y entregas | Terminada | `009-materiales-entregas` | 30/30 ✅ verificada y mergeada en main (local) |
-| 010 legajos, credencial, pagos | Pendiente | | |
+| 010 legajos, credencial, pagos | Terminada | `010-legajos-credencial-pagos-contratistas` | 33/33 ✅ verificada y mergeada en main (local) |
 | 011 caja chica | Pendiente | | |
 | 012 gastos del cliente | Pendiente | | |
 | 013 terminaciones y catálogo | Pendiente | | |
