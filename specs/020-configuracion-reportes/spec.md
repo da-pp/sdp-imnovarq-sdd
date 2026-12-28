@@ -91,7 +91,7 @@ Qué ve y qué hace cada perfil en este módulo (detalle global en `.sdd/base/pe
 - **La usan:** todas
 
 ## 10. Preguntas abiertas
-- Ninguna.
+- [NECESITA ACLARACIÓN: ¿cómo se registran los pagos a diseñadores? La 010 hace su legajo pero deja fuera sus pagos (clarificación del 27/12/2026).]
 
 ## Historial de cambios
 | Fecha | Cambio |

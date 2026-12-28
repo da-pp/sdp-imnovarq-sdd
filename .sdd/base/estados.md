@@ -57,10 +57,10 @@ stateDiagram-v2
 **Guardas:**
 - `→ Asignada`: el contratista tiene ART y seguro vigentes y no viola la regla de turnos.
 - Un cambio de fechas o de turno de una tarea `Aceptada` no cambia su estado: se avisa al contratista (spec 007, CA-2.5).
-- `Aceptada → EnCurso`: obra `EnCurso`, materiales entregados (por el puerto de la 009; hasta que exista, no se exige).
+- `Aceptada → EnCurso`: obra `EnCurso` y materiales entregados según la 009: todos los pedidos aprobados `Entregado` (los rechazados no cuentan; sin pedidos por "No necesito materiales" no se exige), o la Arquitecta marcó "Puede iniciar igual" con motivo ante una entrega con faltantes (009 regla 2, CA-4.4).
 - `EnCurso → EnRevision`: al menos una foto.
 - El cliente nunca ve `Rechazada` ni `ConCorrecciones`.
-- `→ Bloqueada`: solo desde `EnCurso`. `Bloqueada → EnCurso` (desbloqueo manual): solo la Arquitecta.
+- `→ Bloqueada`: solo desde `EnCurso`. Hasta la 015, `Bloqueada → EnCurso` (desbloqueo manual) solo la hace la Arquitecta. Con la 015 solo se bloquea por incidencia `Bloqueo de tarea`: vuelve a `EnCurso` cuando la incidencia queda `Resuelta`, y a `Bloqueada` si se reabre (015 regla 4, CA-4.2, CA-4.3).
 - Reasignar: desde cualquier estado entre `Asignada` y `ConCorrecciones`, con la obra `PendienteDeInicio`, `EnCurso` o `Suspendida`.
 - `Cancelada` es final. Las `Aprobada` y `Pagada` no se cancelan.
 
@@ -102,7 +102,7 @@ stateDiagram-v2
 `En tránsito` → `Recibido` / `Con faltantes` (genera reposición o devolución).
 
 ## Incidencia (MVP §9)
-`Abierta` → `En gestión` (Arquitecta asigna responsable) → `Resuelta` (responsable, con foto) → `Cerrada` (Arquitecta). Desde `Resuelta` o `Cerrada` se puede **reabrir** a `En gestión`.
+`Abierta` → `En gestión` (Arquitecta asigna responsable: contratista de la obra, Administración o ella misma) → `Resuelta` (responsable, con foto) → `Cerrada` (Arquitecta). Desde `Resuelta` o `Cerrada` se puede **reabrir** a `En gestión` (Arquitecta). En un `Bloqueo de tarea`, `Resuelta` desbloquea la tarea y reabrir la vuelve a bloquear (spec 015).
 
 ## Observación de diseño (MVP §3.2; spec 008)
 `Pendiente` → `En revisión` (Diseñador) → `Corregido` (Diseñador, también directo desde `Pendiente`, o al publicar una versión que dice resolverla) → `Aprobado` (cliente). Desde `Corregido`, el cliente puede devolverla a `Pendiente` con un comentario (CA-4.3). En un marcador **interno** de la Arquitecta, aprobar y devolver los hace la Arquitecta y el cliente no lo ve. Las observaciones abiertas no impiden aprobar el ambiente y quedan como estaban (H7).
@@ -117,11 +117,11 @@ Cada versión es de **un ambiente** del checklist y hay una sola en curso (`Borr
 ## Ambiente de diseño (spec 008, D-010)
 `Abierto` → `Aprobado` (cliente, al aprobar una versión). `Abierto` → `Excluido` («Sin diseño», Arquitecta, solo sin versiones) → `Abierto` (volver a incluir). `Aprobado` o `Excluido` → `Abierto` al **reabrir** con un adicional aceptado de la obra (Arquitecta, RF-8). El diseño de la obra queda **cerrado** cuando todos los ambientes están aprobados o excluidos y al menos uno aprobado; eso cumple la condición de inicio de la 005 y cierra el chat de diseño.
 
-## Gasto del cliente (MVP §15.1) (propuesta)
-`Por aprobar` (supera el umbral, antes de comprar) → `Aprobado` → `Cargado` · sin ticket: `Pendiente de aceptación` → `Aceptado` / `Rechazado` · `Pagado` al saldarse.
+## Gasto del cliente (MVP §15.1; spec 012)
+`Por aprobar` (supera el umbral, antes de comprar) → `Aprobado` / `Rechazado` (cliente) · `Aprobado` → `Cargado` · sin ticket: `Pendiente de aceptación` → `Aceptado` / `Rechazado` (cliente, motivo) · `Cargado` / `Aceptado` → `Pagado` al saldarse. `Rechazado` es final.
 
-## Gasto de caja chica (MVP §3.4) (propuesta)
-`Cargado` (con recibo) → `Aprobado` (Arquitecta) / `Rechazado` → `Reintegrado` (Administración).
+## Gasto de caja chica (MVP §3.4; spec 011)
+`Cargado` (con recibo) → `Aprobado` (Arquitecta) / `Rechazado` (Arquitecta, motivo; final, no se reenvía) · `Aprobado` → `Reintegrado` (Administración). Todo gasto cargado descuenta del saldo del fondo, también el rechazado.
 
 ## Cambio de CBU (MVP §13.4)
 `Pendiente de confirmación` → `Confirmado` / `Rechazado` (Administración). Hasta confirmarse, los pagos usan el CBU anterior.

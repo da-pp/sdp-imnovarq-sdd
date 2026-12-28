@@ -12,7 +12,7 @@ Alcance: el Diseñador y el Contratista solo ven obras asignadas; el Cliente sol
 |---|:-:|:-:|:-:|:-:|:-:|:-:|---|
 | Cuentas de usuario | L | — | — | L | — | E | Sis da altas, bajas, bloqueos, reseteo de 2FA y pide el modo soporte. Editar es exclusivo de Sis: restricción no editable. El cliente crea su propia cuenta |
 | Contactos adicionales del cliente | E | — | L | L | — | — | Los agrega solo Arq |
-| Legajos (contratistas, diseñadores) | L | — | — | E | P | — | Cont edita teléfono, nombre de fantasía y CBU (CBU queda pendiente de Adm) |
+| Legajos (contratistas, diseñadores) | P | P | — | E | P | — | Cont edita teléfono, nombre de fantasía y CBU (CBU queda pendiente de Adm). Arq lee sin DNI, CUIT, CBU ni fecha de nacimiento; esos datos solo los ven Adm y el titular (spec 010). Dis lee el suyo |
 | Calificación interna de contratistas | E | — | — | — | — | — | |
 | Credencial QR | L | — | — | E | P | — | Cont ve la suya y las de sus ayudantes |
 | Clientes, citas, relevamiento | E | — | P | P | — | — | Cli ve sus propios datos. Adm solo lee la ficha (datos de contacto y fiscales), no citas ni relevamientos |
@@ -32,13 +32,14 @@ Alcance: el Diseñador y el Contratista solo ven obras asignadas; el Cliente sol
 | Pedidos de material | A | — | — | L | E | — | Arq aprueba y compra |
 | Entregas | E | — | P | L | P | — | Cli registra sus compras directas |
 | Pagos a contratistas y anticipos | L | — | — | E | P | — | Cont ve los suyos. "A pagar" (tareas aprobadas sin pagar): Adm y Arq (spec 007) |
-| Caja chica | A | — | — | E | — | — | Sin recibo no se reintegra |
+| Caja chica | A | P | — | E | — | — | Sin recibo no se reintegra. El responsable del fondo (Arq, Adm o Dis) carga gastos; Dis solo ve el fondo del que es responsable (spec 011) |
 | Gastos del cliente (cuenta corriente / fondo) | E | — | A | E | — | — | Cli acepta gastos sin ticket y aprueba los que superan el umbral |
-| Catálogo del estudio y ventas | E | — | P | L | — | — | Cli ve precio de venta, nunca costo ni margen |
-| Encargos a terceros | E | P | A | L | P | — | Dis: planos y especificaciones sin montos. Cont: planos del encargo que instala |
+| Catálogo del estudio y ventas | E | P | P | L | — | — | Cli ve precio de venta, nunca costo ni margen. Dis ve las selecciones de sus obras y la opción elegida, sin precios (spec 013) |
+| Encargos a terceros | E | P | A | P | P | — | Dis: planos y especificaciones sin montos. Cont: planos del encargo que instala. Adm registra pagos al proveedor y ve lo pagado y lo cobrado, sin costo presupuestado ni margen (spec 014) |
+| Proveedores (encargos) | E | — | — | E | — | — | Lista reutilizable del estudio (spec 014) |
 | Adicionales | E | — | A | L | — | — | Cli puede solicitarlos |
-| Incidencias internas | E | — | — | P | P | — | Adm y Cont: las asignadas o abiertas por ellos. Arq puede hacerlas visibles al cliente |
-| Reclamos del cliente | A | — | E | P | P | — | Cli ve los suyos |
+| Incidencias internas | E | — | P | P | P | — | Adm y Cont: las asignadas o abiertas por ellos. Arq puede hacerlas visibles al cliente; Cli ve de las visibles solo tipo, descripción, fotos, estado y fechas, nunca responsable, comentarios internos ni tarea (spec 015) |
+| Reclamos del cliente | A | — | E | P | P | — | Cli ve los suyos, con la misma vista reducida (spec 015) |
 | Acta de entrega y garantía | E | — | A | L | P | — | Cli da conformidad y califica. Cont ve reclamos asignados |
 | Reportes (contador, ingresos/egresos) | L | — | — | E | — | — | |
 | Dashboard global | L | — | — | — | — | — | |

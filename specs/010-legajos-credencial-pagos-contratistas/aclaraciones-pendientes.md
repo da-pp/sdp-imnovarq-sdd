@@ -1,4 +1,4 @@
-# Spec 010: preguntas para `/sdd-clarify` (preparadas el 16/12, sin responder)
+# Spec 010: preguntas para `/sdd-clarify` (preparadas el 16/12; respondidas el 27/12/2026, ver «Clarificaciones (2026-12-27)» en spec.md)
 
 La spec está **En revisión** y sin marcas abiertas. Al leerla junto con lo que ya existe (001, 007), quedan estas dudas. Cada una trae la opción que recomiendo. Nada de esto se aplicó a la spec.
 

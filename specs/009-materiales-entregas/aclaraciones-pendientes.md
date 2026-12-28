@@ -1,4 +1,6 @@
-# Spec 009: preguntas para `/sdd-clarify` (preparadas el 16/12, sin responder)
+# Spec 009: preguntas para `/sdd-clarify` (preparadas el 16/12)
+
+> **Respondidas el 27/12/2026.** El usuario eligió todas las opciones recomendadas y confirmó los cinco supuestos por defecto. Las respuestas ya están en `spec.md`, en «Clarificaciones (2026-12-27)», y la spec quedó aprobada.
 
 La spec está **En revisión** y sin marcas abiertas. Al leerla junto con lo que ya existe (005, 006, 007), quedan estas dudas. Cada una trae la opción que recomiendo. Nada de esto se aplicó a la spec.
 
