@@ -36,7 +36,7 @@ Qué ve y qué hace cada perfil en este módulo (detalle global en `.sdd/base/pe
 2. Bloqueo mueve el cronograma; resolución recalcula.
 3. El cliente nunca ve incidencias internas salvo que la arquitecta lo habilite (regla 9).
 4. Desde esta spec, una tarea solo se bloquea con una incidencia `Bloqueo de tarea`: el bloqueo manual de la 007 (CA-8.3) deja de existir.
-5. La 015 cubre incidencias y reclamos con la obra `Pendiente de inicio`, `En curso` o `Suspendida`. Los reclamos en garantía los habilita la 019 con este mismo circuito.
+5. La 015 cubre incidencias y reclamos con la obra `Pendiente de inicio`, `En curso` o `Suspendida`. Los reclamos en garantía los habilita la 019 con este mismo circuito. **Enmienda (019, 28/12/2026):** con la spec 019 se podrán abrir reclamos con la obra `En garantía` y asignarlos a un contratista habilitado (010) aunque ya no tenga tareas en la obra; se implementa en la 019.
 6. Hasta la spec 018, los avisos van por email y al panel de pendientes; app y push llegan con la 018.
 
 ### RF-1: Abrir una incidencia
@@ -47,7 +47,7 @@ Qué ve y qué hace cada perfil en este módulo (detalle global en `.sdd/base/pe
 - **CA-1.3** El cliente solo puede abrir `Reclamo del cliente`; el contratista, `Bloqueo de tarea`, `Problema técnico` o `Seguridad` sobre su tarea; la arquitecta, todos.
 - **CA-1.4** Nace `Abierta`.
 - **CA-1.5** El cliente no elige criticidad: su reclamo entra como `Media` y la arquitecta la ajusta.
-- **CA-1.6** Dada una obra `Cancelada` o `Finalizada`, entonces no se pueden abrir incidencias (regla 5).
+- **CA-1.6** Dada una obra `Cancelada` o `Finalizada`, entonces no se pueden abrir incidencias (regla 5). Con la 019, una obra `En garantía` admite reclamos en garantía (enmienda de la regla 5).
 
 ### RF-2: Avisos por criticidad
 
@@ -179,3 +179,4 @@ Huecos que resolvió el plan (ver plan §8 y DECISIONES N-076 a N-083):
 | 2026-12-27 | Clarificación con el usuario: fin del bloqueo manual, desbloqueo al resolver, alcance sin garantía, responsables y vista del cliente (reglas 4-6; CA-1.1, 1.2, 1.6, 2.1, 3.1, 4.1-4.4, 6.5; actores) |
 | 2026-12-27 | Spec aprobada por el usuario |
 | 2026-12-28 | Decisiones del plan (§11), delegadas en modo automático | Claude |
+| 2026-12-28 | Enmienda por la 019: reclamos con la obra `En garantía`, asignables a un contratista habilitado aunque ya no tenga tareas en la obra (regla 5, CA-1.6); se implementa en la 019 | Claude |
