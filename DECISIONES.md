@@ -371,3 +371,32 @@ Cambios pedidos, convertidos en tareas:
   - un endpoint de solo lectura `GET /legajos/gremios` (id y nombre de los rubros activos) para Administración y la Arquitecta, sin abrir el permiso del catálogo;
   - un archivo ausente en el almacenamiento responde 404.
 - **Impacto si cambio de opinión:** bajo.
+
+### [N-042] Spec 011: plan aprobado por delegación (H1–H17)
+- **Elegí:** el plan de `specs/011-caja-chica/plan.md` §8. Las decisiones más discutibles:
+  - H3: Administración cambia al responsable.
+  - H6: el reintegro devuelve la suma exacta de los gastos, sin parciales.
+  - H10: la Arquitecta aprueba sus propios gastos cuando es la responsable.
+  - H13: Finalizada y En garantía no admiten cargas nuevas.
+- **Sin resolver:** qué pasa con el saldo positivo al cerrar la obra. Queda visible en la rendición.
+- **Impacto si cambio de opinión:** bajo a medio. **Urgencia:** baja.
+
+### [N-043] Carga de gastos con lectura más control de responsable
+- **Elegí:** cargar gastos pide `caja-chica/LEER` y el servicio exige que quien carga sea el responsable del fondo. No hace falta migración de permisos, porque la matriz no da EDITAR a la Arquitecta ni al Diseñador. Es el mismo patrón que `diseno` (008). **Impacto:** bajo.
+
+### [N-044] Saldo calculado
+- **Elegí:** el saldo no se guarda, se calcula. La advertencia de saldo negativo queda en el gasto (`saldo_tras_carga`). **Impacto:** bajo.
+
+### [N-045] Avisos de caja chica
+- **Elegí:** email al responsable por gasto rechazado y por reintegro registrado. Cargar y aprobar no mandan email: se ven en los pendientes. **Impacto:** bajo.
+
+### [N-046] Archivos de caja chica
+- **Elegí:** carpeta `caja-chica-<obraId>`, fuera de la del cliente. Administración ve los recibos. **Impacto:** bajo.
+
+### [N-047] CSV de la rendición
+- **Elegí:** formato argentino (`;`, coma decimal, BOM), con fórmulas neutralizadas y una fila por movimiento con el saldo acumulado. **Impacto:** bajo.
+
+### [N-048] Búsqueda de clientes: teléfono solo si lo escrito parece un teléfono
+- **Contexto:** la búsqueda de la 002 extraía los dígitos de cualquier texto y los buscaba en el teléfono, así que "Calle 1234" traía clientes con 1234 en el teléfono. Era también la causa de los fallos intermitentes de `clientes-ficha`.
+- **Elegí:** buscar por teléfono solo cuando el texto tiene únicamente dígitos, espacios, `+`, `-` y paréntesis. Lleva su test de regresión.
+- **Impacto:** bajo.
