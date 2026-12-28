@@ -85,7 +85,7 @@
   — archivos: `web/app/(estudio)/mi-obra/encargos/`, la vista de tarea del contratista — cubre: RF-2 (CA-2.3), RF-4 (CA-4.2)
 
 ## Fase 5 — Pulido y verificación
-- [ ] T017 Playwright `encargos.spec.ts` en celular: la Arquitecta crea un proveedor y ve el encargo activado; programa y reprograma la entrega; Administración registra un pago al proveedor y marca un hito; el cliente ve su encargo.
+- [x] T017 Playwright `encargos.spec.ts` en celular: la Arquitecta crea un proveedor y ve el encargo activado; programa y reprograma la entrega; Administración registra un pago al proveedor y marca un hito; el cliente ve su encargo.
   — archivos: `web/tests/encargos.spec.ts` — cubre: RF-1–RF-6
 - [ ] T018 Suite completa (backend unit y e2e, web unit, lint, build, Playwright) y `/sdd-verify`; notas en el plan §12.
   — archivos: `specs/014-encargos-a-terceros/verification.md`, `plan.md` — cubre: todo

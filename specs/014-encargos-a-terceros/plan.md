@@ -677,6 +677,9 @@ Registradas en `DECISIONES.md` (§13) y en la sección "Decisiones del plan" de 
   - El detalle usa la proyección de `GET /obras/{id}/encargos?encargo=`.
   - mi-obra hace un pedido más por obra.
   - Tests unit: 399.
+- **T017:**
+  - Playwright `encargos.spec.ts` pasó 2/2 seguidas; arma los datos con `tests/e2e/encargo-db.mts` (adicional ENCARGO activado por outbox).
+  - El cliente ve la fecha de entrega sin franja horaria (`vistaCliente` manda solo `entregaBase`). La spec no lo define; queda para enmienda.
 ## 13. Decisiones propuestas para `DECISIONES.md`
 - **N-065** Spec 014, modo automático del 28/12: plan aprobado por delegación con H1–H18 (§8). Las más discutibles:
   - H1: el encargo nace al validarse el anticipo;
