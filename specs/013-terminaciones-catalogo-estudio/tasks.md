@@ -6,19 +6,19 @@
 - **Rutas:** `ce/` = `src/modules/catalogo-estudio/` y `te/` = `src/modules/terminaciones/` del backend. `web/` = `sdp-imnovarq-web`. Los e2e están en `test/e2e/` del backend.
 
 ## Fase 1 — Preparación (backend)
-- [ ] T001 Modelo Prisma y migración de la 013 (plan §5):
+- [x] T001 Modelo Prisma y migración de la 013 (plan §5):
   - tablas, enums, CHECK, UNIQUE, índice parcial de la opción recomendada y relaciones inversas;
   - `UPDATE` de permisos de N-060, con `parcial: { CLIENTE: ['APROBAR'] }` en `matriz-base.ts`;
   - aplicar en la base de desarrollo con `migrate deploy` (el diff tiene que quedar vacío).
   — archivos: `prisma/schema.prisma`, `prisma/migrations/…`, `src/modules/permisos/matriz-base.ts` — cubre: RF-1–RF-6, N-060
-- [ ] T002 Base común y esqueleto de los dos módulos:
+- [x] T002 Base común y esqueleto de los dos módulos:
   - códigos de error, `TipoMensaje` y plantillas, acciones de auditoría, variables de entorno de N-063;
   - `CatalogoEstudioPuertosModule`, `CatalogoEstudioModule` y `TerminacionesModule`, con `eventos.ts` y `parametros.ts`, registrados en `app.module.ts`;
   - nombres de controladores únicos (N-056).
   — archivos: `src/common/*`, `notificaciones-basicas/plantillas.ts`, `auditoria/auditoria.service.ts`, `src/config/entorno.ts`, `ce/*.module.ts`, `te/*.module.ts`, `src/app.module.ts` — cubre: RF-1–RF-6
 
 ## Fase 2 — Dominio y tests que fallan
-- [ ] T003 [P] Dominio puro con tests de tabla:
+- [x] T003 [P] Dominio puro con tests de tabla:
   - opciones, margen, recordatorio, lista y estados (de selección, compra, venta, pago y visita);
   - estados de la obra.
   — archivos: `ce/dominio/*`, `te/dominio/*` — cubre: RF-1–RF-6

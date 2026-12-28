@@ -591,7 +591,12 @@ Registradas en `DECISIONES.md` (§13) y en la sección "Decisiones del plan" de 
 - **Ninguna otra.** La migración es aditiva: tablas y enums nuevos, más un `UPDATE` de permisos que solo habilita una acción sobre filas editables y respeta lo que Sis cambió.
 
 ## 12. Notas de implementación
-
+- **T001–T003:**
+  - El margen se expresa en por ciento con 2 decimales ("40.00"). Es null si el precio es 0.
+  - Anular una venta con un pago vivo da `VENTA_CON_COBRO`. Reabrir con la compra avanzada da `TRANSICION_INVALIDA`.
+  - Una opción del catálogo siempre se compra por la vía CATALOGO. Una libre exige vía al salir de Por comprar.
+  - La lista de la visita es `String[]` con NOT NULL dentro del CHECK.
+  - La lista consolidada se ordena por estado, fecha e id.
 ## 13. Decisiones propuestas para `DECISIONES.md`
 - **N-057** Spec 013, modo automático del 28/12: plan aprobado por delegación con H1–H19 (§8). Las más discutibles:
   - H3: las opciones son inmutables; se cancela y se crea otra selección.
