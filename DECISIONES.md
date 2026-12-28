@@ -515,3 +515,53 @@ Cambios pedidos, convertidos en tareas:
 - **Qué pasó:** después de `openapi:exportar` y `touch src/main.ts`, el proceso que atendía en 3001 seguía con el `dist` anterior. La salud daba 200, pero faltaban rutas nuevas. Además, al parar la tarea en segundo plano quedaba huérfano el watcher de Nest.
 - **Elegí:** además de la salud, comprobar que una ruta nueva responda 401 y no 404. Si responde 404, parar la tarea y matar su árbol de procesos (solo el propio) antes de volver a levantar `npm run start:dev`.
 - **Impacto:** bajo.
+
+### [N-076] Spec 015: plan aprobado por delegación (H1–H19)
+- **Elegí:** el plan de `specs/015-incidencias/plan.md` §8. Las decisiones más discutibles:
+  - H2: Administración no abre incidencias.
+  - H5: el bloqueo de la tarea es inmediato al abrir.
+  - H7: reabrir un bloqueo exige la tarea en curso.
+  - H9: la gestión sigue con la obra cancelada.
+  - H13: suspender en un paso es un enlace autenticado.
+  - H18: Administración ve las fotos de sus incidencias.
+- **Sin resolver:**
+  - no hay estado "Descartada";
+  - no hay comentarios sueltos;
+  - la franja de silencio llega con la 018;
+  - los reclamos en garantía son de la 019.
+- **Impacto si cambio de opinión:** medio. **Urgencia:** baja.
+
+### [N-077] Fin del bloqueo manual de tareas (regla 4)
+- **Elegí:**
+  - Se borran `POST /tareas/{id}/bloquear` y `/desbloquear`.
+  - La incidencia bloquea y desbloquea por el puerto `BLOQUEO_TAREAS` de tareas, en su misma transacción. Reutiliza `bloqueos_tarea` (con FK a incidencias), los eventos `tareas.bloqueada` y `tareas.desbloqueada` y el barrido de horas perdidas.
+  - Se borra el puerto nulo `INCIDENCIAS_TAREA`.
+  - Los bloqueos manuales abiertos se convierten en incidencias En gestión por SQL en la migración (CA-4.4).
+- **Impacto:** medio.
+
+### [N-078] Permisos de la 015 sin migración
+- **Elegí:** el estudio y el contratista usan `incidencias-internas`, y el cliente `reclamos-cliente`, cada uno con sus rutas y controladores. El contacto Completo suma `reclamos-cliente/EDITAR`. Administración no abre incidencias. **Impacto:** bajo.
+
+### [N-079] Fotos de incidencias
+- **Elegí:** tus `incidencia-foto` y `reclamo-foto`, con `entidadId` = obra, el id que genera el cliente y sin EXIF; se referencian en el alta o en la resolución (de 1 a 10).
+- **Excepción acotada a la Constitución II:** Administración ve solo las fotos de las incidencias que tiene asignadas.
+- **Impacto:** bajo.
+
+### [N-080] Resolver y reabrir un bloqueo
+- **Elegí:** resolver desbloquea solo si el bloqueo de esa incidencia sigue abierto. Reabrir un bloqueo exige la tarea En curso y la obra En curso; si no, da 409. **Impacto:** bajo.
+
+### [N-081] Avisos de la 015, por email hasta la 018
+- **Elegí:**
+  - Crítica y Alta: a la Arquitecta; la Crítica lleva un enlace autenticado para suspender en un paso.
+  - Asignar y reabrir: al responsable.
+  - Resolver: a la Arquitecta.
+  - Cerrar un reclamo del cliente: al titular.
+  - Media y Baja: solo en la bandeja y en el contador.
+  - Sin el aviso de "tarea bloqueada" de la 007 cuando el bloqueo viene de una incidencia.
+- **Impacto:** bajo.
+
+### [N-082] Adicional desde una incidencia
+- **Elegí:** un presupuesto OBRA en BORRADOR por incidencia, idempotente, creado por el puerto `ADICIONAL_INCIDENCIA` de presupuestos. Resuelve la parte de D-026 "crear adicionales desde una incidencia". **Impacto:** bajo.
+
+### [N-083] Parámetros de la 015
+- **Elegí:** `INCIDENCIAS_FOTO_MAX_BYTES` por variable de entorno hasta la 020, y 10 fotos por evento en el código. **Impacto:** bajo.
