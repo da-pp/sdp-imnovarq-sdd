@@ -72,18 +72,18 @@
   — archivos: `test/arquitectura/serializadores.spec.ts`, `openapi.json` — cubre: Constitución II y V
 
 ## Fase 4 — Web
-- [ ] T014 Tipos y librería pura con tests unit:
+- [x] T014 Tipos y librería pura con tests unit:
   - `npm run api:generar`;
   - `lib/gastos-cliente.ts` y su test unit;
   - destinos en `lib/subidas.ts` y mensajes de error.
   — archivos: `web/lib/*`, `web/tests/unit/gastos-cliente.test.ts` — cubre: RF-1–RF-7
-- [ ] T015 Estudio:
+- [x] T015 Estudio:
   - `/obras/[id]/gastos`: configurar la cuenta, cargar un gasto con ticket, pedir aprobación, saldo e historial;
   - enlace desde la carpeta de la obra;
   - en el panel de cobros, validar o rechazar comprobantes, pago manual y devolución;
   - "Paga el cliente" con solicitud en el formulario de compra de la 009.
   — archivos: `web/app/(estudio)/obras/[id]/gastos/`, `web/components/gastos-cliente/`, panel de cobros, formulario de compra — cubre: RF-1, RF-2, RF-3, RF-4, RF-5, RF-7
-- [ ] T016 Portal del cliente `/mi-obra/gastos`:
+- [x] T016 Portal del cliente `/mi-obra/gastos`:
   - saldo por moneda con su sentido;
   - gastos con ticket;
   - aceptar o rechazar y aprobar solicitudes con Deslizar;
