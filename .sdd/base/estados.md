@@ -221,3 +221,10 @@ stateDiagram-v2
 `Activo → Baja`. La da Administración. Es final y revoca la credencial del ayudante.
 
 El pago a un contratista no tiene estados y no se modifica.
+
+## Terminaciones y catálogo del estudio (spec 013)
+- **Selección de terminaciones (spec 013):** `Abierta` → `Elegida` (cliente o contacto Completo; también vencida) / `Cancelada` (Arquitecta, motivo; final). `Elegida` → `Abierta` al **reabrir** (Arquitecta, motivo; solo con la compra Por comprar y la venta sin pagos; anula la venta). Cada transición queda en el historial.
+- **Compra de la elección (spec 013):** `Por comprar` → `Comprado` → `Entregado` (Arquitecta, con la vía: estudio, cuenta del cliente, compra directa o catálogo). Solo hacia adelante.
+- **Venta del catálogo (spec 013):** `Por cobrar` → `Cobrada` (al validarse su pago) / `Anulada` (al reabrir la selección, sin pagos).
+- **Pago de una venta (spec 013):** `Subido` → `Validado` (Administración; recibo `REC`) / `Rechazado` (motivo). Hay un solo pago vivo por venta. El pago manual nace `Validado`.
+- **Visita de compras (spec 013):** `Agendada` → `Cancelada` (Arquitecta, motivo). Modificarla la mantiene `Agendada` y rearma el recordatorio.
