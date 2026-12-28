@@ -6,20 +6,20 @@
 - **Rutas:** `cc/` = `src/modules/caja-chica/` del backend. `web/` = `sdp-imnovarq-web`. Los e2e están en `test/e2e/` del backend.
 
 ## Fase 1 — Preparación (backend)
-- [ ] T001 Modelo Prisma y migración `20261228050000_caja_chica`:
+- [x] T001 Modelo Prisma y migración `20261228050000_caja_chica`:
   - enum y las 4 tablas del plan §5, con CHECK, UNIQUE e índices;
   - relaciones inversas en `Obra`, `Usuario` y `Archivo`;
   - aplicar en la base de desarrollo.
   — archivos: `prisma/schema.prisma`, `prisma/migrations/…` — cubre: RF-1–RF-5
-- [ ] T002 Base común y esqueleto:
+- [x] T002 Base común y esqueleto:
   - códigos de error, `TipoMensaje` y las dos plantillas, acciones de auditoría, `CAJA_CHICA_ARCHIVO_MAX_BYTES`;
   - `CajaChicaModule` con `eventos.ts` y `parametros.ts`, registrado en `app.module.ts`.
   — archivos: `src/common/errores/codigos.ts`, `src/common/puertos.ts`, `notificaciones-basicas/plantillas.ts`, `auditoria/auditoria.service.ts`, `src/config/entorno.ts`, `cc/caja-chica.module.ts`, `src/app.module.ts` — cubre: RF-1–RF-5
 
 ## Fase 2 — Dominio y tests que fallan
-- [ ] T003 [P] Dominio puro con tests de tabla: `saldo.ts`, `estados.ts`, `csv.ts`, `obra.ts`.
+- [x] T003 [P] Dominio puro con tests de tabla: `saldo.ts`, `estados.ts`, `csv.ts`, `obra.ts`.
   — archivos: `cc/dominio/*` — cubre: RF-3, RF-5, reglas 3 y 4
-- [ ] T004 [P] Apoyo e2e `test/e2e/apoyo/caja-chica.ts` y e2e `caja-chica-fondos`:
+- [x] T004 [P] Apoyo e2e `test/e2e/apoyo/caja-chica.ts` y e2e `caja-chica-fondos`:
   - alta con comprobante;
   - responsable inválido 422;
   - segundo fondo 409 `FONDO_EXISTENTE` y alta simultánea;
@@ -48,9 +48,9 @@
   — archivos: `test/e2e/caja-chica-rendicion.e2e-spec.ts`, `test/e2e/caja-chica-visibilidad.e2e-spec.ts` — cubre: RF-5, regla 2
 
 ## Fase 3 — Núcleo (backend)
-- [ ] T008 `acceso.ts`, `transiciones.ts` (obra `FOR SHARE`, fondo y gastos `FOR UPDATE`), `vistas.ts`, `respuestas.ts`, `esquemas.ts`, registros tus `caja-chica-recibo` y `caja-chica-comprobante` con carpeta propia.
+- [x] T008 `acceso.ts`, `transiciones.ts` (obra `FOR SHARE`, fondo y gastos `FOR UPDATE`), `vistas.ts`, `respuestas.ts`, `esquemas.ts`, registros tus `caja-chica-recibo` y `caja-chica-comprobante` con carpeta propia.
   — archivos: `cc/acceso.ts`, `cc/transiciones.ts`, `cc/vistas.ts`, `cc/respuestas.ts`, `cc/esquemas.ts`, `cc/archivos/registro.ts` — cubre: RF-1–RF-5
-- [ ] T009 Fondos: asignar, ampliar, cambiar responsable, responsables posibles, lista, rendición, CSV, comprobantes.
+- [x] T009 Fondos: asignar, ampliar, cambiar responsable, responsables posibles, lista, rendición, CSV, comprobantes.
   — archivos: `cc/fondos/` — cubre: RF-1, RF-5
 - [ ] T010 Gastos: cargar, aprobar, rechazar, pendientes, recibo.
   — archivos: `cc/gastos/` — cubre: RF-2, RF-3
