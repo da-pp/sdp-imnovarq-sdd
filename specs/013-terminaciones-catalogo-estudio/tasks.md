@@ -95,6 +95,16 @@
   — archivos: `web/tests/terminaciones.spec.ts` — cubre: RF-1–RF-6
 - [ ] T018 Suite completa (backend unit y e2e, web unit, lint, build, Playwright) y `/sdd-verify`; notas en el plan §12.
   — archivos: `specs/013-terminaciones-catalogo-estudio/verification.md`, `plan.md` — cubre: todo
+- [ ] T019 Ajustes de la verificación:
+  - **M1:** la lista consolidada también en la pestaña Materiales para la Arquitecta.
+  - **M2:** comentar exige `catalogo-estudio-ventas/APROBAR` para el cliente.
+  - **M3:** terminaciones lee el catálogo solo por el puerto (productos y fotos). `ArchivoInvalido422` pasa a `common`. Un test de arquitectura permite importar del catálogo solo `puertos/` y `dominio/`.
+  - **L1:** reabrir con la venta cobrada da `VENTA_CON_COBRO`.
+  - **L2:** e2e de reabrir y pagar a la vez.
+  - **L5:** `alConectar` no publica visitas de obras canceladas.
+  - **L7:** reabrir exige obra con movimiento.
+  - **L8:** la agenda avisa si fallan las visitas.
+  — archivos: `te/`, `ce/puertos/`, `ce/dominio/estados.ts`, `src/common/`, `google-calendar`, `test/arquitectura/`, `test/e2e/terminaciones-*`, `test/e2e/catalogo-estudio-ventas`, `web/components/materiales/materiales-obra.tsx`, `web/app/(estudio)/agenda/agenda.tsx` — cubre: CA-6.1, regla 2, N-060, H5, H11
 
 ## Matriz de trazabilidad
 | Requisito | Tareas | Tests |
