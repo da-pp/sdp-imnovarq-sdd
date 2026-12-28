@@ -128,7 +128,7 @@
   — archivos: `web/components/cabecera.tsx`, `web/lib/perfiles.ts`, `web/app/(estudio)/obras/[id]/cronograma/*`, `web/components/obras/galeria.tsx` — cubre: CA-1.5, 5.3
 
 ## Fase 5 — Pulido y verificación
-- [ ] T031 Playwright `legajos.spec.ts` en celular: Administración completa un legajo y sube un documento; el contratista ve su credencial y la pública; Administración paga con anticipo; el contratista ve mis cobros; la Arquitecta ve el aviso de legajo incompleto.
+- [x] T031 Playwright `legajos.spec.ts` en celular: Administración completa un legajo y sube un documento; el contratista ve su credencial y la pública; Administración paga con anticipo; el contratista ve mis cobros; la Arquitecta ve el aviso de legajo incompleto.
   — archivos: `web/tests/legajos.spec.ts` — cubre: RF-1, RF-6, RF-7, RF-8, RF-10, CA-1.5
 - [ ] T032 Suite completa (backend unit y e2e, web unit, lint, build, Playwright) y `/sdd-verify`; notas en el plan §12.
   — archivos: `specs/010-…/verification.md`, `plan.md` — cubre: todo
