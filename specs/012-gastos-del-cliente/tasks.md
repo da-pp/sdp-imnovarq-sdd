@@ -6,18 +6,18 @@
 - **Rutas:** `gc/` = `src/modules/gastos-cliente/` del backend. `web/` = `sdp-imnovarq-web`. Los e2e están en `test/e2e/` del backend.
 
 ## Fase 1 — Preparación (backend)
-- [ ] T001 Modelo Prisma y migración `20261228060000_gastos_cliente`:
+- [x] T001 Modelo Prisma y migración `20261228060000_gastos_cliente`:
   - enums y las 5 tablas del plan §5, con CHECK, UNIQUE e índices;
   - relaciones inversas en `Obra`, `CompraMaterial`, `Usuario` y `Archivo`;
   - aplicar en la base de desarrollo con `migrate deploy` (el diff tiene que quedar vacío).
   — archivos: `prisma/schema.prisma`, `prisma/migrations/…` — cubre: RF-1–RF-7
-- [ ] T002 Base común y esqueleto:
+- [x] T002 Base común y esqueleto:
   - códigos de error, `TipoMensaje` y plantillas, acciones de auditoría, variables de entorno (N-054);
   - `GastosClientePuertosModule` (con `ParametrosGastosCliente`) y `GastosClienteModule` con `eventos.ts`, registrados en `app.module.ts`.
   — archivos: `src/common/errores/codigos.ts`, `src/common/puertos.ts`, `notificaciones-basicas/plantillas.ts`, `auditoria/auditoria.service.ts`, `src/config/entorno.ts`, `gc/*.module.ts`, `gc/parametros.ts`, `src/app.module.ts` — cubre: RF-1–RF-7, regla 6
 
 ## Fase 2 — Dominio y tests que fallan
-- [ ] T003 [P] Dominio puro con tests de tabla:
+- [x] T003 [P] Dominio puro con tests de tabla:
   - `saldo.ts`: `resumen`, `imputar` y `aLiquidar`;
   - `parametros.ts`: umbral, mínimo, `superaUmbral` estricto y `cruzoMinimo`;
   - `estados.ts`: las tres máquinas;

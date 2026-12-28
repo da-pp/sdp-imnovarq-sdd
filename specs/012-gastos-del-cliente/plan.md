@@ -251,7 +251,7 @@ Los montos van y vuelven como texto con dos decimales.
 
 **`POST …/gastos`, paso a paso** (una transacción):
 1. Obra con `FOR SHARE`, en `ESTADOS_CON_MOVIMIENTO` (H11); cuenta con `FOR UPDATE`.
-2. Si viene `solicitudId`: tiene que ser de esa cuenta, estar APROBADA y no tener gasto (422 `SOLICITUD_INVALIDA`). Si no viene y `superaUmbral(monto, umbralDe(cuenta))`: 409 `APROBACION_PREVIA_REQUERIDA` con `detalle: {umbral, moneda}` (CA-3.1). El monto puede diferir del estimado (CA-3.2).
+2. Si viene `solicitudId`: tiene que ser de esa cuenta, estar APROBADA y no tener gasto (422 `SOLICITUD_GASTO_INVALIDA`). Si no viene y `superaUmbral(monto, umbralDe(cuenta))`: 409 `APROBACION_PREVIA_REQUERIDA` con `detalle: {umbral, moneda}` (CA-3.1). El monto puede diferir del estimado (CA-3.2).
 3. Con `ticketId` (`exigirTicket`: entidad, obra y subido por `u`, sin usar; si no, 422 `COMPROBANTE_INVALIDO`): queda CARGADO con `computable_en = ahora` (CA-2.2).
 4. Sin `ticketId`: queda PENDIENTE_ACEPTACION, sin sumar (CA-2.3), con outbox `gasto-por-aceptar`. Si vino de una solicitud aprobada sin ticket, igual queda pendiente (H2).
 5. `reimputar` (imputación y aviso de reposición).
@@ -290,7 +290,7 @@ Los montos van y vuelven como texto con dos decimales.
 
 **`cargarCompra`, paso a paso.** Se llama solo si `paga = CLIENTE`:
 1. Cuenta `(obraId, moneda)` con `FOR UPDATE`; si no existe, 422 `CUENTA_CLIENTE_SIN_CONFIGURAR` (H1).
-2. Si viene `solicitudId`, la valida (422 `SOLICITUD_INVALIDA`). Si no viene y el monto supera el umbral, 409 `APROBACION_PREVIA_REQUERIDA`.
+2. Si viene `solicitudId`, la valida (422 `SOLICITUD_GASTO_INVALIDA`). Si no viene y el monto supera el umbral, 409 `APROBACION_PREVIA_REQUERIDA`.
 3. Crea el gasto CARGADO con `origen = COMPRA_MATERIAL`, `compra_id`, `concepto = "Materiales: " + materiales de los pedidos` (truncado a 200; sin tareas ni contratistas), `proveedor` y `fecha` de hoy, y `a_nombre_de = null` (H14).
 4. `reimputar`.
 5. Auditoría `GASTOS_CLIENTE_GASTO_CARGADO` con `origen`.
@@ -345,7 +345,7 @@ Los destinatarios del cliente se arman con H10. Si quien recibe el aviso es quie
 - `SALDO_NO_CERO` 409: "Para cambiar la modalidad, el saldo tiene que estar en cero".
 - `CUENTA_CLIENTE_SIN_CONFIGURAR` 422: "Configurá la cuenta del cliente en esa moneda".
 - `APROBACION_PREVIA_REQUERIDA` 409: "Supera el umbral: hace falta la aprobación previa del cliente".
-- `SOLICITUD_INVALIDA` 422.
+- `SOLICITUD_GASTO_INVALIDA` 422.
 - `CUENTA_MODIFICADA` 409, `SOLICITUD_MODIFICADA` 409, `MOVIMIENTO_MODIFICADO` 409.
 - `DEVOLUCION_SUPERA_SALDO` 422.
 
@@ -490,7 +490,7 @@ Registradas en `DECISIONES.md` (§13) y en la sección "Decisiones del plan" de 
 - **Ninguna otra.** La migración es puramente aditiva (tablas y enums nuevos; sin cambios en tablas existentes ni en la matriz de permisos).
 
 ## 12. Notas de implementación
-_(Vacío: se completa durante la implementación.)_
+- **T001–T003:** el error 422 de solicitud se llama `SOLICITUD_GASTO_INVALIDA` (`SOLICITUD_INVALIDA` ya era el 400 genérico). En el resumen, `porAceptar`, `porAprobar` y `porValidar` son cantidades. `imputar` corta en el primer gasto que no entra, sin saltear. `cruzoMinimo` con mínimo 0 avisa al pasar a negativo. `obra.ts` suma `admiteDevolucion` (incluye Finalizada).
 
 ## 13. Decisiones propuestas para `DECISIONES.md`
 - **N-049** Spec 012, modo automático del 28/12: plan aprobado por delegación con H1–H16 (§8). Las más discutibles:
