@@ -12,7 +12,7 @@ El historial anterior (specs 001–008, sesiones nocturnas) está en git: `git l
 | 012 gastos del cliente | Terminada | `012-gastos-del-cliente` | 19/19 ✅ verificada y mergeada en main (local) |
 | 013 terminaciones y catálogo | Terminada | `013-terminaciones-catalogo-estudio` | 19/19 ✅ verificada y mergeada en main (local) |
 | 014 encargos a terceros | Hecha (merge local) | `014-encargos-a-terceros` | 19/19 |
-| 015 incidencias | En curso (tareas) | `015-incidencias` | |
+| 015 incidencias | En curso (implementación) | `015-incidencias` | 0/15 |
 
 ## En curso
 - 009: tasks.md aprobado (delegado); implementación desde T001.
