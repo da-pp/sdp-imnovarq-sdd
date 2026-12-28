@@ -43,9 +43,9 @@
   — archivos: `test/e2e/terminaciones-lista-compras.e2e-spec.ts`, `test/e2e/terminaciones-visibilidad.e2e-spec.ts`, `test/e2e/terminaciones-migracion.e2e-spec.ts` — cubre: RF-2 (CA-2.3–CA-2.5), RF-6, regla 5, N-060
 
 ## Fase 3 — Núcleo (backend)
-- [ ] T008 Catálogo del estudio: `acceso.ts`, `vistas.ts`, `respuestas.ts`, `esquemas.ts`, registro tus de fotos de producto y `productos/`.
+- [x] T008 Catálogo del estudio: `acceso.ts`, `vistas.ts`, `respuestas.ts`, `esquemas.ts`, registro tus de fotos de producto y `productos/`.
   — archivos: `ce/` — cubre: RF-3
-- [ ] T009 Ventas y pagos:
+- [x] T009 Ventas y pagos:
   - `ventas/`, con pago, validación con REC, rechazo y pago manual;
   - recibo PDF por outbox con su consumidor, y avisos;
   - puerto `VENTAS_CATALOGO` real.
