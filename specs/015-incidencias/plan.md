@@ -596,6 +596,13 @@ Se espera la ventana del límite, se limpia `limite:*` en Redis y se restauran l
   - Reabrir limpia `resueltaEn` y `cerradaEn`.
   - Hay un tope de 20 fotos sin usar por usuario, obra y entidad.
   - Se borraron las rutas `bloquear` y `desbloquear` de tareas.
+- **T009 y T010:**
+  - El aviso de reclamo cerrado respeta la preferencia `AVANCES_OBRA` del titular.
+  - El adicional no sube la `version` de la incidencia; la dirección sale de la ficha, o del presupuesto de origen si no hay ficha.
+  - El consumidor de avisos no reintenta un email fallido (solo deja un warn), como en las specs anteriores.
+  - El test de independencia admite, como excepciones explícitas, `obras/acceso`, `obras.module` y `tareas-puertos.module`.
+  - `openapi.json` regenerado.
+  - E2e del área: 297/297.
 ## 13. Decisiones propuestas para `DECISIONES.md`
 - **N-076** Spec 015, modo automático del 28/12: plan aprobado por delegación con H1–H19 (§8). Las más discutibles:
 - H2: Administración no abre;

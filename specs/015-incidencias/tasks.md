@@ -54,12 +54,12 @@
   - borrar el bloqueo manual de la 007 y el puerto nulo `INCIDENCIAS_TAREA`;
   - sin el aviso de "tarea bloqueada" para bloqueos por incidencia.
   — archivos: `in/incidencias/`, `in/transiciones.ts`, `src/modules/tareas/` — cubre: RF-3, RF-4, regla 4
-- [ ] T009 Avisos y adicional:
+- [x] T009 Avisos y adicional:
   - consumidor `incidencias-avisos`, con el enlace de suspensión en un paso;
   - `POST /incidencias/{id}/adicional` con el puerto `ADICIONAL_INCIDENCIA` de presupuestos;
   - contactos externos.
   — archivos: `in/avisos/`, `src/modules/presupuestos/puertos/` — cubre: RF-2, RF-5
-- [ ] T010 Arquitectura y contrato:
+- [x] T010 Arquitectura y contrato:
   - `serializadores.spec`, test de independencia de módulos y exclusiones en `openapi.e2e` (rutas borradas);
   - exportar `openapi.json`, `touch src/main.ts`, y comprobar la salud y una ruta nueva (N-056, N-074);
   - e2e de openapi, contrato, permisos y tareas.
