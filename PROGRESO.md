@@ -7,7 +7,7 @@ El historial anterior (specs 001–008, sesiones nocturnas) está en git: `git l
 | Spec | Estado | Rama | Último paso |
 |---|---|---|---|
 | 009 materiales y entregas | Terminada | `009-materiales-entregas` | 30/30 ✅ verificada y mergeada en main (local) |
-| 010 legajos, credencial, pagos | En curso (implementación) | `010-legajos-credencial-pagos-contratistas` | 28/32; sigue la web de pagos y la integración (T029, T030) |
+| 010 legajos, credencial, pagos | En curso (implementación) | `010-legajos-credencial-pagos-contratistas` | 30/32; sigue Playwright (T031) y verificación (T032) |
 | 011 caja chica | Pendiente | | |
 | 012 gastos del cliente | Pendiente | | |
 | 013 terminaciones y catálogo | Pendiente | | |
