@@ -230,6 +230,6 @@ El pago a un contratista no tiene estados y no se modifica.
 - **Visita de compras (spec 013):** `Agendada` → `Cancelada` (Arquitecta, motivo). Modificarla la mantiene `Agendada` y rearma el recordatorio.
 
 ## Encargos a terceros (spec 014)
-- **Encargo a terceros (spec 014):** nace `En fabricación` al validarse el anticipo (fecha estimada calculada). `En fabricación` → `En fabricación` al **reprogramar** la entrega (Arquitecta o Administración, motivo; queda en el historial con fecha anterior y nueva). `En fabricación` → `Entregado` (Arquitecta o Administración; fecha de recepción ≤ hoy). Con la obra Cancelada no se reprograma ni se recibe.
+- **Encargo a terceros (spec 014):** nace `En fabricación` al validarse el anticipo (fecha estimada calculada). `En fabricación` → `En fabricación` al **reprogramar** la entrega (Arquitecta o Administración, motivo; queda en el historial con fecha anterior y nueva). `En fabricación` → `Entregado` (Arquitecta o Administración; fecha de recepción ≤ hoy). Solo se reprograma con la obra Pendiente de inicio, En curso o Suspendida. Con la obra Cancelada no se recibe.
 - **Pago al proveedor (spec 014):** `Registrado` → `Anulado` (Administración, motivo). No se borra.
 - **Proveedor (spec 014):** `Activo` ↔ `Inactivo` (Arquitecta o Administración). Se borra solo si nunca se usó.

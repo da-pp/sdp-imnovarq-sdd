@@ -679,6 +679,8 @@ Registradas en `DECISIONES.md` (§13) y en la sección "Decisiones del plan" de 
   - Tests unit: 399.
 - **T017:**
   - Playwright `encargos.spec.ts` pasó 2/2 seguidas; arma los datos con `tests/e2e/encargo-db.mts` (adicional ENCARGO activado por outbox).
+  - **Verificación (R4):** la regla del día siguiente salta sábado y domingo fijos, no el turno S del motor. Se mantiene, como dice el §7: viernes → lunes. Ver N-075.
+  - **Verificación (R5):** no hay consumidor google de `entrega-recibida` (el puerto no renombra eventos); corrige la tabla del §6.9. Con la obra cancelada, el evento de Google queda publicado, igual que en la 009.
   - El cliente ve la fecha de entrega sin franja horaria (`vistaCliente` manda solo `entregaBase`). La spec no lo define; queda para enmienda.
 ## 13. Decisiones propuestas para `DECISIONES.md`
 - **N-065** Spec 014, modo automático del 28/12: plan aprobado por delegación con H1–H18 (§8). Las más discutibles:

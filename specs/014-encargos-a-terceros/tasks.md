@@ -87,8 +87,16 @@
 ## Fase 5 — Pulido y verificación
 - [x] T017 Playwright `encargos.spec.ts` en celular: la Arquitecta crea un proveedor y ve el encargo activado; programa y reprograma la entrega; Administración registra un pago al proveedor y marca un hito; el cliente ve su encargo.
   — archivos: `web/tests/encargos.spec.ts` — cubre: RF-1–RF-6
-- [ ] T018 Suite completa (backend unit y e2e, web unit, lint, build, Playwright) y `/sdd-verify`; notas en el plan §12.
+- [x] T018 Suite completa (backend unit y e2e, web unit, lint, build, Playwright) y `/sdd-verify`; notas en el plan §12.
   — archivos: `specs/014-encargos-a-terceros/verification.md`, `plan.md` — cubre: todo
+- [ ] T019 Correcciones de la verificación (R1–R3, R6–R8):
+  - **R1:** reconciliación periódica de encargos no activados.
+  - **R2:** las carreras sobre índices únicos responden 409/422, no 500; no se vincula a mano una tarea de partida de otro encargo.
+  - **R3:** e2e con feriado y con la activación antes de generar el cronograma.
+  - **R6:** no se activa con la obra cancelada, y una fecha fija pasada queda "a confirmar".
+  - **R7:** esquema `EncargoAdministracion`.
+  - **R8 (web):** error visible en mis encargos.
+  — archivos: `en/activacion/`, `en/encargos/`, `en/documentos/`, `en/pagos/`, `en/respuestas.ts`, `test/e2e/encargos-*`, `web/app/(estudio)/mi-obra/encargos/` — cubre: RF-2, RF-3, RF-4, RF-5, Constitución II
 
 ## Matriz de trazabilidad
 | Requisito | Tareas | Tests |
