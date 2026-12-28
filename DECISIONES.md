@@ -364,3 +364,10 @@ Cambios pedidos, convertidos en tareas:
 
 ### [N-040] `DISPONIBILIDAD_CONTRATISTA` sigue nulo
 - **Elegí:** dejarlo nulo, porque la 010 no define disponibilidad (vacaciones, licencias). **Impacto:** bajo.
+
+### [N-041] Spec 010: lista de gremios para Administración y foto pública
+- **Contexto:** Administración edita los gremios del legajo, pero `GET /rubros` le da 403, porque el catálogo es solo de la Arquitecta. Además, la foto pública de la credencial daba 500 si el archivo no estaba en el almacenamiento.
+- **Elegí:**
+  - un endpoint de solo lectura `GET /legajos/gremios` (id y nombre de los rubros activos) para Administración y la Arquitecta, sin abrir el permiso del catálogo;
+  - un archivo ausente en el almacenamiento responde 404.
+- **Impacto si cambio de opinión:** bajo.
