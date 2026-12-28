@@ -70,7 +70,7 @@
   - anticipo con su validación;
   - mis cobros por tarea.
   — archivos: `test/e2e/pagos-contratistas.e2e-spec.ts`, `test/e2e/mis-cobros.e2e-spec.ts` — cubre: RF-8, RF-9, RF-10, regla 2, regla 6
-- [ ] T015 [P] e2e `legajos-visibilidad`: seis perfiles y contacto; recorrido profundo del JSON buscando claves y valores sensibles; auditoría, outbox, notificador y log sin datos sensibles; la Arquitecta ve la calificación y los demás no.
+- [x] T015 [P] e2e `legajos-visibilidad`: seis perfiles y contacto; recorrido profundo del JSON buscando claves y valores sensibles; auditoría, outbox, notificador y log sin datos sensibles; la Arquitecta ve la calificación y los demás no.
   — archivos: `test/e2e/legajos-visibilidad.e2e-spec.ts` — cubre: CA-1.7, 5.2, regla 5
 
 ## Fase 3 — Núcleo (backend)
@@ -106,7 +106,7 @@
   — archivos: `pag/pagos/`, `pag/archivos/`, `pag/avisos/`, `tareas/dominio/estados.ts` — cubre: RF-8, H19
 - [x] T024 Anticipos (alta, lista, comprobante) y mis cobros.
   — archivos: `pag/anticipos/`, `pag/mis-cobros/` — cubre: RF-9, RF-10
-- [ ] T025 Arquitectura y contrato: `serializadores.spec` suma los módulos nuevos; exportar `openapi.json`; e2e de openapi y permisos.
+- [x] T025 Arquitectura y contrato: `serializadores.spec` suma los módulos nuevos; exportar `openapi.json`; e2e de openapi y permisos.
   — archivos: `test/arquitectura/serializadores.spec.ts`, `openapi.json` — cubre: Constitución II y V
 
 ## Fase 4 — Web
