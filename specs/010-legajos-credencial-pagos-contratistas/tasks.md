@@ -6,19 +6,19 @@
 - **Rutas:** `leg/` = `src/modules/legajos/` y `pag/` = `src/modules/pagos-contratistas/` del backend. `web/` = `sdp-imnovarq-web`. Los e2e están en `test/e2e/` del backend.
 
 ## Fase 1 — Preparación (backend)
-- [ ] T001 Modelo Prisma y migración `legajos_credencial_pagos`:
+- [x] T001 Modelo Prisma y migración `legajos_credencial_pagos`:
   - enums y las tablas de plan §5, con CHECK, únicos parciales e índices;
   - INSERT de legajos vacíos para las cuentas de contratistas y diseñadores que ya existen;
   - aplicar en la base de desarrollo.
   — archivos: `prisma/schema.prisma`, `prisma/migrations/…` — cubre: RF-1–RF-10
-- [ ] T002 Base común:
+- [x] T002 Base común:
   - códigos de error nuevos, `TipoMensaje` y plantillas de email, acciones de auditoría;
   - `enmascararCbu` y `common/validacion/cbu.ts` (CBU y alias), con tests de tabla;
   - variables `LEGAJOS_*` y `.env.example`.
   — archivos: `src/common/errores/codigos.ts`, `src/common/puertos.ts`, `notificaciones-basicas/plantillas.ts`, `auditoria/auditoria.service.ts`, `src/common/privacidad/enmascarar.ts`, `src/common/validacion/cbu.ts`, `src/config/entorno.ts` — cubre: CA-1.1b, regla 5
-- [ ] T003 `archivos`: hook opcional `carpeta(entidadId)` en la definición de entidad, usado por `registrar` y `miniaturas` (H22). Probar que 002–009 no cambian.
+- [x] T003 `archivos`: hook opcional `carpeta(entidadId)` en la definición de entidad, usado por `registrar` y `miniaturas` (H22). Probar que 002–009 no cambian.
   — archivos: `archivos/registro.ts`, `archivos/archivos.service.ts`, `archivos/miniaturas.processor.ts` — cubre: CA-8.3
-- [ ] T004 Esqueletos:
+- [x] T004 Esqueletos:
   - `LegajosModule`, `LegajosPuertosModule` y `PagosContratistasModule`, con `eventos.ts` y `parametros.ts`;
   - registro en `app.module.ts`.
   — archivos: `leg/*.module.ts`, `pag/*.module.ts`, `src/app.module.ts` — cubre: RF-1–RF-10
