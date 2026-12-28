@@ -130,8 +130,10 @@
 ## Fase 5 — Pulido y verificación
 - [x] T031 Playwright `legajos.spec.ts` en celular: Administración completa un legajo y sube un documento; el contratista ve su credencial y la pública; Administración paga con anticipo; el contratista ve mis cobros; la Arquitecta ve el aviso de legajo incompleto.
   — archivos: `web/tests/legajos.spec.ts` — cubre: RF-1, RF-6, RF-7, RF-8, RF-10, CA-1.5
-- [ ] T032 Suite completa (backend unit y e2e, web unit, lint, build, Playwright) y `/sdd-verify`; notas en el plan §12.
+- [x] T032 Suite completa (backend unit y e2e, web unit, lint, build, Playwright) y `/sdd-verify`; notas en el plan §12.
   — archivos: `specs/010-…/verification.md`, `plan.md` — cubre: todo
+- [x] T033 Riesgos de la verificación: límite propio para el QR público, tarea sin monto no se paga, aviso de vencido a todas las Arquitectas y con tareas sin turnos, fecha de nacimiento con el día de Argentina.
+  — archivos: `infraestructura/limite.module.ts`, `leg/avisos/avisos.service.ts`, `leg/esquemas.ts`, `pag/pagos/pagos.service.ts`, `test/e2e/pagos-contratistas.e2e-spec.ts` — cubre: CA-3.2, CA-7.2, CA-8.2
 
 ## Matriz de trazabilidad
 | Requisito | Tareas | Tests |

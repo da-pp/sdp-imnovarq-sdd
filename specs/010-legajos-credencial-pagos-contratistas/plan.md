@@ -388,7 +388,25 @@ Registradas en `DECISIONES.md` (ver §13) y, las que tocan la base, en `estados.
 - **Ninguna otra.** La migración es puramente aditiva (tablas nuevas, más el INSERT de legajos vacíos).
 
 ## 12. Notas de implementación
-(Se completa al implementar, con lo que salga distinto de este plan.)
+Lo que salió distinto del plan:
+- **Fixtures:** `crearUsuario` acepta `legajo: completo | vacio | ninguno`, con un gremio de pruebas compartido. Los e2e de asignación suman el rubro de la tarea con `sumarGremio`.
+- **Credencial revocada:** queda revocada hasta que Administración la reemite. `asegurar` solo emite si la persona nunca tuvo una.
+- **Baja:** `alDarDeBaja` revoca y audita a nombre de quien da la baja (parámetro `autorId`).
+- **Gremios:** `GET /legajos/gremios` para Administración y la Arquitecta, porque `/rubros` es solo de la Arquitecta (N-041).
+- **Archivo ausente:** `ArchivoAusente` en el almacenamiento responde 404 en todas las lecturas (N-041).
+- **Pagos:**
+  - el `id` es obligatorio en pagos y anticipos;
+  - los errores de validación de anticipos son 400 `VALIDACION`;
+  - una tarea sin `montoContratista` (o en 0) no se paga (T033).
+- **Avisos de vencimiento:**
+  - los días y el "hoy" salen de la marca del barrido;
+  - el aviso de vencido va a todas las Arquitectas activas e incluye tareas con inicio futuro sin turnos (T033).
+- **QR público:** `/publico/credenciales` usa el limitador de links públicos (T033).
+- **Fecha de nacimiento:** se valida contra el día de Argentina (T033).
+- **Serializadores:** pagos y CBU copian los campos de forma explícita para cumplir la regla.
+- **Web:**
+  - Registrar anticipo solo ofrece tareas aprobadas: `/obras/{id}/tareas` para Administración trae solo aprobadas o pagadas.
+  - Playwright espera la ventana del límite de 300 pedidos por minuto.
 
 ## 13. Decisiones propuestas para `DECISIONES.md`
 - **N-033** Spec 010, modo automático del 28/12: plan aprobado por delegación con H1–H24 (§8). Las más discutibles: H4 (contratistas sin gremios en la lista de candidatos), H18 (reparto del descuento por tarea) y H20 (pagos sin anulación). Impacto bajo a medio; urgencia baja.
