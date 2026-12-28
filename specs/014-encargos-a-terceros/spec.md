@@ -125,9 +125,9 @@ Huecos que resolvió el plan (ver plan §8 y DECISIONES N-065 a N-073):
 - **H9.** Solo Administración registra y anula pagos al proveedor (CA-5.1); la Arquitecta los ve.
 - **H10.** Margen presupuestado = Σ (precio − costo) de las partidas aceptadas. Margen real = cobrado (cuotas pagadas del presupuesto del encargo) − pagado vigente al proveedor, por moneda. No se guardan: se calculan (como N-044 y N-051).
 - **H11.** Documentos: los sube solo la Arquitecta, con tipo Plano o Especificación.
-- **H12.** Avisos:
+- **H12.** Avisos: la activación avisa al titular. La reprogramación, al titular, a los contratistas de la instalación y a la Arquitecta y Administración. La recepción, a la Arquitecta y a los contratistas. Quien actúa no recibe su propio aviso.
 - **H13.** Al activarse un adicional se verifica que la obra exista y sea del mismo cliente del presupuesto. Si no, no se crea el encargo y queda en el log (D-026 dejó el `obraId` sin validar).
-- **H14.** Proveedor:
+- **H14.** Proveedor: el nombre es obligatorio. El CUIT es opcional, pero válido y único. Tiene teléfono y email, y un contacto externo opcional. Se borra solo si nunca se usó; si no, se inactiva, y un proveedor inactivo no se elige en presupuestos ni encargos nuevos.
 - **H15.** Las partidas aceptadas después de la activación (003 CA-19.1, en la misma versión) suman solas al margen y al cobrado. Sus tareas no se crean; la Arquitecta las vincula a mano.
 - **H16.** El Diseñador ve el encargo solo si es el de la obra, sin montos ni plan. El contratista ve solo planos (no especificaciones), y solo de los encargos cuya instalación tiene asignada.
 - **H17.** No hay pestaña nueva: hay páginas `/obras/[id]/encargos` y `/mi-obra/encargos` con enlaces (como H15 de la 012 y H19 de la 013).
