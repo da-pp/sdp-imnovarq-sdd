@@ -7,7 +7,7 @@
 
 ## Fase 1 — Preparación (backend)
 - [x] T001 Modelo Prisma y migración `materiales_entregas`: enums, ampliación de `pedidos_material_tarea` (completar `obra_id` y `cargado_por` antes del NOT NULL, borrar `migrado_a_009`), tablas nuevas del plan §5 con CHECK e índices, permiso `CONTRATISTA/entregas/EDITAR` en la matriz guardada; aplicar en desarrollo — archivos: `prisma/schema.prisma`, `prisma/migrations/…`, `permisos/matriz-base.ts` — cubre: RF-1–RF-7
-- [ ] T002 Códigos de error nuevos, `TipoMensaje` y plantillas de email, acciones de auditoría, variables `MATERIALES_*` con su test — archivos: `src/common/errores/codigos.ts`, `src/common/puertos.ts`, `notificaciones-basicas/plantillas.ts`, `auditoria/auditoria.service.ts`, `src/config/entorno.ts`, `.env.example` — cubre: RF-1–RF-7
+- [x] T002 Códigos de error nuevos, `TipoMensaje` y plantillas de email, acciones de auditoría, variables `MATERIALES_*` con su test — archivos: `src/common/errores/codigos.ts`, `src/common/puertos.ts`, `notificaciones-basicas/plantillas.ts`, `auditoria/auditoria.service.ts`, `src/config/entorno.ts`, `.env.example` — cubre: RF-1–RF-7
 - [ ] T003 Esqueleto `MaterialesModule` y `MaterialesPuertosModule` con `eventos.ts` (tópicos), puerto nulo `APROBACION_COMPRA_CLIENTE`, registro en `app.module.ts`; `MATERIALES_TAREA` y `ENTREGAS_TAREA` salen de los nulos de tareas y cronograma — archivos: `mat/materiales.module.ts`, `mat/materiales-puertos.module.ts`, `mat/eventos.ts`, `mat/puertos/`, `tareas/puertos/puertos.ts`, `cronograma/puertos/puertos.ts`, `src/app.module.ts` — cubre: RF-3, RF-4, RF-5
 
 ## Fase 2 — Dominio y tests que fallan
