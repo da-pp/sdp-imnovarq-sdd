@@ -85,8 +85,17 @@
 ## Fase 5 — Pulido y verificación
 - [x] T014 Playwright `incidencias.spec.ts` en celular: el contratista bloquea su tarea con foto; la Arquitecta asigna y el responsable resuelve (la tarea se desbloquea); el cliente abre un reclamo y ve la vista reducida.
   — archivos: `web/tests/incidencias.spec.ts` — cubre: RF-1–RF-6
-- [ ] T015 Suite completa (backend unit y e2e, web unit, lint, build, Playwright) y `/sdd-verify`; notas en el plan §12.
+- [x] T015 Suite completa (backend unit y e2e, web unit, lint, build, Playwright) y `/sdd-verify`; notas en el plan §12.
   — archivos: `specs/015-incidencias/verification.md`, `plan.md` — cubre: todo
+- [ ] T016 Correcciones de la verificación:
+  - **R1:** el rol en la incidencia alcanza al contratista aunque no tenga alcance de obra (bandeja y fotos incluidas).
+  - **R2:** sin autoaviso de `TAREA_DESBLOQUEADA`.
+  - **R3:** el aviso va al responsable del evento.
+  - **R4:** desbloquear no falla por el estado de la obra.
+  - **R5:** comentario de `matriz-base`.
+  - **R6 (web):** el enlace "Ver la incidencia" solo para el autor o el responsable.
+  - **R7:** un PATCH sin cambios no escribe.
+  — archivos: `in/acceso.ts`, `in/incidencias/`, `in/avisos/`, `in/archivos/`, `src/modules/tareas/`, `src/modules/permisos/matriz-base.ts`, `test/e2e/incidencias-*`, `web/app/(estudio)/mis-tareas/[id]/mi-tarea.tsx` — cubre: RF-2, RF-3, RF-4, RF-6
 
 ## Matriz de trazabilidad
 | Requisito | Tareas | Tests |

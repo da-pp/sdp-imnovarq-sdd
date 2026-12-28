@@ -39,7 +39,7 @@ Alcance: el Diseñador y el Contratista solo ven obras asignadas; el Cliente sol
 | Proveedores (encargos) | E | — | — | E | — | — | Lista reutilizable del estudio (spec 014) |
 | Adicionales | E | — | A | L | — | — | Cli puede solicitarlos |
 | Incidencias internas | E | — | P | P | P | — | Arq abre de cualquier tipo, asigna, cierra, reabre, ajusta la criticidad, decide la visibilidad y genera el adicional. Cont abre sobre su tarea (bloqueo, problema técnico, seguridad) y ve y resuelve las que abrió o tiene asignadas. Adm no abre: ve y resuelve las asignadas, con sus fotos (N-079). Cli no accede a este recurso (restricción dura): su P es solo por Reclamos del cliente, con la vista reducida (spec 015) |
-| Reclamos del cliente | A | — | E | P | P | — | Cli (y el contacto Completo) abre reclamos durante la obra (criticidad Media) y ve los de su lado y las incidencias visibles, solo con tipo, descripción, fotos, estado, fechas y los comentarios que la Arq marcó visibles. El contacto Solo lectura solo mira. Adm y Cont: los asignados (spec 015) |
+| Reclamos del cliente | A | — | E | P | P | — | Cli (y el contacto Completo) abre reclamos durante la obra (criticidad Media) y ve los de su lado y las incidencias visibles, solo con tipo, descripción, fotos, estado, fechas y los comentarios que la Arq marcó visibles. El contacto Solo lectura solo mira. Adm y Cont gestionan los reclamos asignados por Incidencias internas, no por este recurso (spec 015) |
 | Acta de entrega y garantía | E | — | A | L | P | — | Cli da conformidad y califica. Cont ve reclamos asignados |
 | Reportes (contador, ingresos/egresos) | L | — | — | E | — | — | |
 | Dashboard global | L | — | — | — | — | — | |
