@@ -6,7 +6,7 @@ El historial anterior (specs 001–008, sesiones nocturnas) está en git: `git l
 ## Cola
 | Spec | Estado | Rama | Último paso |
 |---|---|---|---|
-| 009 materiales y entregas | En curso | `009-materiales-entregas` | Tareas aprobadas (25); sigue T001 |
+| 009 materiales y entregas | En curso | `009-materiales-entregas` | T001 hecha; sigue T002 |
 | 010 legajos, credencial, pagos | Pendiente | | |
 | 011 caja chica | Pendiente | | |
 | 012 gastos del cliente | Pendiente | | |
@@ -23,3 +23,4 @@ El historial anterior (specs 001–008, sesiones nocturnas) está en git: `git l
 - Playwright cambia las credenciales de la Arquitecta de prueba: después de correrlo, restaurarlas con
   `node <B>/node_modules/tsx/dist/cli.mjs "C:/Users/Daniel Andres Perez/AppData/Local/Temp/claude/s/743037575507/scratchpad/restaurar.mts" "<B>"`
   y limpiar `limite:*` en Redis (`docker exec sdp-imnovarq-backend-redis-1 sh -c "redis-cli --scan --pattern 'limite:*' | xargs -r redis-cli del"`).
+- 28/12: T001 commit `4f39477` (B). Migraciones `20261228010000_materiales_entregas` y `20261228020000_permisos_base_27_12` aplicadas en desarrollo. El modelo Prisma sigue llamándose `PedidoMaterialTarea` (no se renombró para no tocar la 007). e2e permisos, semilla y tareas en verde.
