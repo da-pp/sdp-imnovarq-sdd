@@ -578,6 +578,16 @@ Se espera la ventana del límite, se limpia `limite:*` en Redis y se restauran l
   - En el email de la Crítica, el enlace para suspender va como texto, porque `email()` admite un solo enlace.
   - `transicionIncidencia` recibe una lista de roles (la Arquitecta responsable es ARQ y RESP).
   - Hay un `dominio/visibilidad.ts` nuevo, con `alcanceLista`.
+- **T004–T006 (contratos que fijan los e2e):**
+  - Las transiciones responden 200 con la proyección del rol.
+  - El alta es idempotente.
+  - `fotos[].id` es el archivoId.
+  - `fotoIds: []` da 422 `FOTO_REQUERIDA`.
+  - La bandeja responde `{incidencias, enGestion?}`.
+  - El adicional da 201 la primera vez y 200 después.
+  - Para resolver, el rol se evalúa antes que el estado.
+  - `incidencia-foto` se admite en cualquier estado salvo Cerrada; `reclamo-foto` no, con la obra cancelada o finalizada (corrige el §7).
+  - **T008 adapta** `tareas-bloqueo-reasignacion` (71–158) y `tareas-respuesta` (178–230).
 ## 13. Decisiones propuestas para `DECISIONES.md`
 - **N-076** Spec 015, modo automático del 28/12: plan aprobado por delegación con H1–H19 (§8). Las más discutibles:
 - H2: Administración no abre;

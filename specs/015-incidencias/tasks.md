@@ -23,18 +23,18 @@
 ## Fase 2 — Dominio y tests que fallan
 - [x] T003 [P] Dominio puro con tests de tabla: estados y transiciones por rol, `tiposPermitidos` (perfil × tipo), `criticidadInicial`, `obraAdmiteApertura` (los siete estados de la obra), visibilidad.
   — archivos: `in/dominio/*` — cubre: RF-1, RF-3, RF-6, reglas 1 y 5
-- [ ] T004 [P] Apoyo e2e, más `incidencias-alta` y `incidencias-avisos`:
+- [x] T004 [P] Apoyo e2e, más `incidencias-alta` y `incidencias-avisos`:
   - **alta:** por perfil y tipo, fotos obligatorias, criticidad inicial, estado de la obra, idempotencia;
   - **avisos:** Crítica y Alta por email, Media y Baja en la bandeja, sin autoaviso.
   — archivos: `test/e2e/apoyo/incidencias.ts`, `test/e2e/incidencias-alta.e2e-spec.ts`, `test/e2e/incidencias-avisos.e2e-spec.ts` — cubre: RF-1, RF-2
-- [ ] T005 [P] e2e `incidencias-gestion` y `incidencias-bloqueo`:
+- [x] T005 [P] e2e `incidencias-gestion` y `incidencias-bloqueo`:
   - **gestión:** asignar, reasignar, resolver con foto y comentario, cerrar y reabrir;
   - **bloqueo:**
     - abrir bloquea la tarea, resolver la desbloquea y reabrir la vuelve a bloquear;
     - reasignar o cancelar la tarea no rompe la incidencia;
     - `POST /tareas/{id}/bloquear` y `/desbloquear` dan 404.
   — archivos: `test/e2e/incidencias-gestion.e2e-spec.ts`, `test/e2e/incidencias-bloqueo.e2e-spec.ts` — cubre: RF-3, RF-4, regla 4
-- [ ] T006 [P] e2e `incidencias-adicional`, `incidencias-visibilidad` y `incidencias-migracion`:
+- [x] T006 [P] e2e `incidencias-adicional`, `incidencias-visibilidad` y `incidencias-migracion`:
   - adicional idempotente desde un problema técnico;
   - visibilidad por rol y vista reducida del cliente;
   - migración de los bloqueos manuales (CA-4.4).
