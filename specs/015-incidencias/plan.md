@@ -611,6 +611,11 @@ Se espera la ventana del límite, se limpia `limite:*` en Redis y se restauran l
   - Tests unit: 437.
 - **Verificación (R8):** en la migración, si quien bloqueó era una Arquitecta que ya no está activa, igual queda como responsable; sin Arquitecta activa, queda quien bloqueó. Se acepta: no hay datos de producción y la Arquitecta puede reasignar.
 - **Verificación (R6):** si la Arquitecta abre un bloqueo sobre la tarea de un contratista, el contratista no recibe aviso. Queda para una enmienda.
+- **T016:**
+  - El contratista accede a una incidencia por su rol en ella, sin alcance de obra.
+  - El detalle de la tarea trae `bloqueo.incidenciaVisible`.
+  - Con la obra Finalizada o En garantía, resolver cierra el bloqueo sin mover la tarea, que queda Bloqueada (queda para enmienda).
+  - Un PATCH sin cambios no escribe.
 - **T014:** Playwright `incidencias.spec.ts` pasó 2/2 seguidas: bloqueo → asignación → resolución con foto (la tarea vuelve a En curso) → visible y cierre → reclamo del cliente con la vista reducida. Los datos se arman con `tests/e2e/tarea-db.mts`.
 ## 13. Decisiones propuestas para `DECISIONES.md`
 - **N-076** Spec 015, modo automático del 28/12: plan aprobado por delegación con H1–H19 (§8). Las más discutibles:
