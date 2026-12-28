@@ -491,6 +491,12 @@ Registradas en `DECISIONES.md` (§13) y en la sección "Decisiones del plan" de 
 
 ## 12. Notas de implementación
 - **T001–T003:** el error 422 de solicitud se llama `SOLICITUD_GASTO_INVALIDA` (`SOLICITUD_INVALIDA` ya era el 400 genérico). En el resumen, `porAceptar`, `porAprobar` y `porValidar` son cantidades. `imputar` corta en el primer gasto que no entra, sin saltear. `cruzoMinimo` con mínimo 0 avisa al pasar a negativo. `obra.ts` suma `admiteDevolucion` (incluye Finalizada).
+- **T004–T007 (contratos que fijan los e2e):**
+  - Las altas y transiciones responden `{gasto|solicitud|movimiento, resumen}`.
+  - Sobre el umbral sin solicitud aprobada es 409 `APROBACION_PREVIA_REQUERIDA` (no 422). Se revisa también sin ticket.
+  - Un movimiento ya revisado da 409 `COMPROBANTE_YA_REVISADO`, y uno con la versión vieja 409 `MOVIMIENTO_MODIFICADO`.
+  - La cuenta trae el umbral y el mínimo efectivos, con `umbralPorDefecto` y `minimoPorDefecto`.
+  - Ninguna respuesta al cliente trae ids internos (usuarios, compra, pedidos, tareas).
 
 ## 13. Decisiones propuestas para `DECISIONES.md`
 - **N-049** Spec 012, modo automático del 28/12: plan aprobado por delegación con H1–H16 (§8). Las más discutibles:

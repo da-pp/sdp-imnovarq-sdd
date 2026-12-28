@@ -23,15 +23,15 @@
   - `estados.ts`: las tres máquinas;
   - `obra.ts`.
   — archivos: `gc/dominio/*` — cubre: RF-2–RF-5, RF-7, reglas 3 y 6
-- [ ] T004 [P] Apoyo e2e `test/e2e/apoyo/gastos-cliente.ts`, más los e2e `gastos-cliente-cuentas` y `gastos-cliente-gastos`:
+- [x] T004 [P] Apoyo e2e `test/e2e/apoyo/gastos-cliente.ts`, más los e2e `gastos-cliente-cuentas` y `gastos-cliente-gastos`:
   - **cuentas:** configurar ARS y USD; cambio solo con saldo cero, con historial; cuenta no configurada da 422;
   - **gastos:** ticket JPEG y PDF; sin ticket queda Pendiente de aceptación; aceptar y rechazar con motivo; estados de la obra; concurrencia; compra directa de la 009 visible.
   — archivos: `test/e2e/apoyo/gastos-cliente.ts`, `test/e2e/gastos-cliente-cuentas.e2e-spec.ts`, `test/e2e/gastos-cliente-gastos.e2e-spec.ts` — cubre: RF-1, RF-2, RF-6, regla 1
-- [ ] T005 [P] e2e `gastos-cliente-solicitudes` y `gastos-cliente-compras`:
+- [x] T005 [P] e2e `gastos-cliente-solicitudes` y `gastos-cliente-compras`:
   - **solicitudes:** igual al umbral no exige; arriba sí; aprobar o rechazar (motivo) por el titular o un contacto Completo; un solo uso; monto estimado distinto del real.
   - **compras:** reemplaza el bloque de `materiales-compras.e2e-spec.ts:153-212`. Una compra que paga el cliente sin cuenta da 422; sobre el umbral sin solicitud da 422; con solicitud aprobada carga el gasto en la misma transacción.
   — archivos: `test/e2e/gastos-cliente-solicitudes.e2e-spec.ts`, `test/e2e/gastos-cliente-compras.e2e-spec.ts` — cubre: RF-3, RF-2 (CA-2.4), regla 2
-- [ ] T006 [P] e2e `gastos-cliente-pagos` (pagos, depósitos y fondo):
+- [x] T006 [P] e2e `gastos-cliente-pagos` (pagos, depósitos y fondo):
   - pago parcial, exacto y de más, con imputación del más viejo al más nuevo;
   - validar con recibo `REC`, o rechazar con motivo;
   - pago manual y devolución;
@@ -40,7 +40,7 @@
   - la 004 no cambia (cuotas, pagos, recibos);
   - concurrencia e idempotencia.
   — archivos: `test/e2e/gastos-cliente-pagos.e2e-spec.ts` — cubre: RF-4, RF-5, regla 5
-- [ ] T007 [P] e2e `gastos-cliente-liquidacion` y `gastos-cliente-visibilidad`:
+- [x] T007 [P] e2e `gastos-cliente-liquidacion` y `gastos-cliente-visibilidad`:
   - **liquidación:**
     - `liquidada` con deuda, con un comprobante por validar y en cero;
     - cancelar la obra suma el saldo por moneda, incluida una moneda que solo tiene cuenta;
