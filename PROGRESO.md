@@ -6,7 +6,7 @@ El historial anterior (specs 001–008, sesiones nocturnas) está en git: `git l
 ## Cola
 | Spec | Estado | Rama | Último paso |
 |---|---|---|---|
-| 009 materiales y entregas | En curso | `009-materiales-entregas` | T003 hecha; sigue T004 (dominio) |
+| 009 materiales y entregas | En curso | `009-materiales-entregas` | T004 hecha; siguen los e2e T005–T010 |
 | 010 legajos, credencial, pagos | Pendiente | | |
 | 011 caja chica | Pendiente | | |
 | 012 gastos del cliente | Pendiente | | |

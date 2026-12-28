@@ -11,7 +11,7 @@
 - [x] T003 Esqueleto `MaterialesModule` y `MaterialesPuertosModule` con `eventos.ts` (tópicos), puerto nulo `APROBACION_COMPRA_CLIENTE`, registro en `app.module.ts`; `MATERIALES_TAREA` y `ENTREGAS_TAREA` salen de los nulos de tareas y cronograma — archivos: `mat/materiales.module.ts`, `mat/materiales-puertos.module.ts`, `mat/eventos.ts`, `mat/puertos/`, `tareas/puertos/puertos.ts`, `cronograma/puertos/puertos.ts`, `src/app.module.ts` — cubre: RF-3, RF-4, RF-5
 
 ## Fase 2 — Dominio y tests que fallan
-- [ ] T004 [P] Dominio puro con tests de tabla: `estados.ts`, `habilitacion.ts`, `restriccion.ts`, `franjas.ts` — archivos: `mat/dominio/*` — cubre: RF-2, RF-4, RF-5, RF-6
+- [x] T004 [P] Dominio puro con tests de tabla: `estados.ts`, `habilitacion.ts`, `restriccion.ts`, `franjas.ts` — archivos: `mat/dominio/*` — cubre: RF-2, RF-4, RF-5, RF-6
 - [ ] T005 [P] e2e `materiales-migracion` (pedido como lo dejaba la 007 → PEDIDO, `obra_id`, unidad conservada, visible en pendientes) — archivos: `test/e2e/materiales-migracion.e2e-spec.ts` — cubre: CA-1.4
 - [ ] T006 [P] e2e `materiales-pedidos` (aceptar con nota y aviso, pedir después, sugerencias, editar cantidad, aprobar, rechazar con motivo y aviso, versión vieja, otro contratista 404) y apoyo — archivos: `test/e2e/materiales-pedidos.e2e-spec.ts`, `test/e2e/apoyo/materiales.ts` — cubre: RF-1, RF-2
 - [ ] T007 [P] e2e `materiales-compras` (otra obra 422, no aprobado 409, entrega EN_TRANSITO y aviso, paga el cliente emite el evento y el puerto se llama, comprobante tus, Administración lee y no escribe) — archivos: `test/e2e/materiales-compras.e2e-spec.ts` — cubre: RF-3
