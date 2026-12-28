@@ -608,6 +608,14 @@ Registradas en `DECISIONES.md` (§13) y en la sección "Decisiones del plan" de 
   - El puerto `VENTAS_CATALOGO` tiene `ofrecer`, `crearVenta`, `anular(…, contexto?)` y `resumen(ids, tx?)`, con el último pago. Quien crea la venta hace `outbox.notify()` después del commit.
   - El resumen de la lista de ventas suma solo las COBRADAS. `VENTA_PARA_PAGAR` va siempre al titular.
   - Un e2e extra, `catalogo-estudio-puerto`, cubre el puerto sin depender de las selecciones.
+- **T010–T012:**
+  - El consumidor `terminaciones-avisos` nace en T010 (N-031).
+  - Los controles van en este orden: rol, después la forma (400), después el estado de la obra (409), y la versión antes que el estado.
+  - El margen de una opción del catálogo usa el precio congelado y el costo actual.
+  - El barrido corre en la cola `terminaciones` (`20 * * * *`) y solo avisa con la obra Pendiente de inicio o En curso.
+  - Google Calendar publica las visitas, y `alConectar` publica las visitas futuras.
+  - Un test de arquitectura verifica que el catálogo no importa de terminaciones.
+  - **Para revisar:** el apoyo `obraConCliente()` espera a que el presupuesto quede quieto. `actualizadoEn` cambia unos cientos de ms después de `obraCreada`, por un efecto asíncrono de la 004 o la 005 que no se identificó.
 ## 13. Decisiones propuestas para `DECISIONES.md`
 - **N-057** Spec 013, modo automático del 28/12: plan aprobado por delegación con H1–H19 (§8). Las más discutibles:
   - H3: las opciones son inmutables; se cancela y se crea otra selección.

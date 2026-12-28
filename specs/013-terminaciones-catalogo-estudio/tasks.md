@@ -50,13 +50,13 @@
   - recibo PDF por outbox con su consumidor, y avisos;
   - puerto `VENTAS_CATALOGO` real.
   — archivos: `ce/ventas/`, `ce/avisos/`, `ce/puertos/` — cubre: RF-4
-- [ ] T010 Terminaciones: `acceso.ts`, `transiciones.ts`, vistas, registro de fotos de opción y `selecciones/` (crear, vista, prórroga, cancelar, elegir con la venta en la transacción, reabrir, comentarios, compra).
+- [x] T010 Terminaciones: `acceso.ts`, `transiciones.ts`, vistas, registro de fotos de opción y `selecciones/` (crear, vista, prórroga, cancelar, elegir con la venta en la transacción, reabrir, comentarios, compra).
   — archivos: `te/` — cubre: RF-1, RF-2
-- [ ] T011 Visitas y avisos:
+- [x] T011 Visitas y avisos:
   - `visitas/`, con sus consumidores en `google-calendar`;
   - consumidor `terminaciones-avisos` y barrido BullMQ de los recordatorios.
   — archivos: `te/visitas/`, `te/avisos/`, `src/modules/google-calendar/google-calendar.service.ts` — cubre: RF-2 (CA-2.2), RF-5
-- [ ] T012 Lista de compras, arquitectura y contrato:
+- [x] T012 Lista de compras, arquitectura y contrato:
   - `lista/`;
   - `serializadores.spec` y el test de arquitectura de la regla 2;
   - exclusiones en `openapi.e2e`, exportar `openapi.json` y después ejecutar `touch src/main.ts` y comprobar la salud (N-056);
