@@ -228,3 +228,8 @@ El pago a un contratista no tiene estados y no se modifica.
 - **Venta del catálogo (spec 013):** `Por cobrar` → `Cobrada` (al validarse su pago) / `Anulada` (al reabrir la selección, sin pagos).
 - **Pago de una venta (spec 013):** `Subido` → `Validado` (Administración; recibo `REC`) / `Rechazado` (motivo). Hay un solo pago vivo por venta. El pago manual nace `Validado`.
 - **Visita de compras (spec 013):** `Agendada` → `Cancelada` (Arquitecta, motivo). Modificarla la mantiene `Agendada` y rearma el recordatorio.
+
+## Encargos a terceros (spec 014)
+- **Encargo a terceros (spec 014):** nace `En fabricación` al validarse el anticipo (fecha estimada calculada). `En fabricación` → `En fabricación` al **reprogramar** la entrega (Arquitecta o Administración, motivo; queda en el historial con fecha anterior y nueva). `En fabricación` → `Entregado` (Arquitecta o Administración; fecha de recepción ≤ hoy). Solo se reprograma con la obra Pendiente de inicio, En curso o Suspendida. Con la obra Cancelada no se recibe.
+- **Pago al proveedor (spec 014):** `Registrado` → `Anulado` (Administración, motivo). No se borra.
+- **Proveedor (spec 014):** `Activo` ↔ `Inactivo` (Arquitecta o Administración). Se borra solo si nunca se usó.
