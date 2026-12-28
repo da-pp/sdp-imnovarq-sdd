@@ -22,21 +22,21 @@
   - opciones, margen, recordatorio, lista y estados (de selección, compra, venta, pago y visita);
   - estados de la obra.
   — archivos: `ce/dominio/*`, `te/dominio/*` — cubre: RF-1–RF-6
-- [ ] T004 [P] Apoyo e2e más `catalogo-estudio-productos` y `catalogo-estudio-ventas`:
+- [x] T004 [P] Apoyo e2e más `catalogo-estudio-productos` y `catalogo-estudio-ventas`:
   - **productos:** alta con fotos, margen solo para la Arquitecta, edición hacia adelante;
   - **ventas:** se crean al elegir un producto, con pago único, validación con REC, pago manual, anulación al reabrir;
   - lista de ventas con resumen, sin tocar la 004 ni la 012.
   — archivos: `test/e2e/apoyo/terminaciones.ts`, `test/e2e/catalogo-estudio-*.e2e-spec.ts` — cubre: RF-3, RF-4, reglas 1, 2 y 4
-- [ ] T005 [P] e2e `terminaciones-selecciones` y `terminaciones-eleccion`:
+- [x] T005 [P] e2e `terminaciones-selecciones` y `terminaciones-eleccion`:
   - crear con 2 a 4 opciones y una recomendada como máximo; email al titular; prórroga y cancelación;
   - el cliente elige (también vencida); comentarios; reabrir con motivo y sus condiciones; contacto Solo lectura 403;
   - estados de la obra.
   — archivos: `test/e2e/terminaciones-selecciones.e2e-spec.ts`, `test/e2e/terminaciones-eleccion.e2e-spec.ts` — cubre: RF-1, RF-2
-- [ ] T006 [P] e2e `terminaciones-visitas` y `terminaciones-recordatorios`:
+- [x] T006 [P] e2e `terminaciones-visitas` y `terminaciones-recordatorios`:
   - **visitas:** agendar, modificar y cancelar; evento en Google Calendar por outbox; aviso al cliente;
   - **recordatorios:** barrido de la fecha límite y de la vencida (una vez cada uno), visita 24 h antes.
   — archivos: `test/e2e/terminaciones-visitas.e2e-spec.ts`, `test/e2e/terminaciones-recordatorios.e2e-spec.ts` — cubre: RF-2 (CA-2.2), RF-5
-- [ ] T007 [P] e2e `terminaciones-lista-compras`, `terminaciones-visibilidad` y `terminaciones-migracion`:
+- [x] T007 [P] e2e `terminaciones-lista-compras`, `terminaciones-visibilidad` y `terminaciones-migracion`:
   - **lista de compras:** cuatro orígenes con su mapeo de estados; marcar la compra con la vía; la lista de la 009 no cambia;
   - **visibilidad:** seis perfiles, más un contacto Completo y uno Solo lectura; el Diseñador no ve precios, comentarios ni visitas; Administración solo ve ventas; auditoría;
   - **migración:** APROBAR para el cliente.

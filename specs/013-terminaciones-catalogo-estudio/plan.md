@@ -597,6 +597,12 @@ Registradas en `DECISIONES.md` (§13) y en la sección "Decisiones del plan" de 
   - Una opción del catálogo siempre se compra por la vía CATALOGO. Una libre exige vía al salir de Por comprar.
   - La lista de la visita es `String[]` con NOT NULL dentro del CHECK.
   - La lista consolidada se ordena por estado, fecha e id.
+- **T004–T007 (contratos que fijan los e2e):**
+  - Producto, selección y visita se responden como el objeto mismo. Los pagos responden `{pago, venta{id, estado}}`.
+  - La venta trae `margen` como monto. La lista de ventas filtra con `?estado=COBRADA`.
+  - Al Diseñador se le revisa el rol antes que la obra (403).
+  - El barrido es `BarridoTerminaciones.recordatorios()` y usa el RELOJ.
+  - El e2e de migración ya pasa desde T001.
 ## 13. Decisiones propuestas para `DECISIONES.md`
 - **N-057** Spec 013, modo automático del 28/12: plan aprobado por delegación con H1–H19 (§8). Las más discutibles:
   - H3: las opciones son inmutables; se cancela y se crea otra selección.
