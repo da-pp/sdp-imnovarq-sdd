@@ -83,7 +83,7 @@
   — archivos: la vista de tarea del contratista, `web/app/(estudio)/mi-obra/reclamos/` — cubre: RF-1, RF-3, RF-4, RF-6
 
 ## Fase 5 — Pulido y verificación
-- [ ] T014 Playwright `incidencias.spec.ts` en celular: el contratista bloquea su tarea con foto; la Arquitecta asigna y el responsable resuelve (la tarea se desbloquea); el cliente abre un reclamo y ve la vista reducida.
+- [x] T014 Playwright `incidencias.spec.ts` en celular: el contratista bloquea su tarea con foto; la Arquitecta asigna y el responsable resuelve (la tarea se desbloquea); el cliente abre un reclamo y ve la vista reducida.
   — archivos: `web/tests/incidencias.spec.ts` — cubre: RF-1–RF-6
 - [ ] T015 Suite completa (backend unit y e2e, web unit, lint, build, Playwright) y `/sdd-verify`; notas en el plan §12.
   — archivos: `specs/015-incidencias/verification.md`, `plan.md` — cubre: todo
