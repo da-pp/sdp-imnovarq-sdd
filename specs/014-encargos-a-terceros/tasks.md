@@ -6,20 +6,20 @@
 - **Rutas:** `pr/` = `src/modules/proveedores/` y `en/` = `src/modules/encargos/` del backend. `web/` = `sdp-imnovarq-web`. Los e2e están en `test/e2e/` del backend.
 
 ## Fase 1 — Preparación (backend)
-- [ ] T001 Modelo Prisma y migración de la 014 (plan §5):
+- [x] T001 Modelo Prisma y migración de la 014 (plan §5):
   - proveedores, encargos, documentos y pagos al proveedor;
   - `presupuestos.proveedor_id`;
   - `UPDATE` de permisos de N-070, con `parcial: { ADMINISTRACION: ['EDITAR'] }` en `matriz-base.ts`;
   - aplicar en la base de desarrollo con `migrate deploy` (el diff tiene que quedar vacío).
   — archivos: `prisma/schema.prisma`, `prisma/migrations/…`, `src/modules/permisos/matriz-base.ts` — cubre: RF-1–RF-6, N-070
-- [ ] T002 Base común y esqueleto:
+- [x] T002 Base común y esqueleto:
   - códigos de error, `TipoMensaje` y plantillas, auditoría, `ENCARGOS_ARCHIVO_MAX_BYTES`;
   - `ProveedoresModule` con su módulo de puertos y `EncargosModule` con `EncargosPuertosModule`, `eventos.ts` y `parametros.ts`, registrados en `app.module.ts`;
   - nombres de controladores únicos (N-056).
   — archivos: `src/common/*`, `notificaciones-basicas/plantillas.ts`, `auditoria/auditoria.service.ts`, `src/config/entorno.ts`, `pr/`, `en/*.module.ts`, `src/app.module.ts` — cubre: RF-1–RF-6
 
 ## Fase 2 — Dominio y tests que fallan
-- [ ] T003 [P] Dominio puro con tests de tabla: `cuit`, `plazo` (días corridos), `restriccion` (primer día de instalación), `margen` por moneda, estados del encargo y del pago, estados de la obra.
+- [x] T003 [P] Dominio puro con tests de tabla: `cuit`, `plazo` (días corridos), `restriccion` (primer día de instalación), `margen` por moneda, estados del encargo y del pago, estados de la obra.
   — archivos: `pr/dominio/*`, `en/dominio/*` — cubre: RF-2, RF-3, RF-5, RF-6, regla 4
 - [ ] T004 [P] Apoyo e2e más `encargos-proveedores` y `encargos-activacion`:
   - **proveedores:** CUIT válido y único, borrar o inactivar, las compras de la 009 sin cambios;

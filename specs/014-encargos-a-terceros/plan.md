@@ -637,7 +637,14 @@ Registradas en `DECISIONES.md` (§13) y en la sección "Decisiones del plan" de 
 - **Ninguna otra.** La migración es aditiva: tablas y enums nuevos, una columna nullable con FK en `presupuestos` y un `UPDATE` de permisos que solo habilita una acción sobre filas editables y respeta lo que Sis cambió.
 
 ## 12. Notas de implementación
-
+- **T001–T003:**
+  - `encargo_instalaciones.tarea_id` borra en cascada (no RESTRICT), porque la 006 borra tareas.
+  - El CUIT es único con `@unique` común y CHECK de 11 dígitos.
+  - `ParametrosEncargos` vive en `EncargosPuertosModule`.
+  - Las plantillas reciben `datos.destino` (CLIENTE, ESTUDIO o CONTRATISTA) para elegir el enlace.
+  - El margen se expresa como `{moneda, precio, costo, monto, porcentaje}`.
+  - Sin fecha de entrega no hay restricción.
+  - Se evalúa el rol antes que el estado.
 ## 13. Decisiones propuestas para `DECISIONES.md`
 - **N-065** Spec 014, modo automático del 28/12: plan aprobado por delegación con H1–H18 (§8). Las más discutibles:
   - H1: el encargo nace al validarse el anticipo;
