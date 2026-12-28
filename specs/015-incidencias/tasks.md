@@ -41,14 +41,14 @@
   — archivos: `test/e2e/incidencias-adicional.e2e-spec.ts`, `test/e2e/incidencias-visibilidad.e2e-spec.ts`, `test/e2e/incidencias-migracion.e2e-spec.ts` — cubre: RF-5, RF-6, CA-4.4
 
 ## Fase 3 — Núcleo (backend)
-- [ ] T007 Alta y lecturas:
+- [x] T007 Alta y lecturas:
   - `acceso.ts`, `responsables.ts`, `fotos.ts`;
   - tus `incidencia-foto` y `reclamo-foto`;
   - controladores de obra, de incidencias y de reclamos del cliente;
   - vistas por rol y bandeja con `?pendientes=true`;
   - puerto `INCIDENCIAS_OBRA`.
   — archivos: `in/` — cubre: RF-1, RF-6
-- [ ] T008 Transiciones y bloqueo:
+- [x] T008 Transiciones y bloqueo:
   - asignar, reasignar, resolver, cerrar, reabrir y editar (criticidad y visibilidad);
   - `BloqueoTareasReal` en tareas;
   - borrar el bloqueo manual de la 007 y el puerto nulo `INCIDENCIAS_TAREA`;
