@@ -165,6 +165,19 @@ Qué ve y qué hace cada perfil en este módulo (detalle global en `.sdd/base/pe
 - Vencimientos → avisos a los 30 días, a los 15 y el día; al vencer, aviso a la Arquitecta sin reasignar (CA-3.1, CA-3.2).
 - Supuestos confirmados: la foto de perfil y los gremios reemplazan lo provisorio de la 007 (CA-1.3, CA-5.3); métricas de la 007 (CA-5.1); comprobantes y documentos se suben como las fotos de la 007 (CA-1.2).
 
+## 11. Decisiones del plan (28/12/2026, delegadas)
+Huecos que resolvió el plan (ver plan §8 y DECISIONES N-033 a N-040):
+- **H1.** Nombre, apellido y email son los de la cuenta, de solo lectura en el legajo. El teléfono es un solo dato, guardado en la cuenta.
+- **H3.** Gremio es un rubro del catálogo. La credencial del ayudante muestra los gremios de su contratista.
+- **H6.** El documento vale hasta el día del vencimiento, inclusive.
+- **H9.** Hay a lo sumo un cambio de CBU pendiente por legajo. El contratista no lo anula.
+- **H11.** La Arquitecta ve el tipo y el vencimiento de los documentos, pero no el archivo ni el DNI de los ayudantes.
+- **H15.** La credencial muestra todas las obras con turno hoy.
+- **H18.** El descuento de anticipos se reparte por tarea: primero la tarea del anticipo, después su obra, después el resto.
+- **H19.** Las tareas aprobadas de una obra cancelada se pueden pagar.
+- **H20.** Pagos y anticipos no se editan ni se anulan en el MVP.
+- **H21.** Un pago con monto 0 no exige comprobante.
+
 ## Historial de cambios
 | Fecha | Cambio |
 |-------|--------|
@@ -172,3 +185,4 @@ Qué ve y qué hace cada perfil en este módulo (detalle global en `.sdd/base/pe
 | 2026-12-07 | Clarificación ronda 2 (asistente): página pública mínima del QR |
 | 2026-12-27 | Clarificación con el usuario: arranque, habilitado hoy, pagos, datos sensibles, diseñadores y vencimientos (reglas 1, 5-7; CA-1.1b, 1.2, 1.3, 1.4-1.7, 3.1, 3.2, 4.2, 5.1, 5.3, 7.1, 7.1b, 7.2, 8.2, 8.4, 8.5, 9.2) |
 | 2026-12-27 | Spec aprobada por el usuario |
+| 2026-12-28 | Decisiones del plan (§11), delegadas en modo automático | Claude |

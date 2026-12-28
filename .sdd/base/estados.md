@@ -35,8 +35,8 @@ stateDiagram-v2
   EnCurso --> Asignada: Arquitecta reasigna (otro contratista)
   ConCorrecciones --> Asignada: Arquitecta reasigna (otro contratista)
   Aceptada --> EnCurso: Contratista marca inicio
-  EnCurso --> Bloqueada: incidencia de bloqueo (o bloqueo manual hasta la 015)
-  Bloqueada --> EnCurso: incidencia resuelta (o la Arquitecta desbloquea hasta la 015)
+  EnCurso --> Bloqueada: incidencia Bloqueo de tarea (spec 015)
+  Bloqueada --> EnCurso: la incidencia de bloqueo queda Resuelta
   EnCurso --> EnRevision: Contratista sube fotos + comentario
   EnRevision --> Aprobada: Arquitecta
   EnRevision --> ConCorrecciones: Arquitecta (comentario)
@@ -55,12 +55,12 @@ stateDiagram-v2
   Rechazada --> Cancelada: la obra se cancela
 ```
 **Guardas:**
-- `→ Asignada`: el contratista tiene ART y seguro vigentes y no viola la regla de turnos.
+- `→ Asignada`: el contratista tiene el legajo completo y ART, seguro de RC y antecedentes vigentes (spec 010), y no viola la regla de turnos.
 - Un cambio de fechas o de turno de una tarea `Aceptada` no cambia su estado: se avisa al contratista (spec 007, CA-2.5).
 - `Aceptada → EnCurso`: obra `EnCurso` y materiales entregados según la 009: todos los pedidos aprobados `Entregado` (los rechazados no cuentan; sin pedidos por "No necesito materiales" no se exige), o la Arquitecta marcó "Puede iniciar igual" con motivo ante una entrega con faltantes (009 regla 2, CA-4.4).
 - `EnCurso → EnRevision`: al menos una foto.
 - El cliente nunca ve `Rechazada` ni `ConCorrecciones`.
-- `→ Bloqueada`: solo desde `EnCurso`. Hasta la 015, `Bloqueada → EnCurso` (desbloqueo manual) solo la hace la Arquitecta. Con la 015 solo se bloquea por incidencia `Bloqueo de tarea`: vuelve a `EnCurso` cuando la incidencia queda `Resuelta`, y a `Bloqueada` si se reabre (015 regla 4, CA-4.2, CA-4.3).
+- `→ Bloqueada`: solo desde `EnCurso`, con la obra `EnCurso`, al abrir o reabrir una incidencia `Bloqueo de tarea`. `Bloqueada → EnCurso` cuando esa incidencia queda `Resuelta`. No hay bloqueo ni desbloqueo manual (015 regla 4). Reasignar o cancelar la tarea cierra el bloqueo; la incidencia sigue su curso.
 - Reasignar: desde cualquier estado entre `Asignada` y `ConCorrecciones`, con la obra `PendienteDeInicio`, `EnCurso` o `Suspendida`.
 - `Cancelada` es final. Las `Aprobada` y `Pagada` no se cancelan.
 
@@ -99,10 +99,10 @@ stateDiagram-v2
 `Pedido` → `Aprobado` / `Rechazado` → `Comprado` → `Entregado`.
 
 ## Entrega (MVP §15.6)
-`En tránsito` → `Recibido` / `Con faltantes` (genera reposición o devolución).
+`En tránsito` → `Recibido` / `Con faltantes` (los pedidos completos quedan `Entregado`; los faltantes van a una entrega de reposición vinculada, con marca de devolución por línea) / `Cancelada` (con motivo: Arquitecta, o el cliente en sus compras directas; spec 009).
 
 ## Incidencia (MVP §9)
-`Abierta` → `En gestión` (Arquitecta asigna responsable: contratista de la obra, Administración o ella misma) → `Resuelta` (responsable, con foto) → `Cerrada` (Arquitecta). Desde `Resuelta` o `Cerrada` se puede **reabrir** a `En gestión` (Arquitecta). En un `Bloqueo de tarea`, `Resuelta` desbloquea la tarea y reabrir la vuelve a bloquear (spec 015).
+Nace `Abierta` (con foto, salvo las migradas de bloqueos manuales). `Abierta` → `En gestión` (Arquitecta asigna responsable: contratista con tareas en la obra, Administración o ella misma). `En gestión` → `En gestión` (Arquitecta reasigna). `En gestión` → `Resuelta` (el responsable, con foto y comentario). `Resuelta` → `Cerrada` (Arquitecta). `Resuelta` o `Cerrada` → `En gestión` (Arquitecta reabre, con motivo; conserva el responsable). Se abre solo con la obra `Pendiente de inicio`, `En curso` o `Suspendida`; se gestiona en cualquier estado salvo `Cerrada`. En un `Bloqueo de tarea`, abrir bloquea la tarea (en curso), `Resuelta` la desbloquea y reabrir la vuelve a bloquear (exige la tarea y la obra en curso) (spec 015).
 
 ## Observación de diseño (MVP §3.2; spec 008)
 `Pendiente` → `En revisión` (Diseñador) → `Corregido` (Diseñador, también directo desde `Pendiente`, o al publicar una versión que dice resolverla) → `Aprobado` (cliente). Desde `Corregido`, el cliente puede devolverla a `Pendiente` con un comentario (CA-4.3). En un marcador **interno** de la Arquitecta, aprobar y devolver los hace la Arquitecta y el cliente no lo ve. Las observaciones abiertas no impiden aprobar el ambiente y quedan como estaban (H7).
@@ -118,10 +118,12 @@ Cada versión es de **un ambiente** del checklist y hay una sola en curso (`Borr
 `Abierto` → `Aprobado` (cliente, al aprobar una versión). `Abierto` → `Excluido` («Sin diseño», Arquitecta, solo sin versiones) → `Abierto` (volver a incluir). `Aprobado` o `Excluido` → `Abierto` al **reabrir** con un adicional aceptado de la obra (Arquitecta, RF-8). El diseño de la obra queda **cerrado** cuando todos los ambientes están aprobados o excluidos y al menos uno aprobado; eso cumple la condición de inicio de la 005 y cierra el chat de diseño.
 
 ## Gasto del cliente (MVP §15.1; spec 012)
-`Por aprobar` (supera el umbral, antes de comprar) → `Aprobado` / `Rechazado` (cliente) · `Aprobado` → `Cargado` · sin ticket: `Pendiente de aceptación` → `Aceptado` / `Rechazado` (cliente, motivo) · `Cargado` / `Aceptado` → `Pagado` al saldarse. `Rechazado` es final.
+- **Solicitud de aprobación de gasto:** `Por aprobar` → `Aprobada` / `Rechazada` (cliente, motivo; final). Una `Aprobada` se usa una sola vez, al cargar el gasto comprado (por la Arquitecta o por la compra de la 009).
+- **Gasto del cliente:** `Cargado` (con ticket, o compra de la 009) · sin ticket: `Pendiente de aceptación` → `Aceptado` / `Rechazado` (cliente, motivo; final) · `Cargado` / `Aceptado` → `Pagado` cuando los créditos de la cuenta lo cubren (imputación del más viejo al más nuevo). Cada transición guarda usuario y fecha. Se carga, se decide y se paga solo con la obra Pendiente de inicio, En curso o Suspendida.
+- **Movimiento de la cuenta del cliente:** pago o depósito `Subido` → `Validado` (Administración; recibo `REC`) / `Rechazado` (motivo). El pago manual y la devolución nacen `Validado`.
 
 ## Gasto de caja chica (MVP §3.4; spec 011)
-`Cargado` (con recibo) → `Aprobado` (Arquitecta) / `Rechazado` (Arquitecta, motivo; final, no se reenvía) · `Aprobado` → `Reintegrado` (Administración). Todo gasto cargado descuenta del saldo del fondo, también el rechazado.
+`Cargado` (con recibo) → `Aprobado` (Arquitecta) / `Rechazado` (Arquitecta, motivo; final, no se reenvía) · `Aprobado` → `Reintegrado` (Administración). Todo gasto cargado descuenta del saldo del fondo, también el rechazado. Cada transición guarda usuario y fecha en el gasto; `Rechazado` exige motivo; `Reintegrado` queda vinculado a su reintegro. Aprobar, rechazar y reintegrar se permiten en cualquier estado de la obra; cargar, solo con la obra Pendiente de inicio, En curso o Suspendida (spec 011, H13).
 
 ## Cambio de CBU (MVP §13.4)
 `Pendiente de confirmación` → `Confirmado` / `Rechazado` (Administración). Hasta confirmarse, los pagos usan el CBU anterior.
@@ -211,3 +213,23 @@ stateDiagram-v2
 - El rechazo automático de las `Pendiente` ocurre en la misma operación que bloquea o da de baja la cuenta y queda en la auditoría (`SOPORTE_RECHAZADA` con el motivo). Las `Pendiente` sobre la nueva Arquitecta siguen pendientes tras la transferencia: el consentimiento se daría ya con el perfil nuevo.
 - Cada transición queda en la auditoría: `SOPORTE_SOLICITADA`, `SOPORTE_ACEPTADA`, `SOPORTE_RECHAZADA` (manual o automática), `SOPORTE_EXPIRADA` (solo la anticipada).
 - `Rechazada` y `Expirada` son finales.
+
+## Credencial QR (spec 010)
+`[*] → Activa → Revocada`. Revoca Administración, la baja del titular o del ayudante, o la reemisión. Revocada es final.
+
+## Ayudante (spec 010)
+`Activo → Baja`. La da Administración. Es final y revoca la credencial del ayudante.
+
+El pago a un contratista no tiene estados y no se modifica.
+
+## Terminaciones y catálogo del estudio (spec 013)
+- **Selección de terminaciones (spec 013):** `Abierta` → `Elegida` (cliente o contacto Completo; también vencida) / `Cancelada` (Arquitecta, motivo; final). `Elegida` → `Abierta` al **reabrir** (Arquitecta, motivo; solo con la compra Por comprar y la venta sin pagos; anula la venta). Cada transición queda en el historial.
+- **Compra de la elección (spec 013):** `Por comprar` → `Comprado` → `Entregado` (Arquitecta, con la vía: estudio, cuenta del cliente, compra directa o catálogo). Solo hacia adelante.
+- **Venta del catálogo (spec 013):** `Por cobrar` → `Cobrada` (al validarse su pago) / `Anulada` (al reabrir la selección, sin pagos).
+- **Pago de una venta (spec 013):** `Subido` → `Validado` (Administración; recibo `REC`) / `Rechazado` (motivo). Hay un solo pago vivo por venta. El pago manual nace `Validado`.
+- **Visita de compras (spec 013):** `Agendada` → `Cancelada` (Arquitecta, motivo). Modificarla la mantiene `Agendada` y rearma el recordatorio.
+
+## Encargos a terceros (spec 014)
+- **Encargo a terceros (spec 014):** nace `En fabricación` al validarse el anticipo (fecha estimada calculada). `En fabricación` → `En fabricación` al **reprogramar** la entrega (Arquitecta o Administración, motivo; queda en el historial con fecha anterior y nueva). `En fabricación` → `Entregado` (Arquitecta o Administración; fecha de recepción ≤ hoy). Solo se reprograma con la obra Pendiente de inicio, En curso o Suspendida. Con la obra Cancelada no se recibe.
+- **Pago al proveedor (spec 014):** `Registrado` → `Anulado` (Administración, motivo). No se borra.
+- **Proveedor (spec 014):** `Activo` ↔ `Inactivo` (Arquitecta o Administración). Se borra solo si nunca se usó.

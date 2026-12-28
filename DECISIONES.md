@@ -305,3 +305,263 @@ Cambios pedidos, convertidos en tareas:
   - **Equipo en la web:** no hay pantalla para asignar el Diseñador. El Playwright lo hace con un script sobre la base.
 - **Impacto si cambio de opinión:** bajo; cada punto es local al módulo `diseno`.
 - **Urgencia:** media. Antes del merge conviene aprobar la spec y el plan de la 008.
+
+### [N-029] Spec 009, modo automático del 27/12: plan aprobado por delegación
+- **Contexto:** el usuario pidió desarrollar sin preguntar (ver `AUTONOMIA.md`). El plan de la 009 encontró 16 huecos; los resolví con la opción más simple y coherente.
+- **Elegí:** las decisiones H1–H16 del `specs/009-materiales-entregas/plan.md` §8. Las que tocan la spec quedaron en su sección "Decisiones del plan" y en `estados.md` (entrega `Cancelada`) y `permisos.md` (el contratista recibe).
+  - La más discutible: **H11**, el "comprometido" de la liquidación de la 005 sigue en 0 (restar compras duplicaría lo ya valuado en el ejecutado).
+  - **H9:** las entregas se publican en Google Calendar (D-007), aunque la spec 009 no lo pide.
+- **Impacto si cambio de opinión:** bajo a medio; H2 (pedido sin revisar bloquea) y H4 (faltantes por pedido) cambian la guarda del inicio.
+- **Urgencia:** baja; revisar cuando el usuario vuelva.
+
+### [N-030] Spec 009: el contacto Completo registra compras directas
+- **Contexto:** el plan de la 009 (§6.3) dice que el contacto Completo puede registrar y recibir compras directas. La regla de la 002 (RF-8) solo dejaba que el contacto Completo editara `comprobantes-recibos`.
+- **Elegí:** sumar `entregas` a lo que el contacto Completo puede editar. El de Solo lectura sigue sin poder, y nunca obtiene más que el cliente. Está en `permisos/alcance/contacto.ts`, con casos nuevos en `test/visibilidad/contactos.spec.ts`.
+- **Impacto si cambio de opinión:** bajo; es una sola línea y su test.
+- **Urgencia:** baja.
+
+### [N-031] Spec 009: avisos de recepción adelantados a T015 y fixture con duración
+- **Contexto:** la recepción con faltantes emite `entrega-recibida`. Sin un consumidor de avisos, el e2e que espera el email a la Arquitecta no terminaba. Además, la tarea generada por la seña no tiene duración, así que no tiene fecha de inicio.
+- **Elegí:** implementar en T015 los avisos de faltantes, cancelación y compra directa, que eran de T017. En los e2e de atrasos, darle a la tarea 8 h y un inicio previsto el 01/03/2027.
+- **Impacto si cambio de opinión:** ninguno.
+- **Urgencia:** ninguna.
+
+### [N-032] Spec 009: verificación parcial y correcciones T026–T030
+- **Contexto:** `/sdd-verify` de la 009 dio 25 de 29 CA cumplidos. Tiene un riesgo alto: una entrega de compra cancelada deja los pedidos en Comprado y la tarea sin salida. Ver `specs/009-materiales-entregas/verification.md`.
+- **Elegí:** sumar T026–T030 a `tasks.md` e implementarlas antes del merge, con la opción más simple para cada hueco:
+  - Cancelar pasa los pedidos a una reposición sin fecha.
+  - Reciben también el contratista de la tarea y el contacto Completo.
+  - La directa con faltantes se recibe con detalle libre, sin reposición.
+- **Nota:** la migración `permisos_base_27_12` aplicada en la 009 también alinea permisos de las specs 010, 011, 013 y 015 con `permisos.md` del 27/12. Se hizo en la 009 porque el test de la matriz compara la tabla completa.
+- **Impacto si cambio de opinión:** bajo.
+- **Urgencia:** baja.
+
+### [N-033] Spec 010: plan aprobado por delegación (H1–H24)
+- **Elegí:** el plan de `specs/010-legajos-credencial-pagos-contratistas/plan.md` §8. Las decisiones más discutibles:
+  - H4: los contratistas sin gremios cargados aparecen como candidatos, marcados como no habilitados.
+  - H18: el descuento de anticipos se reparte por tarea.
+  - H20: pagos y anticipos no se anulan; un error se corrige con un anticipo.
+- **Impacto si cambio de opinión:** bajo a medio. **Urgencia:** baja.
+
+### [N-034] Habilitación calculada
+- **Elegí:** la habilitación no se guarda, se calcula. El vencimiento cuenta como vigente hasta ese día inclusive. "Turno hoy" quiere decir una ocupación de hoy en una tarea abierta. Se suman motivos al puerto `HABILITACION_CONTRATISTA` y `habilitacionVerificada` pasa a `true`.
+- **Impacto:** medio (asignación de la 007 y Gantt de la 006).
+
+### [N-035] Pagar tareas aprobadas de una obra cancelada
+- **Elegí:** se pueden pagar, porque el trabajo está aprobado. Cambia `obraPermite('PAGAR')` de la 007. **Impacto:** bajo.
+
+### [N-036] Carpeta de archivos según la entidad
+- **Elegí:** cada entidad tus puede declarar su carpeta: `legajo-<id>` y `pagos-contratistas`. Las de 002 a 009 no cambian. **Impacto:** bajo.
+
+### [N-037] `LegajosPort.alDarDeBaja`
+- **Elegí:** el puerto suma `alDarDeBaja`, que revoca las credenciales dentro de la transacción de la baja (001). El legajo vacío se crea también para los diseñadores. **Impacto:** bajo.
+
+### [N-038] Fixtures con legajo completo
+- **Elegí:** los contratistas de los tests e2e y Playwright nacen con el legajo completo y vigente, salvo que el test pida `legajo: 'ninguno'`. **Impacto en producción:** ninguno.
+
+### [N-039] Datos de la cuenta en el legajo
+- **Elegí:** nombre, apellido y email son los de la cuenta, de solo lectura en el legajo. El teléfono es un solo dato, guardado en `usuarios`. **Impacto:** bajo.
+
+### [N-040] `DISPONIBILIDAD_CONTRATISTA` sigue nulo
+- **Elegí:** dejarlo nulo, porque la 010 no define disponibilidad (vacaciones, licencias). **Impacto:** bajo.
+
+### [N-041] Spec 010: lista de gremios para Administración y foto pública
+- **Contexto:** Administración edita los gremios del legajo, pero `GET /rubros` le da 403, porque el catálogo es solo de la Arquitecta. Además, la foto pública de la credencial daba 500 si el archivo no estaba en el almacenamiento.
+- **Elegí:**
+  - un endpoint de solo lectura `GET /legajos/gremios` (id y nombre de los rubros activos) para Administración y la Arquitecta, sin abrir el permiso del catálogo;
+  - un archivo ausente en el almacenamiento responde 404.
+- **Impacto si cambio de opinión:** bajo.
+
+### [N-042] Spec 011: plan aprobado por delegación (H1–H17)
+- **Elegí:** el plan de `specs/011-caja-chica/plan.md` §8. Las decisiones más discutibles:
+  - H3: Administración cambia al responsable.
+  - H6: el reintegro devuelve la suma exacta de los gastos, sin parciales.
+  - H10: la Arquitecta aprueba sus propios gastos cuando es la responsable.
+  - H13: Finalizada y En garantía no admiten cargas nuevas.
+- **Sin resolver:** qué pasa con el saldo positivo al cerrar la obra. Queda visible en la rendición.
+- **Impacto si cambio de opinión:** bajo a medio. **Urgencia:** baja.
+
+### [N-043] Carga de gastos con lectura más control de responsable
+- **Elegí:** cargar gastos pide `caja-chica/LEER` y el servicio exige que quien carga sea el responsable del fondo. No hace falta migración de permisos, porque la matriz no da EDITAR a la Arquitecta ni al Diseñador. Es el mismo patrón que `diseno` (008). **Impacto:** bajo.
+
+### [N-044] Saldo calculado
+- **Elegí:** el saldo no se guarda, se calcula. La advertencia de saldo negativo queda en el gasto (`saldo_tras_carga`). **Impacto:** bajo.
+
+### [N-045] Avisos de caja chica
+- **Elegí:** email al responsable por gasto rechazado y por reintegro registrado. Cargar y aprobar no mandan email: se ven en los pendientes. **Impacto:** bajo.
+
+### [N-046] Archivos de caja chica
+- **Elegí:** carpeta `caja-chica-<obraId>`, fuera de la del cliente. Administración ve los recibos. **Impacto:** bajo.
+
+### [N-047] CSV de la rendición
+- **Elegí:** formato argentino (`;`, coma decimal, BOM), con fórmulas neutralizadas y una fila por movimiento con el saldo acumulado. **Impacto:** bajo.
+
+### [N-048] Búsqueda de clientes: teléfono solo si lo escrito parece un teléfono
+- **Contexto:** la búsqueda de la 002 extraía los dígitos de cualquier texto y los buscaba en el teléfono, así que "Calle 1234" traía clientes con 1234 en el teléfono. Era también la causa de los fallos intermitentes de `clientes-ficha`.
+- **Elegí:** buscar por teléfono solo cuando el texto tiene únicamente dígitos, espacios, `+`, `-` y paréntesis. Lleva su test de regresión.
+- **Impacto:** bajo.
+
+### [N-049] Spec 012: plan aprobado por delegación (H1–H16)
+- **Elegí:** el plan de `specs/012-gastos-del-cliente/plan.md` §8. Las decisiones más discutibles:
+  - H1: la cuenta se configura antes de cualquier gasto o compra que paga el cliente.
+  - H4 y H5: pagos de cualquier monto, imputados del gasto más viejo al más nuevo; en fondo anticipado, el gasto cubierto queda Pagado al instante.
+  - H8: Administración devuelve el saldo a favor.
+  - H16: un pago validado después de la cancelación no rehace la liquidación.
+- **Sin resolver:** la corrección de un gasto mal cargado y la anulación de recibos de la cuenta.
+- **Impacto si cambio de opinión:** medio. **Urgencia:** baja.
+
+### [N-050] Pago y depósito como cobro propio de la cuenta
+- **Elegí:** tabla de movimientos propia de la 012. Usa el circuito y los permisos de comprobantes y recibos de la 004, con recibo de la serie `REC` compartida. No crea cuotas ni toca los pagos de la 004. Incluye el pago manual en efectivo.
+- **Impacto:** medio. Los reportes de la 020 encontrarán los cobros al cliente en dos tablas.
+
+### [N-051] Saldo de la cuenta calculado
+- **Elegí:** el saldo no se guarda, se calcula; positivo es a favor del cliente. La imputación es monótona: un gasto Pagado no vuelve atrás. **Impacto:** bajo.
+
+### [N-052] Aprobación de compras del cliente dentro de la transacción
+- **Elegí:** `APROBACION_COMPRA_CLIENTE` pasa a ser transaccional (`cargarCompra(tx, …)`, dentro de la compra de la 009), y la compra suma `solicitudId`. El evento de compra del cliente queda como constancia.
+- **Impacto:** bajo. Obliga a reescribir el e2e de materiales que espiaba el puerto nulo.
+
+### [N-053] Puerto `CUENTA_CLIENTE` en obras
+- **Elegí:** el saldo de la cuenta entra en la liquidación de la cancelación, por moneda. `liquidada` queda listo para la 019. **Impacto:** bajo.
+
+### [N-054] Parámetros de la 012
+- **Elegí:** variables de entorno hasta la 020 ($ 100.000, USD 100, 20 %). El ajuste por obra es un umbral y un mínimo absolutos. El aviso de reposición sale una vez por cruce. **Impacto:** bajo.
+
+### [N-055] Quién hace qué en gastos del cliente
+- **Elegí:** solo la Arquitecta configura, solicita y carga. Administración valida, registra pagos manuales y devoluciones, aunque la matriz le dé EDITAR. No hace falta migración de permisos. **Impacto:** bajo.
+
+### [N-056] Lección: `openapi:exportar` tira abajo el servidor de desarrollo en modo watch
+- **Contexto:** `npm run openapi:exportar` corre `nest build` sobre `dist/`, la misma carpeta que usa `npm run start:dev`. El watch se cae con "Cannot find module dist/main" y queda esperando cambios.
+- **Hago:** después de exportar, ejecuto `touch src/main.ts` y espero a que `/api/v1/salud` responda 200. No reinicio el proceso del usuario.
+- **También:** dos controladores con el mismo nombre de clase repiten el `operationId`, y la web fusiona sus tipos. Ahora lo impide `test/arquitectura/openapi-ids.spec.ts`.
+
+### [N-057] Spec 013: plan aprobado por delegación (H1–H19)
+- **Elegí:** el plan de `specs/013-terminaciones-catalogo-estudio/plan.md` §8. Las decisiones más discutibles:
+  - H3: las opciones no se editan; se cancela la selección y se crea otra.
+  - H4: se puede elegir después de la fecha límite.
+  - H5: solo la Arquitecta reabre una elección, y solo si no hay compra ni cobro.
+  - H9: el estado de compra lo marca a mano la Arquitecta, indicando la vía.
+  - H18: una venta en una obra cancelada queda fuera de la liquidación.
+- **Sin resolver:** H18, la anulación de recibos de venta, que la Arquitecta elija en nombre del cliente y una vista global de pendientes.
+- **Impacto si cambio de opinión:** medio. **Urgencia:** baja.
+
+### [N-058] Terminaciones y catálogo del estudio en dos módulos
+- **Elegí:** `catalogo-estudio` (productos, ventas y pagos; independiente, regla 2) y `terminaciones` (selecciones, visitas y lista de compras). La dependencia va en un solo sentido, por el puerto transaccional `VENTAS_CATALOGO`.
+- **Por qué otro nombre:** `src/modules/catalogo` ya es el catálogo de trabajos de la 003. **Impacto:** bajo.
+
+### [N-059] Cobro propio de la venta del catálogo
+- **Elegí:** `pagos_venta` con pago único por el total. Usa el circuito y los permisos de comprobantes y recibos, con recibo `REC` de la serie compartida, e incluye el efectivo. No toca la 004 ni la 012.
+- **Impacto:** medio. Los reportes de la 020 suman una tercera tabla de cobros.
+
+### [N-060] El cliente elige con `catalogo-estudio-ventas/APROBAR`
+- **Elegí:** `parcial: { CLIENTE: ['APROBAR'] }` en la matriz, más un `UPDATE` en la migración sobre las filas editables. El contacto Solo lectura recibe 403 por el guard. **Impacto:** bajo.
+
+### [N-061] Lista de compras de la obra como vista calculada
+- **Elegí:** `GET /obras/{id}/lista-compras`, solo para la Arquitecta. Junta los pedidos de la 009, las elecciones con su estado de compra, las ventas y las compras directas. La lista de la 009 no cambia. **Impacto:** bajo.
+
+### [N-062] La visita de compras es una entidad propia
+- **Elegí:** una entidad nueva, no una cita. Va a Google Calendar por outbox, como las entregas de la 009, con recordatorio por barrido 24 h antes. La agenda web combina las dos fuentes. **Impacto:** bajo.
+
+### [N-063] Parámetros de la 013
+- **Elegí:** variables de entorno hasta la 020: `TERMINACIONES_DIAS_RECORDATORIO` (2) y `TERMINACIONES_ARCHIVO_MAX_BYTES` (10 MB). **Impacto:** bajo.
+
+### [N-064] Precios hacia adelante en el catálogo
+- **Elegí:** la opción congela el precio unitario al ofrecerla, y la venta toma el costo al momento de elegir. Editar el producto no cambia ofertas ni ventas existentes. **Impacto:** bajo.
+
+### [N-065] Spec 014: plan aprobado por delegación (H1–H18)
+- **Elegí:** el plan de `specs/014-encargos-a-terceros/plan.md` §8. Las decisiones más discutibles:
+  - H1: el encargo nace al validarse el anticipo.
+  - H2: el proveedor es opcional en el presupuesto y editable en el encargo.
+  - H5: en un adicional, la instalación se vincula a mano.
+  - H7: no hay estado cancelado.
+  - H8: recibir la entrega no habilita sola la cuota "contra entrega".
+- **Sin resolver:**
+  - los adicionales de tipo OBRA siguen sin sumar tareas;
+  - la liquidación de la 005 no cuenta las cuotas de adicionales;
+  - partidas regeneradas como versión nueva después de la activación;
+  - no hay vista global de pendientes;
+  - el proveedor no recibe avisos.
+- **Impacto si cambio de opinión:** medio. **Urgencia:** baja.
+
+### [N-066] El encargo se materializa al validarse el anticipo
+- **Elegí:** consumidores de `obra.creada` (principal) y de `cobros.adicional-validado` (adicional). Este último tópico recibe así su primer consumidor; solo actúa en presupuestos ENCARGO. N-021 H5 queda resuelto en parte: los adicionales de obra siguen sin sumar tareas.
+- **Proveedor y plazo:** el proveedor va en `presupuestos.proveedor_id` (nullable, con FK). El plazo es `variables.dias_entrega` (relativo) o la nueva `variables.fecha_entrega` (fijo).
+- **Impacto:** medio.
+
+### [N-067] Proveedores y encargos en dos módulos
+- **Elegí:** `proveedores` es independiente y expone el puerto `PROVEEDORES`, que usan presupuestos y encargos. Las cuotas se leen por el puerto `CUOTAS_PRESUPUESTO` de cobros. Lo fija un test de arquitectura. **Impacto:** bajo.
+
+### [N-068] El hito de entrega sale de un puerto del cronograma
+- **Elegí:** el hito de entrega y la restricción de la instalación salen del puerto `ENTREGAS_ENCARGO`. El lector toma el máximo con la 009. Los eventos recalculan y avisan como un atraso de la 009. No se usa la tabla `hitos`. **Impacto:** bajo.
+
+### [N-069] Hitos de evento con el endpoint de la 004
+- **Elegí:** se marcan con `POST /cuotas/{id}/hito-cumplido`, sin endpoint nuevo. Recibir la entrega no habilita cuotas sola. **Impacto:** bajo.
+
+### [N-070] Administración opera la entrega y los pagos
+- **Elegí:** `encargos-terceros/EDITAR` para Administración, con `parcial: { ADMINISTRACION: ['EDITAR'] }` en la matriz y un `UPDATE` sobre las filas editables. **Impacto:** bajo.
+
+### [N-071] Pagos al proveedor y margen
+- **Elegí:** los pagos son inmutables, se anulan con motivo, llevan comprobante obligatorio y moneda libre. Solo Administración los registra.
+- **Margen:** el real, por moneda, es lo cobrado menos lo pagado vigente; el presupuestado es Σ (precio − costo) de las partidas aceptadas. Solo lo ve la Arquitecta y no se guarda.
+- **Impacto:** bajo.
+
+### [N-072] Plano de referencia de la partida por tus
+- **Elegí:** el plano se sube por tus y guarda el `storage_key` en `partidas.plano_key`. Se comparte entre versiones. **Impacto:** bajo.
+
+### [N-073] Parámetro de la 014
+- **Elegí:** `ENCARGOS_ARCHIVO_MAX_BYTES` (25 MB) por variable de entorno hasta la 020. **Impacto:** bajo.
+
+### [N-074] El servidor de desarrollo quedaba con código viejo después de exportar openapi
+- **Qué pasó:** después de `openapi:exportar` y `touch src/main.ts`, el proceso que atendía en 3001 seguía con el `dist` anterior. La salud daba 200, pero faltaban rutas nuevas. Además, al parar la tarea en segundo plano quedaba huérfano el watcher de Nest.
+- **Elegí:** además de la salud, comprobar que una ruta nueva responda 401 y no 404. Si responde 404, parar la tarea y matar su árbol de procesos (solo el propio) antes de volver a levantar `npm run start:dev`.
+- **Impacto:** bajo.
+
+### [N-076] Spec 015: plan aprobado por delegación (H1–H19)
+- **Elegí:** el plan de `specs/015-incidencias/plan.md` §8. Las decisiones más discutibles:
+  - H2: Administración no abre incidencias.
+  - H5: el bloqueo de la tarea es inmediato al abrir.
+  - H7: reabrir un bloqueo exige la tarea en curso.
+  - H9: la gestión sigue con la obra cancelada.
+  - H13: suspender en un paso es un enlace autenticado.
+  - H18: Administración ve las fotos de sus incidencias.
+- **Sin resolver:**
+  - no hay estado "Descartada";
+  - no hay comentarios sueltos;
+  - la franja de silencio llega con la 018;
+  - los reclamos en garantía son de la 019.
+- **Impacto si cambio de opinión:** medio. **Urgencia:** baja.
+
+### [N-077] Fin del bloqueo manual de tareas (regla 4)
+- **Elegí:**
+  - Se borran `POST /tareas/{id}/bloquear` y `/desbloquear`.
+  - La incidencia bloquea y desbloquea por el puerto `BLOQUEO_TAREAS` de tareas, en su misma transacción. Reutiliza `bloqueos_tarea` (con FK a incidencias), los eventos `tareas.bloqueada` y `tareas.desbloqueada` y el barrido de horas perdidas.
+  - Se borra el puerto nulo `INCIDENCIAS_TAREA`.
+  - Los bloqueos manuales abiertos se convierten en incidencias En gestión por SQL en la migración (CA-4.4).
+- **Impacto:** medio.
+
+### [N-078] Permisos de la 015 sin migración
+- **Elegí:** el estudio y el contratista usan `incidencias-internas`, y el cliente `reclamos-cliente`, cada uno con sus rutas y controladores. El contacto Completo suma `reclamos-cliente/EDITAR`. Administración no abre incidencias. **Impacto:** bajo.
+
+### [N-079] Fotos de incidencias
+- **Elegí:** tus `incidencia-foto` y `reclamo-foto`, con `entidadId` = obra, el id que genera el cliente y sin EXIF; se referencian en el alta o en la resolución (de 1 a 10).
+- **Excepción acotada a la Constitución II:** Administración ve solo las fotos de las incidencias que tiene asignadas.
+- **Impacto:** bajo.
+
+### [N-080] Resolver y reabrir un bloqueo
+- **Elegí:** resolver desbloquea solo si el bloqueo de esa incidencia sigue abierto. Reabrir un bloqueo exige la tarea En curso y la obra En curso; si no, da 409. **Impacto:** bajo.
+
+### [N-081] Avisos de la 015, por email hasta la 018
+- **Elegí:**
+  - Crítica y Alta: a la Arquitecta; la Crítica lleva un enlace autenticado para suspender en un paso.
+  - Asignar y reabrir: al responsable.
+  - Resolver: a la Arquitecta.
+  - Cerrar un reclamo del cliente: al titular.
+  - Media y Baja: solo en la bandeja y en el contador.
+  - Sin el aviso de "tarea bloqueada" de la 007 cuando el bloqueo viene de una incidencia.
+- **Impacto:** bajo.
+
+### [N-082] Adicional desde una incidencia
+- **Elegí:** un presupuesto OBRA en BORRADOR por incidencia, idempotente, creado por el puerto `ADICIONAL_INCIDENCIA` de presupuestos. Resuelve la parte de D-026 "crear adicionales desde una incidencia". **Impacto:** bajo.
+
+### [N-083] Parámetros de la 015
+- **Elegí:** `INCIDENCIAS_FOTO_MAX_BYTES` por variable de entorno hasta la 020, y 10 fotos por evento en el código. **Impacto:** bajo.
