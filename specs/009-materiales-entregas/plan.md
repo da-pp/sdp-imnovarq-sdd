@@ -232,3 +232,13 @@ Registradas también en la spec (historial) y en `DECISIONES.md` (N-029).
 ## 11. Excepciones a la constitución
 - **VIII (parcial):** límites de archivos por variable de entorno hasta la 020, como la 007 y la 008.
 - **Migración no puramente aditiva:** borra `migrado_a_009` y agrega columnas NOT NULL completadas en la misma migración; cubierta por un e2e de migración.
+
+## 12. Notas de implementación (28/12/2026, modo automático)
+- **Modelo:** el modelo Prisma conserva el nombre `PedidoMaterialTarea` (tabla `pedidos_material_tarea`). Renombrarlo no aportaba y obligaba a tocar la 007.
+- **Permisos:** la matriz quedó alineada con `permisos.md` del 27/12 en una migración de datos aparte (`20261228020000_permisos_base_27_12`), porque la de la 009 ya estaba aplicada en desarrollo. El contacto Completo puede editar `entregas` para registrar y recibir compras directas (N-030).
+- **Avisos:** los de faltantes, cancelación y compra directa se implementaron en T015 junto con la recepción, para no trabar el outbox en los e2e (N-031). Los de entrega programada y reprogramada van al receptor y a quienes cargaron los pedidos, con el enlace según el perfil.
+- **Pedido:** la respuesta incluye `cargadoPor`. La web lo usa para proponer al contratista como receptor al registrar la compra.
+- **Contratista en la carpeta:** `GET /obras/{id}/materiales` le devuelve los pedidos y las entregas de sus tareas, sin compras ni dinero. Si no tiene tareas en la obra, recibe 404.
+- **Cliente:** ve el proveedor solo en sus compras directas. Si la franja queda fuera del reglamento, la web le pide el motivo recién cuando la API responde 422 (el cliente no lee la ficha).
+- **Google Calendar:** entregas publicadas, movidas y canceladas en el calendario de la Arquitecta con `google_event_id`. Al conectar se publican las futuras; al transferir la conexión se liberan.
+- **Playwright:** la franja fuera de reglamento no se recorre en el navegador porque la obra de prueba no tiene horarios en la ficha. Queda cubierta por `materiales-agenda` (e2e) y por `tests/unit/materiales.test.ts`.

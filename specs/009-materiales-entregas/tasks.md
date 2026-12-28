@@ -34,10 +34,10 @@
 - [x] T020 Contratista: aceptar con unidad, nota y sugerencias; sección Materiales (pedidos, pedir más, entregas, recibir con foto o faltantes); Iniciar explica "Faltan materiales" — archivos: `web/app/(estudio)/mis-tareas/[id]/` — cubre: RF-1, RF-4
 - [x] T021 Arquitecta: pestaña Materiales (pedidos, lista de compras y registrar compra con advertencia de franja, entregas, reposiciones, puede iniciar igual, cancelar) y bloque del tablero — archivos: `web/app/(estudio)/obras/[id]/materiales/`, `web/app/(estudio)/obras/[id]/carpeta.tsx`, `web/app/(estudio)/dashboard/tablero.tsx` — cubre: RF-2, RF-3, RF-4, RF-5
 - [x] T022 Semana con entregas (tipo ampliado), cliente `mi-obra/entregas` (compra directa y recibir) y Administración `administracion/compras` — archivos: `web/app/(estudio)/cronograma/semana/semana.tsx`, `web/app/(estudio)/mi-obra/entregas/`, `web/app/(estudio)/administracion/compras/` — cubre: RF-3, RF-6, RF-7
-- [ ] T023 Playwright `tests/materiales.spec.ts` en serie (contratista pide en celular, Arquitecta aprueba y compra fuera de reglamento, contratista recibe e inicia, faltantes y puede iniciar igual, cliente compra directa, Administración lee, semana) — archivos: `web/tests/materiales.spec.ts`, `web/tests/e2e/*.mts` — cubre: RF-1–RF-7
+- [x] T023 Playwright `tests/materiales.spec.ts` en serie (contratista pide en celular, Arquitecta aprueba y compra fuera de reglamento, contratista recibe e inicia, faltantes y puede iniciar igual, cliente compra directa, Administración lee, semana) — archivos: `web/tests/materiales.spec.ts`, `web/tests/e2e/*.mts` — cubre: RF-1–RF-7
 
 ## Fase 5 — Pulido
-- [ ] T024 Notas de implementación en el plan, DECISIONES y `PROGRESO.md` — archivos: `plan.md`, `DECISIONES.md`, `PROGRESO.md` — cubre: —
+- [x] T024 Notas de implementación en el plan, DECISIONES y `PROGRESO.md` — archivos: `plan.md`, `DECISIONES.md`, `PROGRESO.md` — cubre: —
 - [ ] T025 Suite completa (backend unit, e2e, lint, typecheck; web unit, lint, typecheck, build; Playwright por lotes) y `/sdd-verify` — archivos: — — cubre: todos
 
 ## Matriz de trazabilidad
