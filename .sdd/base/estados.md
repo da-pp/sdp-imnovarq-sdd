@@ -121,7 +121,7 @@ Cada versión es de **un ambiente** del checklist y hay una sola en curso (`Borr
 `Por aprobar` (supera el umbral, antes de comprar) → `Aprobado` / `Rechazado` (cliente) · `Aprobado` → `Cargado` · sin ticket: `Pendiente de aceptación` → `Aceptado` / `Rechazado` (cliente, motivo) · `Cargado` / `Aceptado` → `Pagado` al saldarse. `Rechazado` es final.
 
 ## Gasto de caja chica (MVP §3.4; spec 011)
-`Cargado` (con recibo) → `Aprobado` (Arquitecta) / `Rechazado` (Arquitecta, motivo; final, no se reenvía) · `Aprobado` → `Reintegrado` (Administración). Todo gasto cargado descuenta del saldo del fondo, también el rechazado.
+`Cargado` (con recibo) → `Aprobado` (Arquitecta) / `Rechazado` (Arquitecta, motivo; final, no se reenvía) · `Aprobado` → `Reintegrado` (Administración). Todo gasto cargado descuenta del saldo del fondo, también el rechazado. Cada transición guarda usuario y fecha en el gasto; `Rechazado` exige motivo; `Reintegrado` queda vinculado a su reintegro. Aprobar, rechazar y reintegrar se permiten en cualquier estado de la obra; cargar, solo con la obra Pendiente de inicio, En curso o Suspendida (spec 011, H13).
 
 ## Cambio de CBU (MVP §13.4)
 `Pendiente de confirmación` → `Confirmado` / `Rechazado` (Administración). Hasta confirmarse, los pagos usan el CBU anterior.

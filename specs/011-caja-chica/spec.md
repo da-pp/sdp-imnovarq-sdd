@@ -108,6 +108,22 @@ Qué ve y qué hace cada perfil en este módulo (detalle global en `.sdd/base/pe
 - Gasto rechazado → no se reintegra, sigue descontado y no se reenvía (CA-3.2).
 - Uso y exportación → con la obra Pendiente de inicio, En curso o Suspendida; cancelada o cerrada solo se cierran los gastos ya cargados; rendición en CSV (CA-1.4, CA-2.4, CA-3.3, CA-5.1).
 
+## 11. Decisiones del plan (28/12/2026, delegadas)
+Huecos que resolvió el plan (ver plan §8 y DECISIONES N-042 a N-047):
+- **H1.** Solo el responsable carga gastos, también la Arquitecta o Administración cuando lo son. El sistema verifica que sea el responsable.
+- **H2.** Rechazar exige motivo; aprobar lo acepta como opcional.
+- **H3.** Administración puede cambiar al responsable. Los gastos conservan quién los cargó.
+- **H4.** El recibo puede ser foto o PDF.
+- **H6.** El reintegro devuelve exactamente la suma de los gastos elegidos, con medio de pago y comprobante.
+- **H7.** El comprobante es obligatorio en la asignación, la ampliación y el reintegro. Las fechas son de hoy o anteriores.
+- **H8.** Hay email al responsable por gasto rechazado y por reintegro registrado.
+- **H9.** Los gastos, ampliaciones y reintegros no se editan ni se borran.
+- **H10.** La Arquitecta responsable aprueba sus propios gastos.
+- **H11.** El Diseñador responsable no tiene que ser el diseñador de la obra.
+- **H13.** Finalizada y En garantía no admiten cargas nuevas. Aprobar, rechazar y reintegrar se permiten en cualquier estado de la obra.
+- **H16.** CSV en formato argentino: `;`, coma decimal y BOM.
+- **Sin resolver:** qué pasa con el saldo positivo al cerrar la obra. Queda visible en la rendición, para una enmienda o para la 020.
+
 ## Historial de cambios
 | Fecha | Cambio |
 |-------|--------|
@@ -115,3 +131,4 @@ Qué ve y qué hace cada perfil en este módulo (detalle global en `.sdd/base/pe
 | 2026-12-07 | Clarificación ronda 2 (asistente): solo internos |
 | 2026-12-27 | Clarificación con el usuario: fondo como adelanto, saldo negativo, un fondo en pesos, responsables, rechazo, estados de la obra y CSV (reglas 3-6; CA-1.2-1.4, 2.1, 2.3, 2.4, 3.2, 3.3, 4.1, 5.1, 5.2) |
 | 2026-12-27 | Spec aprobada por el usuario |
+| 2026-12-28 | Decisiones del plan (§11), delegadas en modo automático | Claude |

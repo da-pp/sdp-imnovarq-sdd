@@ -32,7 +32,7 @@ Alcance: el Diseñador y el Contratista solo ven obras asignadas; el Cliente sol
 | Pedidos de material | A | — | — | L | E | — | Arq aprueba y compra |
 | Entregas | E | — | P | L | P | — | Cli registra sus compras directas y recibe; Cont recibe las de sus tareas (009) |
 | Pagos a contratistas y anticipos | L | — | — | E | P | — | Cont ve los suyos. "A pagar" (tareas aprobadas sin pagar): Adm y Arq (spec 007) |
-| Caja chica | A | P | — | E | — | — | Sin recibo no se reintegra. El responsable del fondo (Arq, Adm o Dis) carga gastos; Dis solo ve el fondo del que es responsable (spec 011) |
+| Caja chica | A | P | — | E | — | — | Sin recibo no se reintegra. El responsable del fondo (Arq, Adm o Dis) carga gastos; Dis solo ve el fondo del que es responsable (spec 011). El responsable carga con lectura del recurso y el sistema verifica que sea el responsable (N-043). Adm ve los recibos para reintegrar; no son fotos de obra (N-046) |
 | Gastos del cliente (cuenta corriente / fondo) | E | — | A | E | — | — | Cli acepta gastos sin ticket y aprueba los que superan el umbral |
 | Catálogo del estudio y ventas | E | P | P | L | — | — | Cli ve precio de venta, nunca costo ni margen. Dis ve las selecciones de sus obras y la opción elegida, sin precios (spec 013) |
 | Encargos a terceros | E | P | A | P | P | — | Dis: planos y especificaciones sin montos. Cont: planos del encargo que instala. Adm registra pagos al proveedor y ve lo pagado y lo cobrado, sin costo presupuestado ni margen (spec 014) |
