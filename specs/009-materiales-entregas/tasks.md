@@ -38,15 +38,15 @@
 
 ## Fase 5 — Pulido
 - [x] T024 Notas de implementación en el plan, DECISIONES y `PROGRESO.md` — archivos: `plan.md`, `DECISIONES.md`, `PROGRESO.md` — cubre: —
-- [ ] T025 Suite completa (backend unit, e2e, lint, typecheck; web unit, lint, typecheck, build; Playwright por lotes) y `/sdd-verify` — archivos: — — cubre: todos
+- [x] T025 Suite completa (backend unit, e2e, lint, typecheck; web unit, lint, typecheck, build; Playwright por lotes) y `/sdd-verify` — archivos: — — cubre: todos
 
 
 ## Fase 6 — Correcciones de la verificación (28/12, delegado)
-- [ ] T026 Cancelar una entrega COMPRA o REPOSICION pasa sus pedidos COMPRADO a una reposición sin fecha (la tarea no queda frenada) y suma su e2e — archivos: `backend/src/modules/materiales/entregas/entregas.service.ts`, `backend/test/e2e/materiales-recepcion.e2e-spec.ts` — cubre: RF-4, regla 2
-- [ ] T027 Reciben también el contratista con tareas en la entrega y el contacto Completo cuando recibe el cliente (servicio, subida de fotos y web); suma sus e2e — archivos: `backend/src/modules/materiales/entregas/entregas.service.ts`, `backend/src/modules/materiales/archivos/registro.ts`, `web/lib/materiales.ts` — cubre: CA-4.1
-- [ ] T028 Sugerencias de la partida en los encargos — archivos: `backend/src/modules/materiales/pedidos/pedidos.service.ts`, `backend/test/e2e/materiales-pedidos.e2e-spec.ts` — cubre: CA-1.1
-- [ ] T029 Una compra directa se recibe "Con faltantes" con detalle libre, sin reposición — archivos: `backend/src/modules/materiales/esquemas.ts`, `backend/src/modules/materiales/entregas/entregas.service.ts`, `web/components/materiales/entrega.tsx` — cubre: CA-7.1
-- [ ] T030 Ajustes menores: timeout del e2e de comprobante, log si el recálculo no corre, la directa reprogramada conserva quién recibe, e2e de los avisos de CA-5.2 — archivos: varios — cubre: CA-3.6, CA-5.2
+- [x] T026 Cancelar una entrega COMPRA o REPOSICION pasa sus pedidos COMPRADO a una reposición sin fecha (la tarea no queda frenada) y suma su e2e — archivos: `backend/src/modules/materiales/entregas/entregas.service.ts`, `backend/test/e2e/materiales-recepcion.e2e-spec.ts` — cubre: RF-4, regla 2
+- [x] T027 Reciben también el contratista con tareas en la entrega y el contacto Completo cuando recibe el cliente (servicio, subida de fotos y web); suma sus e2e — archivos: `backend/src/modules/materiales/entregas/entregas.service.ts`, `backend/src/modules/materiales/archivos/registro.ts`, `web/lib/materiales.ts` — cubre: CA-4.1
+- [x] T028 Sugerencias de la partida en los encargos — archivos: `backend/src/modules/materiales/pedidos/pedidos.service.ts`, `backend/test/e2e/materiales-pedidos.e2e-spec.ts` — cubre: CA-1.1
+- [x] T029 Una compra directa se recibe "Con faltantes" con detalle libre, sin reposición — archivos: `backend/src/modules/materiales/esquemas.ts`, `backend/src/modules/materiales/entregas/entregas.service.ts`, `web/components/materiales/entrega.tsx` — cubre: CA-7.1
+- [x] T030 Ajustes menores: timeout del e2e de comprobante, log si el recálculo no corre, la directa reprogramada conserva quién recibe, e2e de los avisos de CA-5.2 — archivos: varios — cubre: CA-3.6, CA-5.2
 
 ## Matriz de trazabilidad
 | Requisito | Tareas | Tests |
